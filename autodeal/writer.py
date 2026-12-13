@@ -1,5 +1,6 @@
 """Claude로 스레드 카피를 쓰고, 검수에 통과하지 못하면 다시 쓰거나 안전한 템플릿으로 대체한다."""
 import json
+import subprocess
 
 from . import compliance, config
 
@@ -61,9 +62,6 @@ def _template(p: dict, with_link: bool) -> dict:
 
 
 def _ask_claude(p: dict, with_link: bool, feedback: str | None) -> dict:
-    import anthropic  # 테스트(MOCK_LLM)에서는 불필요하므로 지연 import
-
-    client = anthropic.Anthropic()
     mode = (
         "본문에는 링크를 넣지 않는다. 링크는 바로 아래 댓글에 따로 단다."
         if with_link
@@ -73,6 +71,12 @@ def _ask_claude(p: dict, with_link: bool, feedback: str | None) -> dict:
     if feedback:
         user += f"\n\n[이전 시안이 검수에서 반려된 이유 - 고쳐서 다시 써라]\n{feedback}"
 
+    if config.CLAUDE_BACKEND == "subscription":
+        return _ask_claude_code(user)
+
+    import anthropic  # 필요할 때만 import
+
+    client = anthropic.Anthropic()
     resp = client.beta.messages.create(
         model=config.CLAUDE_MODEL,
         max_tokens=16000,
@@ -87,6 +91,24 @@ def _ask_claude(p: dict, with_link: bool, feedback: str | None) -> dict:
         raise RuntimeError("Claude가 요청을 거절했습니다.")
     text = next(b.text for b in resp.content if b.type == "text")
     return json.loads(text)
+
+
+def _ask_claude_code(user: str) -> dict:
+    """Claude 구독(Pro/Max)으로 글쓰기: Claude Code CLI를 도구 없이 한 번만 호출한다.
+    추가 결제 없이 구독 사용량 안에서 처리된다."""
+    cmd = ["claude", "-p", user,
+           "--output-format", "json",
+           "--tools", "",                       # 파일·명령 실행 도구 없이 글만 쓰게 함
+           "--system-prompt", SYSTEM,
+           "--json-schema", json.dumps(SCHEMA, ensure_ascii=False)]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    if r.returncode != 0:
+        raise RuntimeError(f"claude CLI 실패: {r.stderr[-300:] or r.stdout[-300:]}")
+    data = json.loads(r.stdout)
+    if data.get("is_error"):
+        raise RuntimeError(f"claude CLI 오류: {data.get('result')}")
+    out = data.get("structured_output") or json.loads(data["result"])
+    return {"post": out["post"], "reply_line": out.get("reply_line", "")}
 
 
 def write(p: dict, with_link: bool) -> dict:

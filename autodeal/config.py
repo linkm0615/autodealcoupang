@@ -35,6 +35,10 @@ WARMUP_DAYS = int(_env("WARMUP_DAYS", "3"))      # 첫 N일은 링크 없는 글
 LINK_RATIO = float(_env("LINK_RATIO", "0.7"))    # 예열 이후 링크 글 비율(나머지는 링크 없는 정보 글)
 
 # --- Claude ---
+# subscription: Claude Pro/Max 구독으로 글쓰기 (CLAUDE_CODE_OAUTH_TOKEN 필요, 추가 비용 없음)
+# api: Claude API 사용량 과금 (ANTHROPIC_API_KEY 필요)
+CLAUDE_BACKEND = _env("CLAUDE_BACKEND",
+                      "subscription" if _env("CLAUDE_CODE_OAUTH_TOKEN") and not _env("ANTHROPIC_API_KEY") else "api")
 CLAUDE_MODEL = _env("CLAUDE_MODEL", "claude-opus-5-5")
 CLAUDE_EFFORT = _env("CLAUDE_EFFORT", "low")     # 짧은 카피라 low로 충분, 비용 절감
 

@@ -27,7 +27,7 @@
 | AI가 없는 내용을 지어냄 | 입력에 없는 숫자, 판매량·후기 표현을 자동으로 반려 |
 | 가격 메리트를 빠뜨림 | 할인 정보가 있는 상품을 우선 고르고, 첫 줄을 가격 메리트로 쓰게 함 |
 | 새 계정이 광고 계정으로 찍힐 위험 | 첫 3일은 링크 없는 글만 올리고, 이후에도 30%는 링크 없는 정보 글로 섞음 |
-| ChatGPT 구독료 월 159,000원 | Claude API 사용량 과금, 월 약 1~2만 원 예상 |
+| ChatGPT 구독료 월 159,000원 | **이미 쓰고 있는 Claude 구독(Pro/Max)으로 글쓰기 → 추가 비용 0원** |
 | 카톡 오픈채팅 운영 | **제외.** 공식 자동 발행 API가 없고, 비공식 매크로는 계정 정지 위험이 있음 |
 
 ## 법적 안전장치 (자동 적용)
@@ -48,8 +48,25 @@
 1. partners.coupang.com → **추가 기능 → 쿠팡 파트너스 API**에서 Access Key와 Secret Key를 발급받습니다.
 2. ⚠️ API는 파트너스 **최종 승인**을 받은 계정만 쓸 수 있습니다. 승인 조건은 쿠팡 정책 페이지에서 확인하세요. 승인 전에는 ①번(상품 자동 선정) 단계가 작동하지 않습니다.
 
-### 3. Claude API 키
-1. platform.claude.com → API Keys에서 키를 만들고, Billing에서 크레딧을 충전합니다. 처음엔 $10 정도면 충분합니다.
+### 3. Claude 글쓰기 연결 (둘 중 하나)
+
+**A. Claude 구독으로 쓰기: 추가 비용 0원 (추천)**
+Claude Pro 또는 Max 구독이 있으면 됩니다.
+1. 내 컴퓨터 터미널에서 Claude Code를 설치합니다.
+   ```
+   npm install -g @anthropic-ai/claude-code
+   ```
+2. 아래 명령을 실행하면 브라우저가 열리고, 구독 계정으로 로그인하면 됩니다.
+   ```
+   claude setup-token
+   ```
+3. 화면에 나온 `sk-ant-oat...` 토큰을 복사해 둡니다. 6번 단계에서 `CLAUDE_CODE_OAUTH_TOKEN`으로 등록합니다.
+   - 이 토큰은 비밀번호와 같습니다. 다른 사람에게 보여 주지 마세요.
+   - 글 1개당 짧은 요청 1~2번이라 하루 15개 글이면 구독 사용량을 아주 조금만 씁니다. 다만 평소 claude.ai 사용량과 **한도를 같이 씁니다.**
+
+**B. Claude API로 쓰기: 쓴 만큼 결제**
+1. platform.claude.com → API Keys에서 키를 만들고 크레딧을 충전합니다.
+2. 6번 단계에서 `ANTHROPIC_API_KEY`로 등록합니다.
 
 ### 4. Threads API 토큰
 1. developers.facebook.com에서 앱을 만듭니다. 사용 사례는 **"Threads API 액세스"**를 선택합니다.
@@ -70,13 +87,14 @@
 
 | 종류 | 이름 | 값 |
 |---|---|---|
-| Secret | `ANTHROPIC_API_KEY` | 3번에서 만든 Claude 키 |
+| Secret | `CLAUDE_CODE_OAUTH_TOKEN` | 3번 A 방식 토큰 (구독, 무료) |
+| Secret | `ANTHROPIC_API_KEY` | 3번 B 방식을 고른 경우에만 등록 |
 | Secret | `COUPANG_ACCESS_KEY` | 2번 Access Key |
 | Secret | `COUPANG_SECRET_KEY` | 2번 Secret Key |
 | Secret | `THREADS_ACCESS_TOKEN` | 4번 장기 토큰 |
 | Secret | `GH_PAT` | 5번 토큰 |
 | Variable | `DRY_RUN` | 처음엔 `1` (테스트 모드), 확인 후 삭제 |
-| Variable | `NO_AI` | (선택) `1`이면 Claude 없이 기본 문구로만 발행. 이때는 `ANTHROPIC_API_KEY` 불필요 |
+| Variable | `NO_AI` | (선택) `1`이면 Claude 없이 기본 문구로만 발행. 이때는 Claude 토큰·키 모두 불필요 |
 
 선택 항목(Variables)도 있습니다.
 - `CATEGORY_IDS`: 기본값 `1012,1013,1014,1016,1029` (식품·주방·생활·가전·반려동물)
@@ -99,11 +117,11 @@
 
 | 항목 | 비용 |
 |---|---|
-| Claude API (Opus 5.5, effort low, 하루 15개 글) | 약 $5~11 (약 7천~1.5만 원) |
+| Claude 글쓰기 | A 구독 방식: **0원** (기존 구독 사용량 안에서 처리) / B API 방식: 약 $5~11 |
 | GitHub Actions | 공개 저장소는 무료. 비공개 저장소도 월 무료 2,000분 안에 들어갑니다 (사용량 약 450분) |
 | GitHub Pages | 무료 |
 
-비용을 더 줄이려면 Variable에 `CLAUDE_MODEL=claude-haiku-5-5`를 추가하세요. 대신 카피 품질은 낮아질 수 있습니다.
+구독 토큰은 발급 후 약 1년간 유효합니다. 만료되면 `claude setup-token`을 다시 실행해 Secret만 바꿔 주세요. 만료되더라도 시스템은 멈추지 않고 기본 문구로 계속 발행합니다.
 
 ## 손으로 볼 필요는 없지만, 보고 싶다면
 - **성과:** 쿠팡 파트너스 리포트에서 subId `autodeal`로 필터하면 이 시스템의 성과만 볼 수 있습니다.
