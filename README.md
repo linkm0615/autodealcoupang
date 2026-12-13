@@ -76,6 +76,7 @@
 | Secret | `THREADS_ACCESS_TOKEN` | 4번 장기 토큰 |
 | Secret | `GH_PAT` | 5번 토큰 |
 | Variable | `DRY_RUN` | 처음엔 `1` (테스트 모드), 확인 후 삭제 |
+| Variable | `NO_AI` | (선택) `1`이면 Claude 없이 기본 문구로만 발행. 이때는 `ANTHROPIC_API_KEY` 불필요 |
 
 선택 항목(Variables)도 있습니다.
 - `CATEGORY_IDS`: 기본값 `1012,1013,1014,1016,1029` (식품·주방·생활·가전·반려동물)
