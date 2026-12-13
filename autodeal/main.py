@@ -82,8 +82,9 @@ def run() -> int:
               "post": post_text, "writer": copy["writer"]}
 
     if config.DRY_RUN:
-        print("[info] DRY_RUN: 스레드에 올리지 않았습니다.")
-        record["dry_run"] = True
+        # 테스트 실행은 기록을 남기지 않는다 (예열 시작일·사이트·중복 기록이 오염되지 않도록)
+        print("[info] DRY_RUN: 스레드에 올리지 않았고, 기록도 저장하지 않았습니다.")
+        return 0
     else:
         post_id = threads_api.publish(post_text, image_url=product.get("image"))
         record["post_id"] = post_id
