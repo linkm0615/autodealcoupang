@@ -1,0 +1,56 @@
+"""모든 설정은 환경변수(GitHub Secrets / Variables)에서 읽습니다. 코드 수정 없이 운영 값만 바꿀 수 있습니다."""
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+STATE_FILE = ROOT / "data" / "state.json"
+SITE_DIR = ROOT / "docs"
+
+
+def _env(name, default=None):
+    v = os.environ.get(name)
+    return v if v not in (None, "") else default
+
+
+# --- 실행 모드 ---
+DRY_RUN = _env("DRY_RUN", "0") == "1"          # 1이면 스레드에 올리지 않고 결과만 출력
+MOCK_LLM = _env("MOCK_LLM", "0") == "1"          # 1이면 Claude 호출 없이 템플릿 문구 사용(테스트용)
+USE_FIXTURES = _env("USE_FIXTURES", "0") == "1"  # 1이면 쿠팡 API 대신 fixtures/ 샘플 상품 사용
+
+# --- 쿠팡 파트너스 ---
+COUPANG_ACCESS_KEY = _env("COUPANG_ACCESS_KEY")
+COUPANG_SECRET_KEY = _env("COUPANG_SECRET_KEY")
+COUPANG_SUB_ID = _env("COUPANG_SUB_ID", "autodeal")  # 리포트에서 채널별 성과를 구분하는 값
+
+# 베스트 상품을 가져올 카테고리 (쿠팡 카테고리 ID, 쉼표 구분)
+# 1012 식품 / 1013 주방용품 / 1014 생활용품 / 1016 가전디지털 / 1010 뷰티 / 1029 반려동물 / 1024 헬스·건강식품
+CATEGORY_IDS = [c.strip() for c in _env("CATEGORY_IDS", "1012,1013,1014,1016,1029").split(",") if c.strip()]
+MIN_PRICE = int(_env("MIN_PRICE", "9900"))       # 너무 싼 상품은 수수료가 거의 0원
+MAX_PRICE = int(_env("MAX_PRICE", "300000"))
+ROCKET_ONLY = _env("ROCKET_ONLY", "1") == "1"    # 로켓배송 상품만 (구매 전환율 높음)
+REPOST_AFTER_DAYS = int(_env("REPOST_AFTER_DAYS", "14"))
+
+# --- 운영 전략 (영상 실험에서 얻은 교훈 반영) ---
+WARMUP_DAYS = int(_env("WARMUP_DAYS", "3"))      # 첫 N일은 링크 없는 글만 올려 계정 예열
+LINK_RATIO = float(_env("LINK_RATIO", "0.7"))    # 예열 이후 링크 글 비율(나머지는 링크 없는 정보 글)
+
+# --- Claude ---
+CLAUDE_MODEL = _env("CLAUDE_MODEL", "claude-opus-5-5")
+CLAUDE_EFFORT = _env("CLAUDE_EFFORT", "low")     # 짧은 카피라 low로 충분, 비용 절감
+
+# --- Threads ---
+THREADS_ACCESS_TOKEN = _env("THREADS_ACCESS_TOKEN")
+THREADS_USER_ID = _env("THREADS_USER_ID", "me")
+
+# --- 사이트 ---
+SITE_TITLE = _env("SITE_TITLE", "오늘의 핫딜 모음")
+SITE_MAX_ITEMS = int(_env("SITE_MAX_ITEMS", "60"))
+
+# 링크 글 본문 끝에 붙는 짧은 광고 표기 (본문만 보고도 광고임을 알 수 있게)
+POST_AD_LABEL = _env("POST_AD_LABEL", "(광고 · 쿠팡 파트너스)")
+
+# --- 법적 고지 (공정위 '추천·보증 등에 관한 표시·광고 심사지침') ---
+DISCLOSURE = _env(
+    "DISCLOSURE",
+    "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+)

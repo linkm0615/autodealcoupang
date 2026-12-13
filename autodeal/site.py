@@ -1,0 +1,57 @@
+"""특가 모음 웹사이트(GitHub Pages)를 정적 HTML로 생성. 스레드 프로필 링크로 걸어두는 용도."""
+import html
+from datetime import datetime, timedelta, timezone
+
+from . import compliance, config
+
+KST = timezone(timedelta(hours=9))
+
+CSS = """
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+background:#f6f5f2;color:#1d1d1f;line-height:1.5}
+header{max-width:560px;margin:0 auto;padding:28px 18px 8px}
+h1{font-size:22px;letter-spacing:-.02em}
+.meta{font-size:13px;color:#6b6b6b;margin-top:4px}
+.notice{max-width:560px;margin:12px auto 0;padding:10px 18px;font-size:12px;color:#6b6b6b}
+main{max-width:560px;margin:0 auto;padding:8px 12px 48px;display:grid;gap:10px}
+.card{display:flex;gap:12px;background:#fff;border-radius:14px;padding:12px;text-decoration:none;color:inherit;
+box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.card img{width:92px;height:92px;object-fit:cover;border-radius:10px;background:#eee;flex:none}
+.name{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{font-size:18px;font-weight:700;margin-top:4px}
+.orig{font-size:12px;color:#9a9a9a;text-decoration:line-through;margin-left:6px;font-weight:400}
+.tags{font-size:11px;color:#0a7a50;margin-top:4px}
+.when{font-size:11px;color:#9a9a9a;margin-top:2px}
+"""
+
+
+def build(history: list[dict]):
+    items = [h for h in history if h.get("with_link")][-config.SITE_MAX_ITEMS:][::-1]
+    cards = []
+    for h in items:
+        p = h["product"]
+        orig = (f'<span class="orig">{compliance.won(p["original_price"])}</span>'
+                if p.get("original_price") and p["original_price"] > p["price"] else "")
+        tags = " · ".join(t for t, ok in (("로켓배송", p.get("rocket")),
+                                          ("무료배송", p.get("free_shipping"))) if ok)
+        when = datetime.fromisoformat(h["at"]).astimezone(KST).strftime("%m/%d %H:%M")
+        cards.append(
+            f'<a class="card" href="{html.escape(p["url"])}" target="_blank" rel="sponsored noopener">'
+            f'<img src="{html.escape(p.get("image") or "")}" alt="" loading="lazy">'
+            f'<div><div class="name">{html.escape(p["name"])}</div>'
+            f'<div class="price">{compliance.won(p["price"])}{orig}</div>'
+            f'<div class="tags">{tags}</div><div class="when">{when} 기준 가격 · 변동될 수 있음</div>'
+            f"</div></a>"
+        )
+    now = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+    page = f"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(config.SITE_TITLE)}</title><style>{CSS}</style></head>
+<body><header><h1>{html.escape(config.SITE_TITLE)}</h1>
+<div class="meta">마지막 업데이트 {now} · 매시간 자동 갱신</div></header>
+<p class="notice">{html.escape(config.DISCLOSURE)}</p>
+<main>{''.join(cards) or '<p>아직 등록된 특가가 없습니다.</p>'}</main></body></html>"""
+    config.SITE_DIR.mkdir(exist_ok=True)
+    (config.SITE_DIR / "index.html").write_text(page, encoding="utf-8")

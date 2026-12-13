@@ -1,0 +1,7 @@
+[
+ {"productId": 1001, "productName": "곰곰 국내산 무항생제 계란 30구", "productPrice": 8990, "originalPrice": 11900, "productImage": "https://example.com/egg.jpg", "productUrl": "https://link.coupang.com/a/sample1", "isRocket": true, "isFreeShipping": true, "categoryName": "식품"},
+ {"productId": 1002, "productName": "탐사 3겹 천연펄프 화장지 30m 30롤", "productPrice": 15900, "originalPrice": 21900, "discountRate": 27, "productImage": "https://example.com/tissue.jpg", "productUrl": "https://link.coupang.com/a/sample2", "isRocket": true, "isFreeShipping": true, "categoryName": "생활용품"},
+ {"productId": 1003, "productName": "면역력 강화 홍삼 스틱 30포", "productPrice": 29900, "productImage": "https://example.com/redginseng.jpg", "productUrl": "https://link.coupang.com/a/sample3", "isRocket": true, "isFreeShipping": true, "categoryName": "헬스/건강식품"},
+ {"productId": 1004, "productName": "스테인리스 에어프라이어 전용 용기 2개입", "productPrice": 12800, "productImage": "https://example.com/af.jpg", "productUrl": "https://link.coupang.com/a/sample4", "isRocket": false, "isFreeShipping": true, "categoryName": "주방용품"},
+ {"productId": 1005, "productName": "무선 미니 핸디 청소기 차량용", "productPrice": 39800, "originalPrice": 59000, "discountRate": 33, "productImage": "https://example.com/vac.jpg", "productUrl": "https://link.coupang.com/a/sample5", "isRocket": true, "isFreeShipping": true, "categoryName": "가전디지털"}
+]

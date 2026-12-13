@@ -1,0 +1,102 @@
+"""한 번 실행 = 상품 1개 선정 → 카피 작성 → 검수 → 스레드 발행(+링크 댓글) → 사이트 갱신 → 기록.
+
+GitHub Actions가 이 파일을 정해진 시간마다 실행한다.
+"""
+import json
+import random
+import sys
+from datetime import datetime, timedelta, timezone
+
+from . import compliance, config, coupang, site, threads_api, writer
+
+
+def load_state() -> dict:
+    if config.STATE_FILE.exists():
+        return json.loads(config.STATE_FILE.read_text(encoding="utf-8"))
+    return {"start_date": None, "posted": {}, "history": []}
+
+
+def save_state(state: dict):
+    state["history"] = state["history"][-300:]
+    config.STATE_FILE.parent.mkdir(exist_ok=True)
+    config.STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def pick_product(candidates: list[dict], state: dict, now: datetime, rng) -> dict | None:
+    cutoff = now - timedelta(days=config.REPOST_AFTER_DAYS)
+    ok = []
+    for p in candidates:
+        if not (p["id"] and p["url"] and p["name"]):
+            continue
+        if not (config.MIN_PRICE <= p["price"] <= config.MAX_PRICE):
+            continue
+        if config.ROCKET_ONLY and not p["rocket"]:
+            continue
+        last = state["posted"].get(p["id"])
+        if last and datetime.fromisoformat(last) > cutoff:
+            continue
+        # 상품명 자체에 위험 표현(효능·최저가 등)이 있으면 아예 다루지 않는다
+        if any(w in p["name"] for w in compliance.BANNED):
+            continue
+        ok.append(p)
+    if not ok:
+        return None
+    # 할인 정보가 있는 상품 우선 (영상 교훈: 가격 메리트가 핵심)
+    ok.sort(key=lambda p: (p.get("discount_rate") or 0, p["source"] == "goldbox"), reverse=True)
+    return rng.choice(ok[:5])
+
+
+def run() -> int:
+    now = datetime.now(timezone.utc)
+    rng = random.Random()
+    state = load_state()
+    if not state["start_date"]:
+        state["start_date"] = now.isoformat()
+
+    days = (now - datetime.fromisoformat(state["start_date"])).days
+    warmup = days < config.WARMUP_DAYS
+    with_link = (not warmup) and rng.random() < config.LINK_RATIO
+    print(f"[info] 운영 {days + 1}일차 · {'예열 기간' if warmup else '수익화 기간'} · 이번 글: "
+          f"{'링크 글' if with_link else '링크 없는 정보 글'}")
+
+    product = pick_product(coupang.fetch_candidates(rng), state, now, rng)
+    if not product:
+        print("[info] 조건에 맞는 새 상품이 없어 이번 회차는 건너뜁니다.")
+        save_state(state)
+        return 0
+    print(f"[info] 선정 상품: {product['name']} / {compliance.won(product['price'])}")
+
+    copy = writer.write(product, with_link)
+    post_text = copy["post"].strip()
+    reply_text = None
+    if with_link:
+        post_text += f"\n\n{config.POST_AD_LABEL}"
+        reply_text = f"{config.DISCLOSURE}\n\n{copy['reply_line'].strip()}\n{product['url']}"
+
+    print("----- 본문 -----\n" + post_text)
+    if reply_text:
+        print("----- 링크 댓글 -----\n" + reply_text)
+    print(f"[info] 작성: {copy['writer']}")
+
+    record = {"at": now.isoformat(), "with_link": with_link, "product": product,
+              "post": post_text, "writer": copy["writer"]}
+
+    if config.DRY_RUN:
+        print("[info] DRY_RUN: 스레드에 올리지 않았습니다.")
+        record["dry_run"] = True
+    else:
+        post_id = threads_api.publish(post_text, image_url=product.get("image"))
+        record["post_id"] = post_id
+        if reply_text:
+            record["reply_id"] = threads_api.publish(reply_text, reply_to=post_id)
+        print(f"[info] 발행 완료: {post_id}")
+
+    state["posted"][product["id"]] = now.isoformat()
+    state["history"].append(record)
+    site.build(state["history"])
+    save_state(state)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(run())

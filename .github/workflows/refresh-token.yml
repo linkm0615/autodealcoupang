@@ -1,0 +1,27 @@
+name: refresh-threads-token
+
+# Threads 장기 토큰은 60일 뒤 만료됩니다. 매주 자동으로 새 60일 토큰으로 갱신해
+# GitHub Secret을 덮어씁니다. (GH_PAT 시크릿 필요)
+on:
+  schedule:
+    - cron: "23 18 * * 0"   # 매주 월요일 03:23 KST
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Refresh and store token
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          NEW=$(python -c "from autodeal import threads_api; print(threads_api.refresh_token())")
+          echo "::add-mask::$NEW"
+          gh secret set THREADS_ACCESS_TOKEN --body "$NEW" --repo "$GITHUB_REPOSITORY"
+          echo "토큰 갱신 완료"
