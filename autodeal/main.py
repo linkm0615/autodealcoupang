@@ -50,10 +50,9 @@ def run() -> int:
     now = datetime.now(timezone.utc)
     rng = random.Random()
     state = load_state()
-    if not state["start_date"]:
-        state["start_date"] = now.isoformat()
-
-    days = (now - datetime.fromisoformat(state["start_date"])).days
+    # 예열 시작일은 '첫 실제 발행' 시점에 기록한다 (키 등록 전 빈 실행·테스트 실행은 제외)
+    start = datetime.fromisoformat(state["start_date"]) if state["start_date"] else now
+    days = (now - start).days
     warmup = days < config.WARMUP_DAYS
     with_link = (not warmup) and rng.random() < config.LINK_RATIO
     print(f"[info] 운영 {days + 1}일차 · {'예열 기간' if warmup else '수익화 기간'} · 이번 글: "
@@ -62,7 +61,6 @@ def run() -> int:
     product = pick_product(coupang.fetch_candidates(rng), state, now, rng)
     if not product:
         print("[info] 조건에 맞는 새 상품이 없어 이번 회차는 건너뜁니다.")
-        save_state(state)
         return 0
     print(f"[info] 선정 상품: {product['name']} / {compliance.won(product['price'])}")
 
@@ -92,6 +90,8 @@ def run() -> int:
             record["reply_id"] = threads_api.publish(reply_text, reply_to=post_id)
         print(f"[info] 발행 완료: {post_id}")
 
+    if not state["start_date"]:
+        state["start_date"] = now.isoformat()
     state["posted"][product["id"]] = now.isoformat()
     state["history"].append(record)
     site.build(state["history"])

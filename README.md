@@ -104,7 +104,7 @@ Claude Pro 또는 Max 구독이 있으면 됩니다.
 
 ### 7. 특가 모음 사이트 켜기
 1. 저장소 → Settings → **Pages** → Source를 "Deploy from a branch"로 바꾸고 `main` 브랜치의 `/docs` 폴더를 고릅니다.
-2. 생성된 주소(`https://아이디.github.io/저장소명/`)를 **스레드 프로필 링크**에 넣습니다.
+2. 생성된 주소 `https://linkm0615.github.io/autodealcoupang/` 를 **스레드 프로필 링크**에 넣습니다.
 
 ### 8. 시험 운행 → 실제 운행
 1. Actions 탭 → **autopost** → **Run workflow**를 누릅니다.
