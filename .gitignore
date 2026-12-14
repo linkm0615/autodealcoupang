@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 .env
+
+# 배포용 파일은 저장소에 올리지 않음
+*.zip
+profile_image.png
