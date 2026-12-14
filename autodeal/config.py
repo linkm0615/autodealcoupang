@@ -13,7 +13,7 @@ def _env(name, default=None):
 
 
 # --- 실행 모드 ---
-DRY_RUN = _env("DRY_RUN", "0") == "1"          # 1이면 스레드에 올리지 않고 결과만 출력
+DRY_RUN = _env("DRY_RUN", "1") != "0"         # 기본은 테스트 모드. DRY_RUN=0 일 때만 스레드에 실제 발행
 MOCK_LLM = _env("MOCK_LLM", "0") == "1"          # 1이면 Claude 호출 없이 템플릿 문구 사용(테스트용)
 USE_FIXTURES = _env("USE_FIXTURES", "0") == "1"  # 1이면 쿠팡 API 대신 fixtures/ 샘플 상품 사용
 

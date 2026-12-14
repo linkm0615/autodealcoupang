@@ -34,7 +34,7 @@ jobs:
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           THREADS_USER_ID: ${{ vars.THREADS_USER_ID }}
-          DRY_RUN: ${{ vars.DRY_RUN || '1' }}   # 기본은 테스트 모드. 실제 발행은 DRY_RUN 변수를 0으로
+          DRY_RUN: ${{ vars.DRY_RUN }}   # 비어 있으면 테스트 모드. 실제 발행은 DRY_RUN 변수를 0으로
           MOCK_LLM: ${{ vars.NO_AI }}   # 1이면 Claude 없이 기본 문구로만 발행
           CATEGORY_IDS: ${{ vars.CATEGORY_IDS }}
           LINK_RATIO: ${{ vars.LINK_RATIO }}
