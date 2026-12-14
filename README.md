@@ -93,7 +93,7 @@ Claude Pro 또는 Max 구독이 있으면 됩니다.
 | Secret | `COUPANG_SECRET_KEY` | 2번 Secret Key |
 | Secret | `THREADS_ACCESS_TOKEN` | 4번 장기 토큰 |
 | Secret | `GH_PAT` | 5번 토큰 |
-| Variable | `DRY_RUN` | 처음엔 `1` (테스트 모드), 확인 후 삭제 |
+| Variable | `DRY_RUN` | 등록하지 않으면 테스트 모드(올리지 않음). 실제 발행을 시작할 때 `0`으로 등록 |
 | Variable | `NO_AI` | (선택) `1`이면 Claude 없이 기본 문구로만 발행. 이때는 Claude 토큰·키 모두 불필요 |
 
 선택 항목(Variables)도 있습니다.
@@ -108,8 +108,8 @@ Claude Pro 또는 Max 구독이 있으면 됩니다.
 
 ### 8. 시험 운행 → 실제 운행
 1. Actions 탭 → **autopost** → **Run workflow**를 누릅니다.
-2. 로그에서 선정 상품과 본문이 제대로 나오는지 확인합니다. `DRY_RUN=1`이라 실제로 올라가지는 않습니다.
-3. 문제가 없으면 `DRY_RUN` 변수를 삭제합니다. **그때부터 완전 자동입니다.**
+2. 로그에서 선정 상품과 본문이 제대로 나오는지 확인합니다. 기본이 테스트 모드라 실제로 올라가지는 않습니다.
+3. 문제가 없으면 Variables에 `DRY_RUN` = `0`을 등록합니다. **그때부터 완전 자동입니다.**
 
 ---
 
