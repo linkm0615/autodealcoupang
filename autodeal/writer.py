@@ -1,4 +1,5 @@
 """Claude로 스레드 카피를 쓰고, 검수에 통과하지 못하면 다시 쓰거나 안전한 템플릿으로 대체한다."""
+import hashlib
 import json
 import subprocess
 
@@ -49,16 +50,47 @@ def _product_brief(p: dict) -> str:
     return "\n".join(lines)
 
 
+def variant(p: dict, choices):
+    key = str(p.get("id") or p["name"]).encode("utf-8")
+    return choices[int.from_bytes(hashlib.sha256(key).digest()[:4], "big") % len(choices)]
+
+
+CHECKS = (
+    (("밀대", "걸레", "청소솔", "브러쉬", "클리너"), "청소할 표면에 쓸 수 있는지 확인해 보세요.", "사용 가능한 표면과 교체용품을 살펴보세요."),
+    (("선반", "트롤리", "수납"), "놓아둘 곳의 폭과 깊이를 재 보세요.", "본체 크기와 이동에 필요한 공간을 비교해 보세요."),
+    (("감귤", "고구마", "과일"), "중량과 구성, 보관 방법을 확인해 보세요.", "먹을 양에 맞는 중량과 상품 구성을 비교해 보세요."),
+    (("강아지", "고양이", "반려"), "반려동물에 맞는 치수인지 확인해 보세요.", "판매 페이지의 치수표와 실측값을 비교해 보세요."),
+)
+
+
+def purchase_checks(p: dict) -> tuple[str, str]:
+    return next(((first, second) for words, first, second in CHECKS if any(w in p["name"] for w in words)),
+                ("필요한 옵션과 구성품이 들어 있는지 확인해 보세요.", "배송비를 포함한 결제 금액을 비교해 보세요."))
+
+
+THREAD_FORMATS = ("가격부터", "질문과 답", "구매 체크", "비교 기준", "상품명부터")
+
+
 def _template(p: dict, with_link: bool) -> dict:
     """Claude가 실패하거나 검수를 통과하지 못할 때 쓰는, 사실만 담은 안전한 문구."""
-    head = f"{p['name']}\n지금 {compliance.won(p['price'])}"
+    name = p["name"]
+    price = f"수집 기준 {compliance.won(p['price'])}"
     if p.get("original_price") and p["original_price"] > p["price"]:
-        head += f" (정가 {compliance.won(p['original_price'])})"
-    tail = "\n로켓배송 상품이에요." if p.get("rocket") else ""
-    post = head + tail
+        price += f" (정가 {compliance.won(p['original_price'])})"
+    first, second = purchase_checks(p)
+    layout = {
+        "가격부터": [price, name, first],
+        "질문과 답": ["주문 전에 뭘 확인할까요?", name, second, price],
+        "구매 체크": [name, "구매 전 체크", first, price],
+        "비교 기준": [second, name, price],
+        "상품명부터": [name, price, second],
+    }
+    lines = layout[variant(p, THREAD_FORMATS)]
+    if p.get("rocket"):
+        lines.append("로켓배송 상품이에요.")
     if not with_link:
-        post += "\n쿠팡에서 상품명으로 검색하면 나와요."
-    return {"post": post, "reply_line": "상품 페이지는 여기 👇"}
+        lines.append("자세한 조건은 쿠팡 상품 페이지에서 확인하세요.")
+    return {"post": "\n".join(lines), "reply_line": "쿠팡에서 옵션과 결제 가격 확인"}
 
 
 def _ask_claude(p: dict, with_link: bool, feedback: str | None) -> dict:
@@ -67,7 +99,7 @@ def _ask_claude(p: dict, with_link: bool, feedback: str | None) -> dict:
         if with_link
         else "이 글에는 링크를 달지 않는다. 궁금하면 쿠팡에서 상품명으로 찾아보라는 식으로 마무리한다. reply_line은 빈 문자열로 둔다."
     )
-    user = f"[상품 정보]\n{_product_brief(p)}\n\n[이번 글 형식]\n{mode}"
+    user = f"[상품 정보]\n{_product_brief(p)}\n\n[이번 글 형식]\n구성: {variant(p, THREAD_FORMATS)}\n{mode}"
     if feedback:
         user += f"\n\n[이전 시안이 검수에서 반려된 이유 - 고쳐서 다시 써라]\n{feedback}"
 

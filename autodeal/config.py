@@ -34,8 +34,8 @@ REPOST_AFTER_DAYS = int(_env("REPOST_AFTER_DAYS", "14"))
 # 시트를 '웹에 게시(CSV)'한 주소. 쿠팡 키가 없으면 이 시트에서 상품을 가져온다.
 _sheet_file = ROOT / "data" / "sheet_url.txt"  # 시트 주소는 비밀값이 아니라 파일로 둬도 됨
 SHEET_CSV_URL = _env("SHEET_CSV_URL") or (_sheet_file.read_text().strip() if _sheet_file.exists() else "")
-SHEET_POSTS_PER_DAY = int(_env("SHEET_POSTS_PER_DAY", "4"))  # 시트 모드 하루 최대 발행 수
-API_POSTS_PER_DAY = int(_env("API_POSTS_PER_DAY", "15"))
+SHEET_POSTS_PER_DAY = int(_env("SHEET_POSTS_PER_DAY", "10"))
+API_POSTS_PER_DAY = int(_env("API_POSTS_PER_DAY", "10"))
 
 # --- 운영 전략 (영상 실험에서 얻은 교훈 반영) ---
 WARMUP_DAYS = int(_env("WARMUP_DAYS", "3"))      # 첫 N일은 링크 없는 글만 올려 계정 예열

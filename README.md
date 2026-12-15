@@ -23,7 +23,7 @@
 쿠팡 파트너스 API는 누적 판매 15만 원 달성 후 최종 승인이 나야 쓸 수 있습니다. 그 전에는 사장님이 구글 시트에 상품을 적어 두면, 나머지(글쓰기·검수·발행·사이트)는 자동으로 돌아갑니다.
 
 - 시트 칸: 링크 / 상품명 / 가격 / 정가(선택) / 이미지 주소(선택) / 로켓배송(O/X)
-- 위에서부터 순서대로 하루 최대 4개 발행 (`SHEET_POSTS_PER_DAY`로 조절)
+- 위에서부터 순서대로 하루 최대 10개 발행 (`SHEET_POSTS_PER_DAY`로 조절)
 - 시트 주소(웹에 게시 → CSV)는 `data/sheet_url.txt`에 한 줄로 저장
 - 쿠팡 키를 등록하면 시트 없이 완전 자동 모드로 바뀝니다
 
@@ -168,9 +168,9 @@ python -m autodeal.main --channel wordpress
 | Secret | `WP_APP_PASSWORD` | 해당 사용자의 WordPress 애플리케이션 비밀번호 |
 | Secret | `WP_COM_ACCESS_TOKEN` | `*.wordpress.com` 사이트용 OAuth 토큰. 이때 `WP_USER`와 `WP_APP_PASSWORD`는 생략 |
 | Variable | `WP_SHEET_CSV_URL` | 선택. WordPress 전용 구글 시트 CSV 주소. 비우면 기존 `SHEET_CSV_URL` 사용 |
-| Variable | `WP_POSTS_PER_DAY` | 선택. 기본 2건 |
+| Variable | `WP_POSTS_PER_DAY` | 선택. 기본 10건 |
 | Variable | `WP_DRY_RUN` | 실제 발행을 승인한 뒤 `0` |
-| Variable | `WP_ENABLE_SCHEDULE` | 예약 실행을 승인한 뒤 `1`. 한국시간 10:17, 18:17 |
+| Variable | `WP_ENABLE_SCHEDULE` | 예약 실행을 승인한 뒤 `1`. 한국시간 10:17~19:17에 매시간 1회 |
 
 먼저 Actions의 **autopost-wordpress**에서 `publish`를 끈 채 실행해 글을 확인합니다. 수동 실제 발행은 기본 브랜치에서 `WP_DRY_RUN=0`과 `publish`가 모두 설정돼야 합니다. 새 채널은 첫 3일간 구매 링크 없이 발행하고, 이후에도 구매 링크 글은 최대 70% 확률로 선택합니다. 첫 문단에는 대가성 고지를 표시하고, 게시 직전에 `compliance.check()`를 적용합니다.
 

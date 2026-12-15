@@ -2,8 +2,8 @@ name: autopost-wordpress
 
 on:
   schedule:
-    # KST 10:17, 18:17. 예약 실행은 WP_ENABLE_SCHEDULE=1일 때만 작동한다.
-    - cron: "17 1,9 * * *"
+    # KST 10:17–19:17, 매시간 한 건. 예약 실행은 WP_ENABLE_SCHEDULE=1일 때만 작동한다.
+    - cron: "17 1-10 * * *"
   workflow_dispatch:
     inputs:
       publish:
