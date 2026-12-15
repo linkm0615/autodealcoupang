@@ -71,8 +71,13 @@ def _ask_claude(p: dict, with_link: bool, feedback: str | None) -> dict:
     if feedback:
         user += f"\n\n[이전 시안이 검수에서 반려된 이유 - 고쳐서 다시 써라]\n{feedback}"
 
+    return request_copy(user, SYSTEM, SCHEMA)
+
+
+def request_copy(user: str, system: str, schema: dict) -> dict:
+    """채널별 프롬프트와 스키마를 공통 Claude 백엔드로 보낸다."""
     if config.CLAUDE_BACKEND == "subscription":
-        return _ask_claude_code(user)
+        return _ask_claude_code(user, system, schema)
 
     import anthropic  # 필요할 때만 import
 
@@ -80,10 +85,10 @@ def _ask_claude(p: dict, with_link: bool, feedback: str | None) -> dict:
     resp = client.beta.messages.create(
         model=config.CLAUDE_MODEL,
         max_tokens=16000,
-        system=SYSTEM,
+        system=system,
         messages=[{"role": "user", "content": user}],
         output_config={"effort": config.CLAUDE_EFFORT,
-                       "format": {"type": "json_schema", "schema": SCHEMA}},
+                       "format": {"type": "json_schema", "schema": schema}},
         betas=["server-side-fallback-2026-07-01"],
         fallbacks="default",  # 안전 분류기가 거절하면 서버가 다른 모델로 자동 재시도
     )
@@ -93,14 +98,14 @@ def _ask_claude(p: dict, with_link: bool, feedback: str | None) -> dict:
     return json.loads(text)
 
 
-def _ask_claude_code(user: str) -> dict:
+def _ask_claude_code(user: str, system: str = SYSTEM, schema: dict = SCHEMA) -> dict:
     """Claude 구독(Pro/Max)으로 글쓰기: Claude Code CLI를 도구 없이 한 번만 호출한다.
     추가 결제 없이 구독 사용량 안에서 처리된다."""
     cmd = ["claude", "-p", user,
            "--output-format", "json",
            "--tools", "",                       # 파일·명령 실행 도구 없이 글만 쓰게 함
-           "--system-prompt", SYSTEM,
-           "--json-schema", json.dumps(SCHEMA, ensure_ascii=False)]
+           "--system-prompt", system,
+           "--json-schema", json.dumps(schema, ensure_ascii=False)]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
     if r.returncode != 0:
         raise RuntimeError(f"claude CLI 실패: {r.stderr[-300:] or r.stdout[-300:]}")
@@ -108,10 +113,16 @@ def _ask_claude_code(user: str) -> dict:
     if data.get("is_error"):
         raise RuntimeError(f"claude CLI 오류: {data.get('result')}")
     out = data.get("structured_output") or json.loads(data["result"])
-    return {"post": out["post"], "reply_line": out.get("reply_line", "")}
+    if schema is SCHEMA:
+        return {"post": out["post"], "reply_line": out.get("reply_line", "")}
+    return out
 
 
-def write(p: dict, with_link: bool) -> dict:
+def write(p: dict, with_link: bool, channel: str = "threads") -> dict:
+    if channel != "threads":
+        from .channels import CHANNELS
+
+        return CHANNELS[channel].write(p, with_link)
     if config.MOCK_LLM:
         out = _template(p, with_link)
         out["writer"] = "template(mock)"

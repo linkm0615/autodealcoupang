@@ -142,3 +142,38 @@ Claude Pro 또는 Max 구독이 있으면 됩니다.
 pip install -r requirements.txt
 DRY_RUN=1 MOCK_LLM=1 USE_FIXTURES=1 python -m autodeal.main   # API 키 없이 전체 흐름 확인
 ```
+# WordPress 채널
+
+기존 스레드 상품 소스를 함께 쓰는 WordPress 구매 가이드 채널입니다. 구글 시트는 공개 CSV 주소나 로컬 CSV를 사용할 수 있습니다. 로컬 CSV에는 링크·상품명·가격을 입력합니다. 기존 스레드 양식과 **쿠팡 파트너스 상품입력 양식** 모두 WordPress에서 읽을 수 있습니다.
+
+### 로컬 미리보기
+
+PowerShell에서 저장소 폴더를 열고 실행합니다.
+
+```powershell
+$env:DRY_RUN = '1'
+$env:MOCK_LLM = '1'
+$env:USE_FIXTURES = '1'
+python -m autodeal.main --channel wordpress
+```
+
+본인 CSV로 미리보려면 `USE_FIXTURES`를 `0`으로 바꾸고 `SHEET_CSV_URL`에 CSV 파일 경로나 구글 시트의 웹 게시 CSV 주소를 지정합니다. 쿠팡 API 키 두 개가 이미 설정돼 있다면 기존 수집 규칙에 따라 공식 API가 우선합니다. `DRY_RUN` 기본값은 `1`이며 미리보기에서 발행하거나 발행 기록을 저장하지 않습니다. 테스트 상품은 `DRY_RUN=0`이어도 발행되지 않습니다.
+
+### GitHub Actions 설정
+
+| 위치 | 이름 | 값 |
+| --- | --- | --- |
+| Variable | `WP_URL` | 리디렉션 없이 REST API에 접근할 수 있는 WordPress HTTPS 주소 |
+| Secret | `WP_USER` | 글을 게시할 권한이 있는 WordPress 사용자명 |
+| Secret | `WP_APP_PASSWORD` | 해당 사용자의 WordPress 애플리케이션 비밀번호 |
+| Secret | `WP_COM_ACCESS_TOKEN` | `*.wordpress.com` 사이트용 OAuth 토큰. 이때 `WP_USER`와 `WP_APP_PASSWORD`는 생략 |
+| Variable | `WP_SHEET_CSV_URL` | 선택. WordPress 전용 구글 시트 CSV 주소. 비우면 기존 `SHEET_CSV_URL` 사용 |
+| Variable | `WP_POSTS_PER_DAY` | 선택. 기본 2건 |
+| Variable | `WP_DRY_RUN` | 실제 발행을 승인한 뒤 `0` |
+| Variable | `WP_ENABLE_SCHEDULE` | 예약 실행을 승인한 뒤 `1`. 한국시간 10:17, 18:17 |
+
+먼저 Actions의 **autopost-wordpress**에서 `publish`를 끈 채 실행해 글을 확인합니다. 수동 실제 발행은 기본 브랜치에서 `WP_DRY_RUN=0`과 `publish`가 모두 설정돼야 합니다. 새 채널은 첫 3일간 구매 링크 없이 발행하고, 이후에도 구매 링크 글은 최대 70% 확률로 선택합니다. 첫 문단에는 대가성 고지를 표시하고, 게시 직전에 `compliance.check()`를 적용합니다.
+
+WordPress는 로컬의 `data/state-wordpress.json`에 자체 발행 기록을 저장합니다. Actions는 이 파일만 `wordpress-state` 브랜치에 저장합니다. 같은 상품의 WordPress 슬러그가 이미 있다면 게시 상태와 URL을 조회합니다. 동일 상품은 WordPress에서 한 번 발행되고 스레드 발행 여부와 무관합니다. 기존 스레드 작업의 상태, 사이트 갱신, 예약은 기존 명령으로 운영합니다.
+
+이미지는 기본적으로 생략합니다. 이미지 사용권을 확인한 상품만 공급하는 경우 `WP_USE_PRODUCT_IMAGES=1`로 승인된 쿠팡 CDN 원본 URL을 본문에 표시할 수 있습니다. 카피는 기본 템플릿을 사용합니다. Claude 사용을 승인하면 `WP_USE_AI=1`을 지정합니다. 구독 방식은 `WP_CLAUDE_BACKEND=subscription`과 기존 구독 토큰 Secret이 필요하고, API 방식은 API 키 Secret이 필요합니다. Claude는 확인할 구매 항목만 선택하며 상품 정보는 시트 또는 공식 API에서 가져옵니다.

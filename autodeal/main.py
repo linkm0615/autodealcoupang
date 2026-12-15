@@ -118,4 +118,17 @@ def run() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(run())
+    if len(sys.argv) == 1:
+        sys.exit(run())
+
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--channel", choices=("threads", "wordpress"), required=True)
+    args = parser.parse_args()
+    if args.channel == "threads":
+        sys.exit(run())
+
+    from .channels import CHANNELS
+
+    sys.exit(CHANNELS[args.channel].run(pick_product))

@@ -42,6 +42,13 @@ jobs:
           WARMUP_DAYS: ${{ vars.WARMUP_DAYS }}
           SITE_TITLE: ${{ vars.SITE_TITLE }}
         run: python -m autodeal.main
+      - name: Sync public deals catalog
+        if: vars.DEALS_PUBLISH == '1'
+        env:
+          DEALS_PUBLISH: ${{ vars.DEALS_PUBLISH }}
+          SHEET_CSV_URL: ${{ vars.SHEET_CSV_URL }}
+          SITE_TITLE: ${{ vars.SITE_TITLE }}
+        run: python -m autodeal.channels.deals
       - name: Save state & site
         run: |
           git config user.name "autodeal-bot"

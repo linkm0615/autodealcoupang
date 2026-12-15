@@ -26,7 +26,7 @@ box-shadow:0 1px 2px rgba(0,0,0,.05)}
 """
 
 
-def build(history: list[dict]):
+def build(history: list[dict], *, sheet_catalog: bool = False):
     items = [h for h in history if h.get("with_link")][-config.SITE_MAX_ITEMS:][::-1]
     cards = []
     for h in items:
@@ -36,12 +36,15 @@ def build(history: list[dict]):
         tags = " · ".join(t for t, ok in (("로켓배송", p.get("rocket")),
                                           ("무료배송", p.get("free_shipping"))) if ok)
         when = datetime.fromisoformat(h["at"]).astimezone(KST).strftime("%m/%d %H:%M")
+        image = ("" if sheet_catalog else
+                 f'<img src="{html.escape(p.get("image") or "")}" alt="" loading="lazy">')
+        price_label = "시트 입력 가격" if sheet_catalog else "기준 가격"
         cards.append(
             f'<a class="card" href="{html.escape(p["url"])}" target="_blank" rel="sponsored noopener">'
-            f'<img src="{html.escape(p.get("image") or "")}" alt="" loading="lazy">'
+            f'{image}'
             f'<div><div class="name">{html.escape(p["name"])}</div>'
             f'<div class="price">{compliance.won(p["price"])}{orig}</div>'
-            f'<div class="tags">{tags}</div><div class="when">{when} 기준 가격 · 변동될 수 있음</div>'
+            f'<div class="tags">{tags}</div><div class="when">{when} {price_label} · 변동될 수 있음</div>'
             f"</div></a>"
         )
     now = datetime.now(KST).strftime("%Y-%m-%d %H:%M")

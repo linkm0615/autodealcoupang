@@ -1,0 +1,80 @@
+name: autopost-wordpress
+
+on:
+  schedule:
+    # KST 10:17, 18:17. 예약 실행은 WP_ENABLE_SCHEDULE=1일 때만 작동한다.
+    - cron: "17 1,9 * * *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "실제 발행 요청 (WP_DRY_RUN=0도 필요)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autopost-wordpress
+  cancel-in-progress: false
+
+jobs:
+  wordpress:
+    if: github.event_name == 'workflow_dispatch' || vars.WP_ENABLE_SCHEDULE == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DRY_RUN: ${{ github.ref_name == github.event.repository.default_branch && vars.WP_DRY_RUN == '0' && (github.event_name == 'schedule' || inputs.publish) && '0' || '1' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - if: vars.WP_USE_AI == '1' && vars.WP_CLAUDE_BACKEND == 'subscription'
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Checkout WordPress state
+        run: |
+          state_dir="$RUNNER_TEMP/wordpress-state"
+          existing="$(git ls-remote origin refs/heads/wordpress-state)"
+          if [ -n "$existing" ]; then
+            git fetch origin refs/heads/wordpress-state
+            git worktree add --detach "$state_dir" FETCH_HEAD
+          else
+            git worktree add --detach "$state_dir" HEAD
+            git -C "$state_dir" switch --orphan wordpress-state
+          fi
+      - name: Run WordPress channel
+        env:
+          WP_STATE_FILE: ${{ runner.temp }}/wordpress-state/data/state-wordpress.json
+          WP_URL: ${{ vars.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          WP_COM_ACCESS_TOKEN: ${{ secrets.WP_COM_ACCESS_TOKEN }}
+          WP_POSTS_PER_DAY: ${{ vars.WP_POSTS_PER_DAY }}
+          WP_USE_PRODUCT_IMAGES: ${{ vars.WP_USE_PRODUCT_IMAGES }}
+          WP_USE_AI: ${{ vars.WP_USE_AI }}
+          CLAUDE_BACKEND: ${{ vars.WP_CLAUDE_BACKEND || 'api' }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ vars.WP_USE_AI == '1' && vars.WP_CLAUDE_BACKEND == 'subscription' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
+          ANTHROPIC_API_KEY: ${{ vars.WP_USE_AI == '1' && vars.WP_CLAUDE_BACKEND != 'subscription' && secrets.ANTHROPIC_API_KEY || '' }}
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
+          COUPANG_SUB_ID: ${{ vars.WP_COUPANG_SUB_ID || 'wordpress' }}
+          SHEET_CSV_URL: ${{ vars.WP_SHEET_CSV_URL || vars.SHEET_CSV_URL }}
+        run: |
+          for value in "$WP_USER" "$WP_APP_PASSWORD" "$WP_COM_ACCESS_TOKEN" "$ANTHROPIC_API_KEY" "$CLAUDE_CODE_OAUTH_TOKEN" "$COUPANG_ACCESS_KEY" "$COUPANG_SECRET_KEY"; do
+            if [ -n "$value" ]; then
+              printf '::add-mask::%s\n' "$value"
+            fi
+          done
+          python -m autodeal.main --channel wordpress
+      - name: Save WordPress state
+        if: env.DRY_RUN == '0'
+        working-directory: ${{ runner.temp }}/wordpress-state
+        run: |
+          if [ ! -f data/state-wordpress.json ]; then exit 0; fi
+          git add -- data/state-wordpress.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=autodeal-bot -c user.email=autodeal-bot@users.noreply.github.com commit -m "autodeal: save WordPress state"
+          git push origin HEAD:refs/heads/wordpress-state

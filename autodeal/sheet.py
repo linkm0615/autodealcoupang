@@ -11,7 +11,7 @@ from . import config
 
 # 시트 첫 줄(제목 행)의 이름 → 내부 키. 띄어쓰기·괄호 설명은 무시하고 앞부분으로 찾는다.
 COLUMNS = {
-    "링크": "url", "상품명": "name", "가격": "price", "정가": "original_price",
+    "링크": "url", "파트너스상품링크": "url", "상품명": "name", "가격": "price", "정가": "original_price",
     "이미지": "image", "로켓": "rocket", "카테고리": "category", "메모": None,
 }
 
@@ -22,7 +22,7 @@ def _num(v: str) -> int:
 
 
 def _key(header: str):
-    h = header.replace(" ", "")
+    h = header.lstrip("\ufeff").replace(" ", "")
     for k, v in COLUMNS.items():
         if h.startswith(k):
             return v
