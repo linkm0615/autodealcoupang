@@ -75,6 +75,17 @@ def fetch_candidates(rng) -> list[dict]:
     if config.USE_FIXTURES:
         with open(config.ROOT / "fixtures" / "sample_products.json", encoding="utf-8") as f:
             return [_normalize(i, "fixture") for i in json.load(f)]
+    if not (config.COUPANG_ACCESS_KEY and config.COUPANG_SECRET_KEY):
+        # 쿠팡 API 승인 전: 구글 시트에서 사장님이 고른 상품 사용
+        if not config.SHEET_CSV_URL:
+            print("[info] 쿠팡 키도, 구글 시트 주소도 없어 이번 회차는 건너뜁니다.")
+            return []
+        from . import sheet
+        try:
+            return sheet.fetch()
+        except Exception as e:
+            print(f"[warn] 구글 시트 읽기 실패: {e}")
+            return []
     items = []
     try:
         items += goldbox()

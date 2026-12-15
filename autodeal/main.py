@@ -28,19 +28,26 @@ def pick_product(candidates: list[dict], state: dict, now: datetime, rng) -> dic
     for p in candidates:
         if not (p["id"] and p["url"] and p["name"]):
             continue
-        if not (config.MIN_PRICE <= p["price"] <= config.MAX_PRICE):
-            continue
-        if config.ROCKET_ONLY and not p["rocket"]:
-            continue
-        last = state["posted"].get(p["id"])
-        if last and datetime.fromisoformat(last) > cutoff:
-            continue
+        if p["source"] == "sheet":
+            # 사장님이 직접 고른 상품: 가격·로켓 조건은 적용하지 않고, 한 번 올린 링크는 다시 올리지 않음
+            if p["id"] in state["posted"]:
+                continue
+        else:
+            if not (config.MIN_PRICE <= p["price"] <= config.MAX_PRICE):
+                continue
+            if config.ROCKET_ONLY and not p["rocket"]:
+                continue
+            last = state["posted"].get(p["id"])
+            if last and datetime.fromisoformat(last) > cutoff:
+                continue
         # 상품명 자체에 위험 표현(효능·최저가 등)이 있으면 아예 다루지 않는다
         if any(w in p["name"] for w in compliance.BANNED):
             continue
         ok.append(p)
     if not ok:
         return None
+    if ok[0]["source"] == "sheet":
+        return ok[0]  # 시트는 위에서부터 순서대로
     # 할인 정보가 있는 상품 우선 (영상 교훈: 가격 메리트가 핵심)
     ok.sort(key=lambda p: (p.get("discount_rate") or 0, p["source"] == "goldbox"), reverse=True)
     return rng.choice(ok[:5])
@@ -57,6 +64,17 @@ def run() -> int:
     with_link = (not warmup) and rng.random() < config.LINK_RATIO
     print(f"[info] 운영 {days + 1}일차 · {'예열 기간' if warmup else '수익화 기간'} · 이번 글: "
           f"{'링크 글' if with_link else '링크 없는 정보 글'}")
+
+    # 하루 발행 수 제한 (한국시간 기준). 시트 모드는 상품이 금방 바닥나지 않게 적게 올린다.
+    kst = timezone(timedelta(hours=9))
+    today = now.astimezone(kst).date()
+    posted_today = sum(1 for h in state["history"]
+                       if datetime.fromisoformat(h["at"]).astimezone(kst).date() == today)
+    api_mode = bool(config.COUPANG_ACCESS_KEY and config.COUPANG_SECRET_KEY) or config.USE_FIXTURES
+    limit = config.API_POSTS_PER_DAY if api_mode else config.SHEET_POSTS_PER_DAY
+    if posted_today >= limit:
+        print(f"[info] 오늘 발행 한도({limit}개)를 채워 이번 회차는 건너뜁니다.")
+        return 0
 
     product = pick_product(coupang.fetch_candidates(rng), state, now, rng)
     if not product:
