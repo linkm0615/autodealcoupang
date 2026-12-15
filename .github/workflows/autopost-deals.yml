@@ -1,0 +1,43 @@
+name: autopost-deals
+
+on:
+  schedule:
+    - cron: "27 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: autopost-deals
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.DEALS_PUBLISH == '1' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install 'requests>=2.31,<3'
+      - name: Build deals catalog from Google Sheets
+        env:
+          DEALS_PUBLISH: '1'
+          DEALS_OUTPUT_DIR: ${{ runner.temp }}/deals
+          SHEET_CSV_URL: ${{ vars.SHEET_CSV_URL }}
+          SITE_TITLE: ${{ vars.SITE_TITLE }}
+        run: python -m autodeal.channels.deals
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/deals
+      - id: deployment
+        uses: actions/deploy-pages@v4

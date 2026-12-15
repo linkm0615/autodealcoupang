@@ -3,6 +3,7 @@
 import os
 import random
 from datetime import datetime, timezone
+from pathlib import Path
 
 from .. import compliance, config, site
 from .wordpress import allowed_product, fetch_candidates
@@ -21,7 +22,8 @@ def run() -> int:
     published = datetime.now(timezone.utc).isoformat()
     history = [{"at": published, "with_link": True,
                 "product": product} for product in reversed(products)]
-    site.build(history, sheet_catalog=True)
+    destination = os.getenv("DEALS_OUTPUT_DIR")
+    site.build(history, sheet_catalog=True, output_dir=Path(destination) if destination else None)
     return 0
 
 

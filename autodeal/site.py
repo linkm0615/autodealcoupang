@@ -26,7 +26,7 @@ box-shadow:0 1px 2px rgba(0,0,0,.05)}
 """
 
 
-def build(history: list[dict], *, sheet_catalog: bool = False):
+def build(history: list[dict], *, sheet_catalog: bool = False, output_dir=None):
     items = [h for h in history if h.get("with_link")][-config.SITE_MAX_ITEMS:][::-1]
     cards = []
     for h in items:
@@ -56,5 +56,6 @@ def build(history: list[dict], *, sheet_catalog: bool = False):
 <div class="meta">마지막 업데이트 {now} · 매시간 자동 갱신</div></header>
 <p class="notice">{html.escape(config.DISCLOSURE)}</p>
 <main>{''.join(cards) or '<p>아직 등록된 특가가 없습니다.</p>'}</main></body></html>"""
-    config.SITE_DIR.mkdir(exist_ok=True)
-    (config.SITE_DIR / "index.html").write_text(page, encoding="utf-8")
+    output_dir = output_dir or config.SITE_DIR
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "index.html").write_text(page, encoding="utf-8")
