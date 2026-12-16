@@ -253,6 +253,13 @@ def run(pick_product) -> int:
     if count >= limit:
         print(f"[info] WordPress 일일 발행 한도({limit}건)")
         return 0
+    # GitHub 예약 실행 누락 대비로 15분마다 깨우므로, 글 사이 최소 간격을 지킨다
+    gap_min = int(os.getenv("WP_MIN_GAP_MINUTES") or config.MIN_GAP_MINUTES)
+    if state["history"]:
+        gap = now - datetime.fromisoformat(state["history"][-1]["at"])
+        if gap < timedelta(minutes=gap_min):
+            print(f"[info] 직전 WordPress 글과 {int(gap.total_seconds() // 60)}분 차이 (최소 {gap_min}분)")
+            return 0
     candidates = [p for p in fetch_candidates(rng) if p["id"] not in state["posted"] and allowed_product(p)]
     product = pick_product(candidates, state, now, rng)
     if not product:

@@ -2,8 +2,10 @@ name: autopost-wordpress
 
 on:
   schedule:
-    # KST 10:17–19:17, 매시간 한 건. 예약 실행은 WP_ENABLE_SCHEDULE=1일 때만 작동한다.
-    - cron: "17 1-10 * * *"
+    # KST 10:00–19:59, 15분마다 깨움. GitHub 예약 실행은 자주 누락되므로 자주 깨우고,
+    # 실제 간격은 WP_MIN_GAP_MINUTES(기본 45분)와 하루 한도로 조절한다.
+    # 예약 실행은 WP_ENABLE_SCHEDULE=1일 때만 작동한다.
+    - cron: "11,26,41,56 1-10 * * *"
   workflow_dispatch:
     inputs:
       publish:
@@ -53,6 +55,7 @@ jobs:
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
           WP_COM_ACCESS_TOKEN: ${{ secrets.WP_COM_ACCESS_TOKEN }}
           WP_POSTS_PER_DAY: ${{ vars.WP_POSTS_PER_DAY }}
+          WP_MIN_GAP_MINUTES: ${{ vars.WP_MIN_GAP_MINUTES }}
           WP_USE_PRODUCT_IMAGES: ${{ vars.WP_USE_PRODUCT_IMAGES }}
           WP_USE_AI: ${{ vars.WP_USE_AI }}
           CLAUDE_BACKEND: ${{ vars.WP_CLAUDE_BACKEND || 'api' }}
