@@ -2,7 +2,8 @@
  "start_date": "2026-12-15T08:35:14.696428+00:00",
  "posted": {
   "https://link.coupang.com/a/juVI045h4C": "2026-12-15T08:35:14.696428+00:00",
-  "https://link.coupang.com/a/juVQOGayxo": "2026-12-16T00:15:03.342004+00:00"
+  "https://link.coupang.com/a/juVQOGayxo": "2026-12-16T00:15:03.342004+00:00",
+  "https://link.coupang.com/a/juVV59Shwa": "2026-12-16T12:19:24.365992+00:00"
  },
  "history": [
   {
@@ -44,6 +45,26 @@
    "post": "주문 전에 뭘 확인할까요?\n엠페니 다용도 청소솔 청소브러쉬, 화이트, 2개\n사용 가능한 표면과 교체용품을 살펴보세요.\n수집 기준 5,400원\n자세한 조건은 쿠팡 상품 페이지에서 확인하세요.",
    "writer": "template(mock)",
    "post_id": "18104557469089430"
+  },
+  {
+   "at": "2026-12-16T12:19:24.365992+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/juVV59Shwa",
+    "name": "이동식 틈새 트롤리",
+    "price": 5870,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/juVV59Shwa",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "주문 전에 뭘 확인할까요?\n이동식 틈새 트롤리\n본체 크기와 이동에 필요한 공간을 비교해 보세요.\n수집 기준 5,870원\n자세한 조건은 쿠팡 상품 페이지에서 확인하세요.",
+   "writer": "template(mock)",
+   "post_id": "18092441864304350"
   }
  ]
 }
