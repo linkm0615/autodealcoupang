@@ -18,7 +18,8 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # 한 번 시작되면 최대 5시간 반 동안 15분마다 발행 여부를 확인한다 (GitHub 작업 한도 6시간)
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,11 +46,21 @@ jobs:
           LINK_RATIO: ${{ vars.LINK_RATIO }}
           WARMUP_DAYS: ${{ vars.WARMUP_DAYS }}
           SITE_TITLE: ${{ vars.SITE_TITLE }}
-        run: python -m autodeal.main
-      - name: Save state & site
+          LOOP_MINUTES: '330'
         run: |
           git config user.name "autodeal-bot"
           git config user.email "autodeal-bot@users.noreply.github.com"
-          git add data docs
-          git diff --cached --quiet || git commit -m "autodeal: $(date -u +%Y-%m-%dT%H:%M)"
-          git push
+          # GitHub 예약 실행은 자주 누락된다. 그래서 한 번 깨어나면 끝내지 않고
+          # 15분마다 발행 여부를 확인한다. 실제 발행은 코드의 시간대(09~23시)·최소 간격·하루 한도가 결정한다.
+          end=$(( $(date +%s) + LOOP_MINUTES * 60 ))
+          while :; do
+            python -m autodeal.main || echo "[warn] 이번 회차 실패, 다음 회차에 다시 시도"
+            git add data docs
+            if ! git diff --cached --quiet; then
+              git commit -q -m "autodeal: $(date -u +%Y-%m-%dT%H:%M)"
+              for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
+            fi
+            [ "$(date +%s)" -ge "$end" ] && break
+            [ "$(TZ=Asia/Seoul date +%-H)" -ge 0 ] && [ "$(TZ=Asia/Seoul date +%-H)" -lt 9 ] && break
+            sleep 900
+          done

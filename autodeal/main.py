@@ -67,6 +67,10 @@ def run() -> int:
 
     # 하루 발행 수 제한 (한국시간 기준). 시트 모드는 상품이 금방 바닥나지 않게 적게 올린다.
     kst = timezone(timedelta(hours=9))
+    hour = now.astimezone(kst).hour
+    if not config.POST_START_HOUR <= hour <= config.POST_END_HOUR:
+        print(f"[info] 발행 시간대({config.POST_START_HOUR}~{config.POST_END_HOUR}시)가 아니라 건너뜁니다.")
+        return 0
     today = now.astimezone(kst).date()
     posted_today = sum(1 for h in state["history"]
                        if datetime.fromisoformat(h["at"]).astimezone(kst).date() == today)
@@ -112,7 +116,12 @@ def run() -> int:
         post_id = threads_api.publish(post_text, image_url=product.get("image"))
         record["post_id"] = post_id
         if reply_text:
-            record["reply_id"] = threads_api.publish(reply_text, reply_to=post_id)
+            # 본문은 이미 올라갔으므로 댓글이 실패해도 기록은 남긴다 (같은 상품 재발행 방지)
+            try:
+                record["reply_id"] = threads_api.publish(reply_text, reply_to=post_id)
+            except Exception as e:
+                record["reply_error"] = str(e)[:200]
+                print(f"[warn] 링크 댓글 실패 (본문은 발행됨): {e}")
         print(f"[info] 발행 완료: {post_id}")
 
     if not state["start_date"]:

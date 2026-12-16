@@ -35,6 +35,8 @@ REPOST_AFTER_DAYS = int(_env("REPOST_AFTER_DAYS", "14"))
 _sheet_file = ROOT / "data" / "sheet_url.txt"  # 시트 주소는 비밀값이 아니라 파일로 둬도 됨
 SHEET_CSV_URL = _env("SHEET_CSV_URL") or (_sheet_file.read_text().strip() if _sheet_file.exists() else "")
 SHEET_POSTS_PER_DAY = int(_env("SHEET_POSTS_PER_DAY", "10"))
+POST_START_HOUR = int(_env("POST_START_HOUR", "9"))   # 한국시간 발행 시작 시각
+POST_END_HOUR = int(_env("POST_END_HOUR", "23"))      # 이 시각대(23:00~23:59)까지 발행
 MIN_GAP_MINUTES = int(_env("MIN_GAP_MINUTES", "45"))  # 글 사이 최소 간격(분)
 API_POSTS_PER_DAY = int(_env("API_POSTS_PER_DAY", "10"))
 
