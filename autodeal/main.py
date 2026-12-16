@@ -75,6 +75,13 @@ def run() -> int:
     if posted_today >= limit:
         print(f"[info] 오늘 발행 한도({limit}개)를 채워 이번 회차는 건너뜁니다.")
         return 0
+    # GitHub 예약 실행은 자주 누락되므로 15분마다 깨우고, 대신 글 사이 최소 간격을 지킨다
+    if state["history"]:
+        gap = now - datetime.fromisoformat(state["history"][-1]["at"])
+        if gap < timedelta(minutes=config.MIN_GAP_MINUTES):
+            print(f"[info] 직전 글과 {int(gap.total_seconds() // 60)}분 차이라 이번 회차는 건너뜁니다 "
+                  f"(최소 간격 {config.MIN_GAP_MINUTES}분).")
+            return 0
 
     product = pick_product(coupang.fetch_candidates(rng), state, now, rng)
     if not product:

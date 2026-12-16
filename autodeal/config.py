@@ -35,6 +35,7 @@ REPOST_AFTER_DAYS = int(_env("REPOST_AFTER_DAYS", "14"))
 _sheet_file = ROOT / "data" / "sheet_url.txt"  # 시트 주소는 비밀값이 아니라 파일로 둬도 됨
 SHEET_CSV_URL = _env("SHEET_CSV_URL") or (_sheet_file.read_text().strip() if _sheet_file.exists() else "")
 SHEET_POSTS_PER_DAY = int(_env("SHEET_POSTS_PER_DAY", "10"))
+MIN_GAP_MINUTES = int(_env("MIN_GAP_MINUTES", "45"))  # 글 사이 최소 간격(분)
 API_POSTS_PER_DAY = int(_env("API_POSTS_PER_DAY", "10"))
 
 # --- 운영 전략 (영상 실험에서 얻은 교훈 반영) ---
