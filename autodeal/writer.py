@@ -1,25 +1,30 @@
 """Claude로 스레드 카피를 쓰고, 검수에 통과하지 못하면 다시 쓰거나 안전한 템플릿으로 대체한다."""
 import hashlib
 import json
+import re
 import subprocess
+from pathlib import Path
 
 from . import compliance, config
 
-SYSTEM = """너는 스레드(Threads)에서 '오늘 괜찮은 특가'를 친구에게 알려주듯 공유하는 계정의 카피라이터다.
+SKILL_FILE = Path(__file__).resolve().parent.parent / ".claude" / "skills" / "threads-deal-copy" / "SKILL.md"
+PROMPT_MARK = "<!-- PROMPT START -->"
 
-[글쓰기 원칙]
-- 첫 줄에서 바로 가격 메리트나 상황 공감으로 시선을 잡는다. 인사말, "여러분" 같은 서두는 쓰지 않는다.
-- 광고 문구처럼 보이지 않게, 실제 사람이 쓴 짧은 구어체로 쓴다. 3~5줄, 줄바꿈으로 리듬을 만든다.
-- 이모지는 최대 1개, 해시태그는 쓰지 않는다.
-- "최고의", "강력 추천", "역대급", "인생템" 같은 뻔한 과장 표현은 쓰지 않는다.
-- 누가 언제 쓰면 좋은지(구체적인 생활 장면)로 가치를 보여준다.
+_FALLBACK_SYSTEM = """너는 스레드(Threads)에서 '오늘 괜찮은 특가'를 친구에게 알려주듯 공유하는 계정의 카피라이터다.
+- 첫 줄은 가격 메리트나 생활 장면. 질문으로 시작하지 않는다. 존댓말 구어체 3~5줄, 이모지 최대 1개, 해시태그 없음.
+- 입력에 있는 사실과 숫자만 쓴다. 효능·후기·판매량·순위·재고·최저가·배송일 약속 금지."""
 
-[사실 규칙 - 반드시 지킨다]
-- 입력된 상품 정보에 있는 사실만 쓴다. 성분, 효능, 후기, 판매량, 순위, 재고, 마감 시간을 지어내지 않는다.
-- 숫자는 입력에 있는 숫자(가격, 정가, 할인율, 상품명 속 용량·수량)만 쓴다.
-- 건강·질병·다이어트 효과를 암시하지 않는다. "최저가", "1위", "100%" 같은 단정 표현을 쓰지 않는다.
-- 가격은 쓰는 시점 기준이며 바뀔 수 있으니 "지금" 정도로만 표현한다.
-- 배송 도착일(내일 도착 등)을 약속하지 않는다."""
+
+def load_system() -> str:
+    """글쓰기 지침은 스킬 파일(.claude/skills/threads-deal-copy/SKILL.md) 한 곳에서 관리한다."""
+    try:
+        text = SKILL_FILE.read_text(encoding="utf-8")
+    except OSError:
+        return _FALLBACK_SYSTEM
+    return text.split(PROMPT_MARK, 1)[1].strip() if PROMPT_MARK in text else _FALLBACK_SYSTEM
+
+
+SYSTEM = load_system()
 
 SCHEMA = {
     "type": "object",
@@ -55,42 +60,64 @@ def variant(p: dict, choices):
     return choices[int.from_bytes(hashlib.sha256(key).digest()[:4], "big") % len(choices)]
 
 
+# (키워드, 생활 장면 한 줄, 판단 기준 한 줄) — 기본 문구(Claude 미사용 시)에 쓴다. 성능 주장 금지.
 CHECKS = (
-    (("밀대", "걸레", "청소솔", "브러쉬", "클리너"), "청소할 표면에 쓸 수 있는지 확인해 보세요.", "사용 가능한 표면과 교체용품을 살펴보세요."),
-    (("선반", "트롤리", "수납"), "놓아둘 곳의 폭과 깊이를 재 보세요.", "본체 크기와 이동에 필요한 공간을 비교해 보세요."),
-    (("감귤", "고구마", "과일"), "중량과 구성, 보관 방법을 확인해 보세요.", "먹을 양에 맞는 중량과 상품 구성을 비교해 보세요."),
-    (("강아지", "고양이", "반려"), "반려동물에 맞는 치수인지 확인해 보세요.", "판매 페이지의 치수표와 실측값을 비교해 보세요."),
+    (("밀대", "걸레", "청소솔", "브러쉬", "클리너"),
+     "청소 도구는 바꿀 타이밍 놓치면 계속 미루게 되더라고요",
+     "쓸 곳 표면에 맞는지만 확인해 보세요"),
+    (("선반", "트롤리", "수납"),
+     "틈새 공간 그냥 두기 아까울 때 보여서요",
+     "놓을 자리 폭이랑 깊이부터 재 보세요"),
+    (("감귤", "고구마", "과일", "사과", "귤"),
+     "제철 먹거리는 장보기 전에 가격부터 보게 되더라고요",
+     "중량이랑 구성부터 비교해 보세요"),
+    (("강아지", "고양이", "반려"),
+     "반려동물 용품은 사이즈가 제일 고민되더라고요",
+     "치수표부터 확인해 보세요"),
 )
+DEFAULT_CHECK = ("필요할 때 가격 괜찮은 걸 보면 메모해 두게 되더라고요",
+                 "필요한 옵션이 들어 있는지 확인해 보세요")
 
 
 def purchase_checks(p: dict) -> tuple[str, str]:
-    return next(((first, second) for words, first, second in CHECKS if any(w in p["name"] for w in words)),
-                ("필요한 옵션과 구성품이 들어 있는지 확인해 보세요.", "배송비를 포함한 결제 금액을 비교해 보세요."))
+    return next(((scene, check) for words, scene, check in CHECKS if any(w in p["name"] for w in words)),
+                DEFAULT_CHECK)
 
 
-THREAD_FORMATS = ("가격부터", "질문과 답", "구매 체크", "비교 기준", "상품명부터")
+def short_name(name: str) -> str:
+    """쇼핑몰 상품명을 사람이 부르는 이름으로 줄인다(첫 쉼표 앞, 최대 6단어). 새 단어는 만들지 않는다."""
+    head = re.split(r"[,+(\[]", name)[0].strip()
+    words = head.split()
+    return " ".join(words[:6]) if words else name
+
+
+# 스킬 파일의 '훅 유형 5가지'와 같은 이름을 쓴다. 질문형은 일부러 넣지 않는다.
+THREAD_FORMATS = ("상황 공감", "가격 앵커", "이런 분께", "한 줄 발견", "고르는 기준")
+REPLY_LINE = "옵션이랑 가격 여기서 볼 수 있어요"
 
 
 def _template(p: dict, with_link: bool) -> dict:
     """Claude가 실패하거나 검수를 통과하지 못할 때 쓰는, 사실만 담은 안전한 문구."""
-    name = p["name"]
-    price = f"수집 기준 {compliance.won(p['price'])}"
-    if p.get("original_price") and p["original_price"] > p["price"]:
-        price += f" (정가 {compliance.won(p['original_price'])})"
-    first, second = purchase_checks(p)
+    short = short_name(p["name"])
+    price = compliance.won(p["price"])
+    has_anchor = bool(p.get("original_price") and p["original_price"] > p["price"])
+    scene, check = purchase_checks(p)
+    fmt = variant(p, THREAD_FORMATS)
+    if fmt == "이런 분께" or (fmt == "가격 앵커" and not has_anchor):
+        fmt = "상황 공감"  # 대상 설정은 Claude만 쓴다(기본 문구로 지어내지 않음)
     layout = {
-        "가격부터": [price, name, first],
-        "질문과 답": ["주문 전에 뭘 확인할까요?", name, second, price],
-        "구매 체크": [name, "구매 전 체크", first, price],
-        "비교 기준": [second, name, price],
-        "상품명부터": [name, price, second],
+        "상황 공감": [scene, f"{short}, 지금 {price}", check],
+        "가격 앵커": [f"정가 {compliance.won(p['original_price'])}인데 지금 {price}" if has_anchor else "",
+                  short, check],
+        "한 줄 발견": [f"{short} {price}에 보여서 공유해요", check],
+        "고르는 기준": [f"고를 때는 {check}", f"{short}, 지금 {price}"],
     }
-    lines = layout[variant(p, THREAD_FORMATS)]
+    lines = [l for l in layout[fmt] if l]
     if p.get("rocket"):
-        lines.append("로켓배송 상품이에요.")
+        lines.append("로켓배송 상품이에요")
     if not with_link:
-        lines.append("자세한 조건은 쿠팡 상품 페이지에서 확인하세요.")
-    return {"post": "\n".join(lines), "reply_line": "쿠팡에서 옵션과 결제 가격 확인"}
+        lines.append(f"쿠팡에서 {short} 검색하면 나와요")
+    return {"post": "\n".join(lines), "reply_line": REPLY_LINE if with_link else ""}
 
 
 def _ask_claude(p: dict, with_link: bool, feedback: str | None) -> dict:
@@ -99,7 +126,10 @@ def _ask_claude(p: dict, with_link: bool, feedback: str | None) -> dict:
         if with_link
         else "이 글에는 링크를 달지 않는다. 궁금하면 쿠팡에서 상품명으로 찾아보라는 식으로 마무리한다. reply_line은 빈 문자열로 둔다."
     )
-    user = f"[상품 정보]\n{_product_brief(p)}\n\n[이번 글 형식]\n구성: {variant(p, THREAD_FORMATS)}\n{mode}"
+    fmt = variant(p, THREAD_FORMATS)
+    if fmt == "가격 앵커" and not (p.get("original_price") and p["original_price"] > p["price"]):
+        fmt = "상황 공감"
+    user = f"[상품 정보]\n{_product_brief(p)}\n\n[이번 글 형식]\n훅 유형: {fmt}\n{mode}"
     if feedback:
         user += f"\n\n[이전 시안이 검수에서 반려된 이유 - 고쳐서 다시 써라]\n{feedback}"
 
