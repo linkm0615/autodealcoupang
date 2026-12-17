@@ -24,7 +24,7 @@ jobs:
   wordpress:
     if: github.event_name == 'workflow_dispatch' || (vars.WP_ENABLE_SCHEDULE != '0' && (vars.WP_ENABLE_SCHEDULE == '1' || vars.WP_DRY_RUN == '0'))
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       DRY_RUN: ${{ github.ref_name == github.event.repository.default_branch && vars.WP_DRY_RUN == '0' && (github.event_name == 'schedule' || inputs.publish) && '0' || '1' }}
     steps:
@@ -34,7 +34,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - if: vars.WP_USE_AI == '1' && vars.WP_CLAUDE_BACKEND == 'subscription'
+      - if: vars.WP_USE_AI != '0' && vars.WP_CLAUDE_BACKEND != 'api'
         run: npm install -g @anthropic-ai/claude-code
       - name: Checkout WordPress state
         run: |
@@ -57,10 +57,10 @@ jobs:
           WP_POSTS_PER_DAY: ${{ vars.WP_POSTS_PER_DAY }}
           WP_MIN_GAP_MINUTES: ${{ vars.WP_MIN_GAP_MINUTES }}
           WP_USE_PRODUCT_IMAGES: ${{ vars.WP_USE_PRODUCT_IMAGES }}
-          WP_USE_AI: ${{ vars.WP_USE_AI }}
-          CLAUDE_BACKEND: ${{ vars.WP_CLAUDE_BACKEND || 'api' }}
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ vars.WP_USE_AI == '1' && vars.WP_CLAUDE_BACKEND == 'subscription' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
-          ANTHROPIC_API_KEY: ${{ vars.WP_USE_AI == '1' && vars.WP_CLAUDE_BACKEND != 'subscription' && secrets.ANTHROPIC_API_KEY || '' }}
+          WP_USE_AI: ${{ vars.WP_USE_AI || '1' }}   # Claude 글쓰기 기본 사용. 끄려면 변수 WP_USE_AI=0
+          CLAUDE_BACKEND: ${{ vars.WP_CLAUDE_BACKEND || 'subscription' }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ vars.WP_USE_AI != '0' && vars.WP_CLAUDE_BACKEND != 'api' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
+          ANTHROPIC_API_KEY: ${{ vars.WP_USE_AI != '0' && vars.WP_CLAUDE_BACKEND == 'api' && secrets.ANTHROPIC_API_KEY || '' }}
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
           COUPANG_SUB_ID: ${{ vars.WP_COUPANG_SUB_ID || 'wordpress' }}

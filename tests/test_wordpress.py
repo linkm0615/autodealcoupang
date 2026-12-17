@@ -95,3 +95,19 @@ class WordPressTest(unittest.TestCase):
             self.assertEqual(request.call_args.args[1], "https://public-api.wordpress.com/wp/v2/sites/example.wordpress.com/posts")
             self.assertEqual(request.call_args.kwargs["headers"], {"Authorization": "Bearer mock-token"})
             self.assertNotIn("auth", request.call_args.kwargs)
+
+
+def test_claude_intro_is_checked_and_inserted(monkeypatch):
+    from autodeal import writer as w
+    p = {"id": "https://link.coupang.com/a/x", "name": "코멧 접이식 선반 3단", "price": 32540,
+         "url": "https://link.coupang.com/a/x"}
+    monkeypatch.setenv("WP_USE_AI", "1")
+    monkeypatch.setattr(wordpress.config, "MOCK_LLM", False)
+    answers = iter([{"topic": "fit", "intro": "후기 2만 개 인기 선반이에요."},
+                    {"topic": "fit", "intro": "틈새 공간이 아까울 때 코멧 접이식 선반 3단이 지금 32,540원이에요."}])
+    monkeypatch.setattr(w, "request_copy", lambda *a: next(answers))
+    copy = wordpress.write(p, True)
+    assert copy["writer"] == "claude(try 2)"
+    html = wordpress.build(p, copy, True)["content"]
+    assert "틈새 공간이 아까울 때" in html
+    assert html.index("쿠팡 파트너스") < html.index("틈새 공간")
