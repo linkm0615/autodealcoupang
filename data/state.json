@@ -8,7 +8,8 @@
   "https://link.coupang.com/a/juV1DTf0fY": "2026-12-17T01:58:10.298786+00:00",
   "https://link.coupang.com/a/juV5XJAC4a": "2026-12-17T02:43:11.749610+00:00",
   "https://link.coupang.com/a/juV88v9lRc": "2026-12-17T04:13:27.516792+00:00",
-  "https://link.coupang.com/a/juWcoC1lTw": "2026-12-17T05:43:44.030115+00:00"
+  "https://link.coupang.com/a/juWcoC1lTw": "2026-12-17T05:43:44.030115+00:00",
+  "https://link.coupang.com/a/juWikZ6cGy": "2026-12-17T07:14:00.434734+00:00"
  },
  "history": [
   {
@@ -190,6 +191,28 @@
    "hook": "이런 분께",
    "guide": "cdf203ba",
    "post_id": "17903225349397477"
+  },
+  {
+   "at": "2026-12-17T07:14:00.434734+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/juWikZ6cGy",
+    "name": "리노아 강아지 미끄럼방지 양말 반려동물 애견 고양이 발보호 미끄럼방지 양말",
+    "price": 12500,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/juWikZ6cGy",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "강아지 양말은 디자인보다 발 사이즈부터 보게 되더라고요\n리노아 강아지 미끄럼방지 양말, 지금 12,500원이에요\n강아지랑 고양이 둘 다 해당되는 반려동물 양말로 나와 있어요\n쿠팡에서 리노아 강아지 미끄럼방지 양말 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "고르는 기준",
+   "guide": "cdf203ba",
+   "post_id": "18102895001655611"
   }
  ]
 }
