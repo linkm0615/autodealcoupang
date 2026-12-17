@@ -7,7 +7,8 @@
   "https://link.coupang.com/a/juVYUYXZsa": "2026-12-17T01:06:30.192411+00:00",
   "https://link.coupang.com/a/juV1DTf0fY": "2026-12-17T01:58:10.298786+00:00",
   "https://link.coupang.com/a/juV5XJAC4a": "2026-12-17T02:43:11.749610+00:00",
-  "https://link.coupang.com/a/juV88v9lRc": "2026-12-17T04:13:27.516792+00:00"
+  "https://link.coupang.com/a/juV88v9lRc": "2026-12-17T04:13:27.516792+00:00",
+  "https://link.coupang.com/a/juWcoC1lTw": "2026-12-17T05:43:44.030115+00:00"
  },
  "history": [
   {
@@ -167,6 +168,28 @@
    "hook": "한 줄 발견",
    "guide": "cdf203ba",
    "post_id": "18460308805131616"
+  },
+  {
+   "at": "2026-12-17T05:43:44.030115+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/juWcoC1lTw",
+    "name": "[타임특가] 감귤 고당도 제주 귤, 1개, 3kg 중.대과",
+    "price": 7100,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/juWcoC1lTw",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "제주 감귤 3kg 중.대과, 지금 7,100원\n이런 분께 맞아요\n· 겨울 간식으로 귤 한 박스 들여놓으려는 분\n· 작은 귤보다 중.대과 크기를 찾던 분\n쿠팡에서 고당도 제주 귤 3kg 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "이런 분께",
+   "guide": "cdf203ba",
+   "post_id": "17903225349397477"
   }
  ]
 }
