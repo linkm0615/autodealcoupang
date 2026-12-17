@@ -4,7 +4,7 @@ on:
   schedule:
     # KST 10:00–19:59, 15분마다 깨움. GitHub 예약 실행은 자주 누락되므로 자주 깨우고,
     # 실제 간격은 WP_MIN_GAP_MINUTES(기본 45분)와 하루 한도로 조절한다.
-    # 예약 실행은 WP_ENABLE_SCHEDULE=1일 때만 작동한다.
+    # 예약 실행은 WP_DRY_RUN=0이면 작동한다. 끄려면 변수 WP_ENABLE_SCHEDULE=0.
     - cron: "11,26,41,56 1-10 * * *"
   workflow_dispatch:
     inputs:
@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   wordpress:
-    if: github.event_name == 'workflow_dispatch' || vars.WP_ENABLE_SCHEDULE == '1'
+    if: github.event_name == 'workflow_dispatch' || (vars.WP_ENABLE_SCHEDULE != '0' && (vars.WP_ENABLE_SCHEDULE == '1' || vars.WP_DRY_RUN == '0'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:

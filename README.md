@@ -170,7 +170,7 @@ python -m autodeal.main --channel wordpress
 | Variable | `WP_SHEET_CSV_URL` | 선택. WordPress 전용 구글 시트 CSV 주소. 비우면 기존 `SHEET_CSV_URL` 사용 |
 | Variable | `WP_POSTS_PER_DAY` | 선택. 기본 10건 |
 | Variable | `WP_DRY_RUN` | 실제 발행을 승인한 뒤 `0` |
-| Variable | `WP_ENABLE_SCHEDULE` | 예약 실행을 승인한 뒤 `1`. 한국시간 10:17~19:17에 매시간 1회 |
+| Variable | `WP_ENABLE_SCHEDULE` | 비워 두면 `WP_DRY_RUN=0`일 때 자동 예약 실행(한국시간 10~19시, 15분마다 확인·최소 45분 간격). 끄려면 `0` |
 
 먼저 Actions의 **autopost-wordpress**에서 `publish`를 끈 채 실행해 글을 확인합니다. 수동 실제 발행은 기본 브랜치에서 `WP_DRY_RUN=0`과 `publish`가 모두 설정돼야 합니다. 새 채널은 첫 3일간 구매 링크 없이 발행하고, 이후에도 구매 링크 글은 최대 70% 확률로 선택합니다. 첫 문단에는 대가성 고지를 표시하고, 게시 직전에 `compliance.check()`를 적용합니다.
 
