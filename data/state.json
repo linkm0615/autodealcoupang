@@ -3,7 +3,8 @@
  "posted": {
   "https://link.coupang.com/a/juVI045h4C": "2026-12-15T08:35:14.696428+00:00",
   "https://link.coupang.com/a/juVQOGayxo": "2026-12-16T00:15:03.342004+00:00",
-  "https://link.coupang.com/a/juVV59Shwa": "2026-12-16T12:19:24.365992+00:00"
+  "https://link.coupang.com/a/juVV59Shwa": "2026-12-16T12:19:24.365992+00:00",
+  "https://link.coupang.com/a/juVYUYXZsa": "2026-12-17T01:06:30.192411+00:00"
  },
  "history": [
   {
@@ -65,6 +66,26 @@
    "post": "주문 전에 뭘 확인할까요?\n이동식 틈새 트롤리\n본체 크기와 이동에 필요한 공간을 비교해 보세요.\n수집 기준 5,870원\n자세한 조건은 쿠팡 상품 페이지에서 확인하세요.",
    "writer": "template(mock)",
    "post_id": "18092441864304350"
+  },
+  {
+   "at": "2026-12-17T01:06:30.192411+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/juVYUYXZsa",
+    "name": "코멧 원터치 접이식 다용도 이동식 선반",
+    "price": 32540,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/juVYUYXZsa",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "틈새 공간 그냥 두기 아까울 때 보여서요\n코멧 원터치 접이식 다용도 이동식 선반, 지금 32,540원\n놓을 자리 폭이랑 깊이부터 재 보세요\n쿠팡에서 코멧 원터치 접이식 다용도 이동식 선반 검색하면 나와요",
+   "writer": "template(mock)",
+   "post_id": "18147723265721129"
   }
  ]
 }
