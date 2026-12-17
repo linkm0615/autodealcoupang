@@ -52,7 +52,7 @@ class WordPressTest(unittest.TestCase):
             threads.write_bytes(json.dumps({"posted": {PRODUCT["id"]: "x"}}).encode())
             original = threads.read_bytes()
             state = Path(folder) / "state-wordpress.json"
-            with patch.dict("os.environ", {"WP_STATE_FILE": str(state), "WP_POSTS_PER_DAY": "2"}), (
+            with patch.dict("os.environ", {"WP_STATE_FILE": str(state), "WP_POSTS_PER_DAY": "2", "WP_START_HOUR": "0", "WP_END_HOUR": "23"}), (
                 patch.object(config, "STATE_FILE", threads)
             ), patch.object(config, "USE_FIXTURES", False), patch.object(config, "MOCK_LLM", True), (
                 patch.object(wordpress, "fetch_candidates", return_value=[PRODUCT])

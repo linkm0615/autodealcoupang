@@ -1,6 +1,7 @@
 """구글 시트(웹에 게시한 CSV)에서 사장님이 직접 고른 상품을 읽는다.
 쿠팡 API 최종 승인 전 '반자동' 모드용. 쿠팡 상품 페이지는 읽지 않는다(정책 위반·계정 정지 위험)."""
 import csv
+import html
 import io
 import re
 from pathlib import Path
@@ -29,6 +30,18 @@ def _key(header: str):
     return None
 
 
+_HREF = re.compile(r'href\s*=\s*"([^"]+)"', re.I)
+_ALT = re.compile(r'alt\s*=\s*"([^"]*)"', re.I)
+
+
+def from_html(cell: str) -> tuple[str, str]:
+    """파트너스 '이미지+텍스트' HTML 코드에서 (링크, 상품명)을 뽑는다. 쿠팡 페이지는 읽지 않는다.
+    이미지 주소는 가격이 박힌 배너일 수 있어 쓰지 않는다."""
+    href, alt = _HREF.search(cell or ""), _ALT.search(cell or "")
+    return (html.unescape(href.group(1)).strip() if href else "",
+            html.unescape(alt.group(1)).strip() if alt else "")
+
+
 def parse(text: str) -> list[dict]:
     rows = list(csv.reader(io.StringIO(text)))
     if not rows:
@@ -37,6 +50,13 @@ def parse(text: str) -> list[dict]:
     items = []
     for row in rows[1:]:
         r = {k: (row[i].strip() if i < len(row) else "") for i, k in enumerate(keys) if k}
+        # 링크 칸에 파트너스 HTML 코드를 통째로 붙여넣은 경우: 링크·상품명을 코드에서 꺼낸다
+        code = next((c for c in row if "<a" in c and "href" in c), "")
+        if code:
+            href, alt = from_html(code)
+            if href.startswith("https://link.coupang.com/") or href.startswith("https://coupa.ng/"):
+                r["url"] = href
+                r["name"] = r.get("name") or alt
         url = r.get("url", "")
         if not url.startswith("http") or not r.get("name") or not _num(r.get("price")):
             continue  # 예시 행·빈 행·덜 채운 행은 건너뜀
