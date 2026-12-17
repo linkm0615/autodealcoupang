@@ -283,6 +283,11 @@ def run(pick_product) -> int:
     start = datetime.fromisoformat(state["start_date"]) if state["start_date"] else now
     warmup_days = max(3, config.WARMUP_DAYS)
     with_link = (now - start).days >= warmup_days and rng.random() < min(.7, config.LINK_RATIO)
+    hour = now.astimezone(KST).hour
+    start_h, end_h = int(os.getenv("WP_START_HOUR") or 10), int(os.getenv("WP_END_HOUR") or 19)
+    if not start_h <= hour <= end_h:
+        print(f"[info] WordPress 발행 시간대({start_h}~{end_h}시)가 아니라 건너뜁니다.")
+        return 0
     today = now.astimezone(KST).date()
     count = sum(datetime.fromisoformat(h["at"]).astimezone(KST).date() == today for h in state["history"])
     limit = int(os.getenv("WP_POSTS_PER_DAY") or POSTS_PER_DAY)

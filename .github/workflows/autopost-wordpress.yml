@@ -12,9 +12,14 @@ on:
         description: "실제 발행 요청 (WP_DRY_RUN=0도 필요)"
         type: boolean
         default: false
+      loop:
+        description: "5시간 반 동안 이어 돌고 다음 실행을 스스로 예약 (자동 운영용)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  actions: write   # 실행이 끝날 때 다음 실행을 스스로 예약하기 위함
 
 concurrency:
   group: autopost-wordpress
@@ -24,7 +29,7 @@ jobs:
   wordpress:
     if: github.event_name == 'workflow_dispatch' || ((vars.WP_ENABLE_SCHEDULE || 'auto') != '0' && (vars.WP_ENABLE_SCHEDULE == '1' || vars.WP_DRY_RUN == '0'))
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 345
     env:
       DRY_RUN: ${{ github.ref_name == github.event.repository.default_branch && vars.WP_DRY_RUN == '0' && (github.event_name == 'schedule' || inputs.publish) && '0' || '1' }}
     steps:
@@ -71,13 +76,28 @@ jobs:
               printf '::add-mask::%s\n' "$value"
             fi
           done
-          python -m autodeal.main --channel wordpress
-      - name: Save WordPress state
-        if: env.DRY_RUN == '0'
-        working-directory: ${{ runner.temp }}/wordpress-state
-        run: |
-          if [ ! -f data/state-wordpress.json ]; then exit 0; fi
-          git add -- data/state-wordpress.json
-          if git diff --cached --quiet; then exit 0; fi
-          git -c user.name=autodeal-bot -c user.email=autodeal-bot@users.noreply.github.com commit -m "autodeal: save WordPress state"
-          git push origin HEAD:refs/heads/wordpress-state
+          state_dir="$RUNNER_TEMP/wordpress-state"
+          save_state() {
+            [ "$DRY_RUN" = "0" ] || return 0
+            [ -f "$state_dir/data/state-wordpress.json" ] || return 0
+            git -C "$state_dir" add -- data/state-wordpress.json
+            git -C "$state_dir" diff --cached --quiet && return 0
+            git -C "$state_dir" -c user.name=autodeal-bot -c user.email=autodeal-bot@users.noreply.github.com commit -q -m "autodeal: save WordPress state"
+            git -C "$state_dir" push -q origin HEAD:refs/heads/wordpress-state
+          }
+          # 예약 실행 누락 대비: 수동 시험 실행이 아니면 5시간 반 동안 15분마다 확인(시간대·간격·한도는 코드가 판단)
+          loop_min=330
+          [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "${{ inputs.loop }}" != "true" ] && loop_min=0
+          end=$(( $(date +%s) + loop_min * 60 ))
+          while :; do
+            python -m autodeal.main --channel wordpress || echo "[warn] 이번 회차 실패, 다음 회차에 다시 시도"
+            save_state
+            [ "$(date +%s)" -ge "$end" ] && break
+            git pull -q origin main || true   # 지침·코드 변경을 다음 회차에 반영
+            sleep 900
+          done
+      - name: 다음 실행 예약 (이어 돌기)
+        if: ${{ !cancelled() && env.DRY_RUN == '0' && (github.event_name == 'schedule' || inputs.loop) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run autopost-wordpress.yml --ref main -R "$GITHUB_REPOSITORY" -f publish=true -f loop=true

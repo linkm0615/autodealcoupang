@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # 실행이 끝날 때 다음 실행을 스스로 예약하기 위함
 
 concurrency:
   group: autopost
@@ -50,8 +51,8 @@ jobs:
         run: |
           git config user.name "autodeal-bot"
           git config user.email "autodeal-bot@users.noreply.github.com"
-          # GitHub 예약 실행은 자주 누락된다. 그래서 한 번 깨어나면 끝내지 않고
-          # 15분마다 발행 여부를 확인한다. 실제 발행은 코드의 시간대(09~23시)·최소 간격·하루 한도가 결정한다.
+          # GitHub 예약 실행은 자주 누락된다. 그래서 한 번 깨어나면 5시간 반 동안 끝내지 않고(밤에도 대기)
+          # 15분마다 발행 여부를 확인하고, 끝날 때 다음 실행을 스스로 예약해 24시간 이어 돈다. 실제 발행은 코드의 시간대(09~23시)·최소 간격·하루 한도가 결정한다.
           end=$(( $(date +%s) + LOOP_MINUTES * 60 ))
           while :; do
             python -m autodeal.main || echo "[warn] 이번 회차 실패, 다음 회차에 다시 시도"
@@ -61,6 +62,10 @@ jobs:
               for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
             fi
             [ "$(date +%s)" -ge "$end" ] && break
-            [ "$(TZ=Asia/Seoul date +%-H)" -ge 0 ] && [ "$(TZ=Asia/Seoul date +%-H)" -lt 9 ] && break
             sleep 900
           done
+      - name: 다음 실행 예약 (이어 돌기)
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run autopost.yml --ref main -R "$GITHUB_REPOSITORY"
