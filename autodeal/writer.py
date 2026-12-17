@@ -96,13 +96,13 @@ THREAD_FORMATS = ("상황 공감", "가격 앵커", "이런 분께", "한 줄 �
 REPLY_LINE = "옵션이랑 가격 여기서 볼 수 있어요"
 
 
-def _template(p: dict, with_link: bool) -> dict:
+def _template(p: dict, with_link: bool, fmt: str | None = None) -> dict:
     """Claude가 실패하거나 검수를 통과하지 못할 때 쓰는, 사실만 담은 안전한 문구."""
     short = short_name(p["name"])
     price = compliance.won(p["price"])
     has_anchor = bool(p.get("original_price") and p["original_price"] > p["price"])
     scene, check = purchase_checks(p)
-    fmt = variant(p, THREAD_FORMATS)
+    fmt = fmt or variant(p, THREAD_FORMATS)
     if fmt == "이런 분께" or (fmt == "가격 앵커" and not has_anchor):
         fmt = "상황 공감"  # 대상 설정은 Claude만 쓴다(기본 문구로 지어내지 않음)
     layout = {
@@ -117,23 +117,25 @@ def _template(p: dict, with_link: bool) -> dict:
         lines.append("로켓배송 상품이에요")
     if not with_link:
         lines.append(f"쿠팡에서 {short} 검색하면 나와요")
-    return {"post": "\n".join(lines), "reply_line": REPLY_LINE if with_link else ""}
+    return {"post": "\n".join(lines), "reply_line": REPLY_LINE if with_link else "", "hook": fmt}
 
 
-def _ask_claude(p: dict, with_link: bool, feedback: str | None) -> dict:
+def _ask_claude(p: dict, with_link: bool, feedback: str | None, fmt: str | None = None) -> dict:
     mode = (
         "본문에는 링크를 넣지 않는다. 링크는 바로 아래 댓글에 따로 단다."
         if with_link
         else "이 글에는 링크를 달지 않는다. 궁금하면 쿠팡에서 상품명으로 찾아보라는 식으로 마무리한다. reply_line은 빈 문자열로 둔다."
     )
-    fmt = variant(p, THREAD_FORMATS)
+    fmt = fmt or variant(p, THREAD_FORMATS)
     if fmt == "가격 앵커" and not (p.get("original_price") and p["original_price"] > p["price"]):
         fmt = "상황 공감"
     user = f"[상품 정보]\n{_product_brief(p)}\n\n[이번 글 형식]\n훅 유형: {fmt}\n{mode}"
     if feedback:
         user += f"\n\n[이전 시안이 검수에서 반려된 이유 - 고쳐서 다시 써라]\n{feedback}"
 
-    return request_copy(user, SYSTEM, SCHEMA)
+    out = request_copy(user, SYSTEM, SCHEMA)
+    out["hook"] = fmt
+    return out
 
 
 def request_copy(user: str, system: str, schema: dict) -> dict:
@@ -180,20 +182,20 @@ def _ask_claude_code(user: str, system: str = SYSTEM, schema: dict = SCHEMA) -> 
     return out
 
 
-def write(p: dict, with_link: bool, channel: str = "threads") -> dict:
+def write(p: dict, with_link: bool, channel: str = "threads", hook: str | None = None) -> dict:
     if channel != "threads":
         from .channels import CHANNELS
 
         return CHANNELS[channel].write(p, with_link)
     if config.MOCK_LLM:
-        out = _template(p, with_link)
+        out = _template(p, with_link, hook)
         out["writer"] = "template(mock)"
         return out
 
     feedback = None
     for attempt in range(2):
         try:
-            out = _ask_claude(p, with_link, feedback)
+            out = _ask_claude(p, with_link, feedback, hook)
         except Exception as e:
             print(f"[warn] Claude 호출 실패: {e}")
             break
@@ -204,6 +206,6 @@ def write(p: dict, with_link: bool, channel: str = "threads") -> dict:
         print(f"[info] 검수 반려 → 재작성: {problems}")
         feedback = "\n".join(problems)
 
-    out = _template(p, with_link)
+    out = _template(p, with_link, hook)
     out["writer"] = "template(fallback)"
     return out

@@ -56,3 +56,22 @@ def refresh_token() -> str:
                              "access_token": config.THREADS_ACCESS_TOKEN}, timeout=20)
     r.raise_for_status()
     return r.json()["access_token"]
+
+
+INSIGHT_METRICS = ("views", "likes", "replies", "reposts", "quotes")
+
+
+def insights(media_id: str) -> dict:
+    """게시물 성과(조회·좋아요·댓글·리포스트·인용). threads_manage_insights 권한이 필요하다."""
+    r = requests.get(f"{API}/{media_id}/insights",
+                     params={"metric": ",".join(INSIGHT_METRICS),
+                             "access_token": config.THREADS_ACCESS_TOKEN}, timeout=20)
+    if r.status_code >= 400:
+        raise RuntimeError(f"Threads 인사이트 {r.status_code}: {r.text[:200]}")
+    out = {}
+    for item in r.json().get("data", []):
+        if item.get("total_value"):
+            out[item["name"]] = int(item["total_value"].get("value", 0))
+        elif item.get("values"):
+            out[item["name"]] = int(item["values"][0].get("value", 0))
+    return out

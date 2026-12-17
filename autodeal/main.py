@@ -7,7 +7,7 @@ import random
 import sys
 from datetime import datetime, timedelta, timezone
 
-from . import compliance, config, coupang, site, threads_api, writer
+from . import compliance, config, coupang, insights, site, threads_api, writer
 
 
 def load_state() -> dict:
@@ -57,6 +57,9 @@ def run() -> int:
     now = datetime.now(timezone.utc)
     rng = random.Random()
     state = load_state()
+    # 지난 글의 성과(인사이트)를 먼저 모은다 — 발행을 건너뛰는 회차에도 수집
+    if insights.collect(state, now):
+        save_state(state)
     # 예열 시작일은 '첫 실제 발행' 시점에 기록한다 (키 등록 전 빈 실행·테스트 실행은 제외)
     start = datetime.fromisoformat(state["start_date"]) if state["start_date"] else now
     days = (now - start).days
@@ -93,7 +96,9 @@ def run() -> int:
         return 0
     print(f"[info] 선정 상품: {product['name']} / {compliance.won(product['price'])}")
 
-    copy = writer.write(product, with_link)
+    hook = insights.choose_hook(state, product, rng)
+    print(f"[info] 훅 유형: {hook}")
+    copy = writer.write(product, with_link, hook=hook)
     post_text = copy["post"].strip()
     reply_text = None
     if with_link:
@@ -106,7 +111,8 @@ def run() -> int:
     print(f"[info] 작성: {copy['writer']}")
 
     record = {"at": now.isoformat(), "with_link": with_link, "product": product,
-              "post": post_text, "writer": copy["writer"]}
+              "post": post_text, "writer": copy["writer"], "hook": copy.get("hook", hook),
+              "guide": insights.guide_version()}
 
     if config.DRY_RUN:
         # 테스트 실행은 기록을 남기지 않는다 (예열 시작일·사이트·중복 기록이 오염되지 않도록)
