@@ -34,6 +34,8 @@ jobs:
       DRY_RUN: ${{ github.ref_name == github.event.repository.default_branch && vars.WP_DRY_RUN == '0' && (github.event_name == 'schedule' || inputs.publish) && '0' || '1' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -93,7 +95,7 @@ jobs:
             python -m autodeal.main --channel wordpress || echo "[warn] 이번 회차 실패, 다음 회차에 다시 시도"
             save_state
             [ "$(date +%s)" -ge "$end" ] && break
-            git pull -q origin main || true   # 지침·코드 변경을 다음 회차에 반영
+            git fetch -q origin main && git reset -q --hard origin/main || true   # 지침·코드 변경을 다음 회차에 반영
             sleep 900
           done
       - name: 다음 실행 예약 (이어 돌기)
