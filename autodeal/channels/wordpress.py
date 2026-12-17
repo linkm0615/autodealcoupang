@@ -318,7 +318,9 @@ def run(pick_product) -> int:
     at = now.isoformat()
     state["start_date"] = state["start_date"] or at
     state["posted"][product["id"]] = at
-    state["history"].append({"at": at, "with_link": with_link, "product_id": product["id"], "url": url})
+    state["history"].append({"at": at, "with_link": with_link, "product_id": product["id"], "url": url,
+                             "writer": copy["writer"], "topic": copy["topic"], "intro": copy.get("intro", "")})
+    print(f"[info] 작성: {copy['writer']} · 확인 항목: {copy['topic']}")
     state["history"] = state["history"][-300:]
     save_state(path, state)
     print("[info] WordPress 발행 완료 및 기록 저장")
