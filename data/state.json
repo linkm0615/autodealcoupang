@@ -6,7 +6,8 @@
   "https://link.coupang.com/a/juVV59Shwa": "2026-12-16T12:19:24.365992+00:00",
   "https://link.coupang.com/a/juVYUYXZsa": "2026-12-17T01:06:30.192411+00:00",
   "https://link.coupang.com/a/juV1DTf0fY": "2026-12-17T01:58:10.298786+00:00",
-  "https://link.coupang.com/a/juV5XJAC4a": "2026-12-17T02:43:11.749610+00:00"
+  "https://link.coupang.com/a/juV5XJAC4a": "2026-12-17T02:43:11.749610+00:00",
+  "https://link.coupang.com/a/juV88v9lRc": "2026-12-17T04:13:27.516792+00:00"
  },
  "history": [
   {
@@ -144,6 +145,28 @@
    "post": "욕실 청소용 세제는 용량이랑 몇 개 들었는지부터 보게 되더라고요\n홈스타 핑크파워 욕실 찌든때 클리너는 750ml 2개 구성이에요\n지금 10,690원이고요\n쿠팡에서 홈스타 핑크파워 욕실 클리너 검색하면 나와요",
    "writer": "claude(try 1)",
    "post_id": "18121536938323956"
+  },
+  {
+   "at": "2026-12-17T04:13:27.516792+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/juV88v9lRc",
+    "name": "제로모어 99.9% 살균 강력한 국내생산 냉장고 탈취제 PRO 김치 생선 냄새제거 부착가능",
+    "price": 8990,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/juV88v9lRc",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "제로모어 냉장고 탈취제 PRO가 8,990원에 보여서 공유해요\n부착 가능한 제품이라, 붙일 칸 벽면이 평평한지부터 봐 두세요\n쿠팡에서 제로모어 냉장고 탈취제 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "한 줄 발견",
+   "guide": "cdf203ba",
+   "post_id": "18460308805131616"
   }
  ]
 }
