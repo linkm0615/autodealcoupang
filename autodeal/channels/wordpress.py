@@ -286,7 +286,7 @@ def run(pick_product) -> int:
         print(f"[info] WordPress 일일 발행 한도({limit}건)")
         return 0
     # GitHub 예약 실행 누락 대비로 15분마다 깨우므로, 글 사이 최소 간격을 지킨다
-    gap_min = int(os.getenv("WP_MIN_GAP_MINUTES") or config.MIN_GAP_MINUTES)
+    gap_min = int(os.getenv("WP_MIN_GAP_MINUTES") or 45)
     if state["history"]:
         gap = now - datetime.fromisoformat(state["history"][-1]["at"])
         if gap < timedelta(minutes=gap_min):

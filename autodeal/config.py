@@ -37,7 +37,7 @@ SHEET_CSV_URL = _env("SHEET_CSV_URL") or (_sheet_file.read_text().strip() if _sh
 SHEET_POSTS_PER_DAY = int(_env("SHEET_POSTS_PER_DAY", "10"))
 POST_START_HOUR = int(_env("POST_START_HOUR", "9"))   # 한국시간 발행 시작 시각
 POST_END_HOUR = int(_env("POST_END_HOUR", "23"))      # 이 시각대(23:00~23:59)까지 발행
-MIN_GAP_MINUTES = int(_env("MIN_GAP_MINUTES", "45"))  # 글 사이 최소 간격(분)
+MIN_GAP_MINUTES = int(_env("MIN_GAP_MINUTES", "85"))  # 스레드 글 사이 최소 간격(분): 9~23시에 10개를 고르게 분산
 API_POSTS_PER_DAY = int(_env("API_POSTS_PER_DAY", "10"))
 
 # --- 운영 전략 (영상 실험에서 얻은 교훈 반영) ---
