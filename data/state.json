@@ -9,7 +9,8 @@
   "https://link.coupang.com/a/juV5XJAC4a": "2026-12-17T02:43:11.749610+00:00",
   "https://link.coupang.com/a/juV88v9lRc": "2026-12-17T04:13:27.516792+00:00",
   "https://link.coupang.com/a/juWcoC1lTw": "2026-12-17T05:43:44.030115+00:00",
-  "https://link.coupang.com/a/juWikZ6cGy": "2026-12-17T07:14:00.434734+00:00"
+  "https://link.coupang.com/a/juWikZ6cGy": "2026-12-17T07:14:00.434734+00:00",
+  "https://link.coupang.com/a/jzjdjIj8HA": "2026-12-18T00:06:03.165361+00:00"
  },
  "history": [
   {
@@ -221,6 +222,28 @@
    "hook": "고르는 기준",
    "guide": "cdf203ba",
    "post_id": "18102895001655611"
+  },
+  {
+   "at": "2026-12-18T00:06:03.165361+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjdjIj8HA",
+    "name": "모던하우스 키즈세이프 렌지안심 네스틱 소스볼 6개",
+    "price": 10290,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjdjIj8HA",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "아이 도시락 싸다 보면 소스 담을 작은 통이 은근 모자라더라고요\n모던하우스 키즈세이프 렌지안심 네스틱 소스볼 6개, 지금 10,290원\n6개 구성이라 도시락 가방이나 수납 칸에 들어가는 크기인지만 확인해 보세요\n쿠팡에서 모던하우스 네스틱 소스볼 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "상황 공감",
+   "guide": "cdf203ba",
+   "post_id": "18360276145280270"
   }
  ]
 }
