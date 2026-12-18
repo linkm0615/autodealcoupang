@@ -11,7 +11,8 @@
   "https://link.coupang.com/a/juWcoC1lTw": "2026-12-17T05:43:44.030115+00:00",
   "https://link.coupang.com/a/juWikZ6cGy": "2026-12-17T07:14:00.434734+00:00",
   "https://link.coupang.com/a/jzjdjIj8HA": "2026-12-18T00:06:03.165361+00:00",
-  "https://link.coupang.com/a/jzjpllMEnc": "2026-12-18T01:36:25.761221+00:00"
+  "https://link.coupang.com/a/jzjpllMEnc": "2026-12-18T01:36:25.761221+00:00",
+  "https://link.coupang.com/a/jzjAP9B3jF": "2026-12-18T03:06:47.295114+00:00"
  },
  "history": [
   {
@@ -291,6 +292,28 @@
    "hook": "상황 공감",
    "guide": "24d7084f",
    "post_id": "18456543016134412"
+  },
+  {
+   "at": "2026-12-18T03:06:47.295114+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjAP9B3jF",
+    "name": "내시경 귀이개 무선 LED 조명 1500W 고화질 스마트 360도 고화질 카메라 귀이개, 1개",
+    "price": 17900,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjAP9B3jF",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "무선 LED 내시경 귀이개 1개, 지금 17,900원\n카메라가 달린 무선 제품이에요\n\n이런 분께 맞아요\n· 카메라 달린 귀이개가 궁금했던 분\n· 선 없는 제품을 찾던 분\n\n쿠팡에서 내시경 귀이개 무선 LED 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "이런 분께",
+   "guide": "24d7084f",
+   "post_id": "18123517805601051"
   }
  ]
 }
