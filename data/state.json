@@ -234,7 +234,15 @@
    "writer": "claude(try 1)",
    "hook": "이런 분께",
    "guide": "cdf203ba",
-   "post_id": "17903225349397477"
+   "post_id": "17903225349397477",
+   "insights": {
+    "views": 5,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-18T05:52:44.674301+00:00"
   },
   {
    "at": "2026-12-17T07:14:00.434734+00:00",
