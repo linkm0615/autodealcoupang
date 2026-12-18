@@ -12,7 +12,8 @@
   "https://link.coupang.com/a/juWikZ6cGy": "2026-12-17T07:14:00.434734+00:00",
   "https://link.coupang.com/a/jzjdjIj8HA": "2026-12-18T00:06:03.165361+00:00",
   "https://link.coupang.com/a/jzjpllMEnc": "2026-12-18T01:36:25.761221+00:00",
-  "https://link.coupang.com/a/jzjAP9B3jF": "2026-12-18T03:06:47.295114+00:00"
+  "https://link.coupang.com/a/jzjAP9B3jF": "2026-12-18T03:06:47.295114+00:00",
+  "https://link.coupang.com/a/jzjBLvgxl6": "2026-12-18T04:37:07.459512+00:00"
  },
  "history": [
   {
@@ -322,6 +323,28 @@
    "hook": "이런 분께",
    "guide": "24d7084f",
    "post_id": "18123517805601051"
+  },
+  {
+   "at": "2026-12-18T04:37:07.459512+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjBLvgxl6",
+    "name": "핀즈 외풍차단 비닐 창문 방풍비닐, 1개",
+    "price": 14480,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjBLvgxl6",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "방풍비닐은 우리 집 창문 크기에 맞는지가 먼저더라고요\n핀즈 외풍차단 창문 방풍비닐, 1개 지금 14,480원이에요\n사기 전에 창문 가로세로부터 재 보세요\n쿠팡에서 핀즈 방풍비닐 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "고르는 기준",
+   "guide": "24d7084f",
+   "post_id": "17998578636113440"
   }
  ]
 }
