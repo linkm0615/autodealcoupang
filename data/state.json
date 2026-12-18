@@ -17,7 +17,8 @@
   "https://link.coupang.com/a/jzjFevM9HU": "2026-12-18T06:07:47.165713+00:00",
   "https://link.coupang.com/a/jzjGcmjB1g": "2026-12-18T07:38:06.020394+00:00",
   "https://link.coupang.com/a/jzjHvE1A60": "2026-12-18T09:08:26.898376+00:00",
-  "https://link.coupang.com/a/jzjM4RG8Zg": "2026-12-18T10:39:27.129942+00:00"
+  "https://link.coupang.com/a/jzjM4RG8Zg": "2026-12-18T10:39:27.129942+00:00",
+  "https://link.coupang.com/a/jzjLaRdCYC": "2026-12-18T12:09:53.822099+00:00"
  },
  "history": [
   {
@@ -455,6 +456,29 @@
    "guide": "24d7084f",
    "post_id": "18582507265074048",
    "reply_id": "18156727936552238"
+  },
+  {
+   "at": "2026-12-18T12:09:53.822099+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjLaRdCYC",
+    "name": "연세두유 무가당 국산약콩 99%, 190ml, 16개",
+    "price": 10650,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjLaRdCYC",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "아침마다 간단히 마실 걸 찾게 될 때가 있더라고요\n연세두유 무가당 190ml 16개, 지금 10,650원이에요\n무가당이라 단맛 없는 두유 찾는 분이면 맞을 수 있어요\n보관할 자리에 16개 들어갈 만한지만 봐 두세요\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "상황 공감",
+   "guide": "24d7084f",
+   "post_id": "17924697474245996",
+   "reply_id": "17926803033458542"
   }
  ]
 }
