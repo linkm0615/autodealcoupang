@@ -16,7 +16,8 @@
   "https://link.coupang.com/a/jzjBLvgxl6": "2026-12-18T04:37:07.459512+00:00",
   "https://link.coupang.com/a/jzjFevM9HU": "2026-12-18T06:07:47.165713+00:00",
   "https://link.coupang.com/a/jzjGcmjB1g": "2026-12-18T07:38:06.020394+00:00",
-  "https://link.coupang.com/a/jzjHvE1A60": "2026-12-18T09:08:26.898376+00:00"
+  "https://link.coupang.com/a/jzjHvE1A60": "2026-12-18T09:08:26.898376+00:00",
+  "https://link.coupang.com/a/jzjM4RG8Zg": "2026-12-18T10:39:27.129942+00:00"
  },
  "history": [
   {
@@ -431,6 +432,29 @@
    "guide": "24d7084f",
    "post_id": "18115960679223982",
    "reply_id": "18618727435066585"
+  },
+  {
+   "at": "2026-12-18T10:39:27.129942+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjM4RG8Zg",
+    "name": "탐사 고양이 두부모래 7 L(2.8 kg), 7L, 6개, 오리지널",
+    "price": 21980,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjM4RG8Zg",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "탐사 고양이 두부모래 7L 6개에 21,980원이라 공유해요\n오리지널 타입이라 쓰던 모래랑 같은 타입인지만 확인해 보세요\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "한 줄 발견",
+   "guide": "24d7084f",
+   "post_id": "18582507265074048",
+   "reply_id": "18156727936552238"
   }
  ]
 }
