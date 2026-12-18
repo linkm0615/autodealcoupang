@@ -203,7 +203,15 @@
    "writer": "claude(try 1)",
    "hook": "한 줄 발견",
    "guide": "cdf203ba",
-   "post_id": "18460308805131616"
+   "post_id": "18460308805131616",
+   "insights": {
+    "views": 1,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-18T04:22:05.410116+00:00"
   },
   {
    "at": "2026-12-17T05:43:44.030115+00:00",
