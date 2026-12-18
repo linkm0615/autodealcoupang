@@ -14,7 +14,8 @@
   "https://link.coupang.com/a/jzjpllMEnc": "2026-12-18T01:36:25.761221+00:00",
   "https://link.coupang.com/a/jzjAP9B3jF": "2026-12-18T03:06:47.295114+00:00",
   "https://link.coupang.com/a/jzjBLvgxl6": "2026-12-18T04:37:07.459512+00:00",
-  "https://link.coupang.com/a/jzjFevM9HU": "2026-12-18T06:07:47.165713+00:00"
+  "https://link.coupang.com/a/jzjFevM9HU": "2026-12-18T06:07:47.165713+00:00",
+  "https://link.coupang.com/a/jzjGcmjB1g": "2026-12-18T07:38:06.020394+00:00"
  },
  "history": [
   {
@@ -384,6 +385,28 @@
    "hook": "한 줄 발견",
    "guide": "24d7084f",
    "post_id": "18211617550376584"
+  },
+  {
+   "at": "2026-12-18T07:38:06.020394+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjGcmjB1g",
+    "name": "[서울 잠실] [특가] 롯데월드 아쿠아리움&서울스카이 입장권",
+    "price": 22400,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjGcmjB1g",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "입장권은 사기 전에 두 곳이 같이 묶였는지부터 보면 편하더라고요\n롯데월드 아쿠아리움&서울스카이 입장권이 지금 22,400원이에요\n잠실에서 실내 코스를 하루에 이어서 보려는 분께 맞는 구성이에요\n쿠팡에서 롯데월드 아쿠아리움 서울스카이 입장권 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "고르는 기준",
+   "guide": "24d7084f",
+   "post_id": "18140296516783106"
   }
  ]
 }
