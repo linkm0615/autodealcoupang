@@ -18,7 +18,8 @@
   "https://link.coupang.com/a/jzjGcmjB1g": "2026-12-18T07:38:06.020394+00:00",
   "https://link.coupang.com/a/jzjHvE1A60": "2026-12-18T09:08:26.898376+00:00",
   "https://link.coupang.com/a/jzjM4RG8Zg": "2026-12-18T10:39:27.129942+00:00",
-  "https://link.coupang.com/a/jzjLaRdCYC": "2026-12-18T12:09:53.822099+00:00"
+  "https://link.coupang.com/a/jzjLaRdCYC": "2026-12-18T12:09:53.822099+00:00",
+  "https://link.coupang.com/a/jzjNU4CqR2": "2026-12-18T13:40:19.683533+00:00"
  },
  "history": [
   {
@@ -479,6 +480,29 @@
    "guide": "24d7084f",
    "post_id": "17924697474245996",
    "reply_id": "17926803033458542"
+  },
+  {
+   "at": "2026-12-18T13:40:19.683533+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjNU4CqR2",
+    "name": "[강원 양양] ★전객실 오션뷰★ 오늘만이가격! 에머슨 스위트 낙산 양양, ~2월까지 예약가능",
+    "price": 93950,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjNU4CqR2",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "바다 보면서 아무것도 안 하고 싶은 주말이 있잖아요\n양양 에머슨 스위트 낙산, 지금 93,950원이에요\n전객실 오션뷰라고 안내돼 있고 2월까지 예약 가능해요\n날짜마다 가격이 다를 수 있으니 가려는 날짜부터 확인해 보세요\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "상황 공감",
+   "guide": "24d7084f",
+   "post_id": "18397086991227452",
+   "reply_id": "17915814741308893"
   }
  ]
 }
