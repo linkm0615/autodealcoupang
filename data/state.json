@@ -10,7 +10,8 @@
   "https://link.coupang.com/a/juV88v9lRc": "2026-12-17T04:13:27.516792+00:00",
   "https://link.coupang.com/a/juWcoC1lTw": "2026-12-17T05:43:44.030115+00:00",
   "https://link.coupang.com/a/juWikZ6cGy": "2026-12-17T07:14:00.434734+00:00",
-  "https://link.coupang.com/a/jzjdjIj8HA": "2026-12-18T00:06:03.165361+00:00"
+  "https://link.coupang.com/a/jzjdjIj8HA": "2026-12-18T00:06:03.165361+00:00",
+  "https://link.coupang.com/a/jzjpllMEnc": "2026-12-18T01:36:25.761221+00:00"
  },
  "history": [
   {
@@ -252,6 +253,28 @@
    "hook": "상황 공감",
    "guide": "cdf203ba",
    "post_id": "18360276145280270"
+  },
+  {
+   "at": "2026-12-18T01:36:25.761221+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjpllMEnc",
+    "name": "러블리팜 LED 크리스마스 매직벌룬 + 아크릴 트리 세트, 3 메리X-MAS + 1화이트",
+    "price": 33390,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjpllMEnc",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "큰 트리 꺼내긴 번거로운데 크리스마스 분위기는 내고 싶을 때 보여서요\n러블리팜 LED 매직벌룬 + 아크릴 트리 세트, 지금 33,390원\n메리X-MAS 3개에 화이트 1개 구성이니 원하는 조합인지 먼저 보세요\n쿠팡에서 러블리팜 매직벌룬 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "상황 공감",
+   "guide": "24d7084f",
+   "post_id": "18456543016134412"
   }
  ]
 }
