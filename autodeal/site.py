@@ -27,7 +27,14 @@ box-shadow:0 1px 2px rgba(0,0,0,.05)}
 
 
 def build(history: list[dict], *, sheet_catalog: bool = False, output_dir=None):
-    items = [h for h in history if h.get("with_link")][-config.SITE_MAX_ITEMS:][::-1]
+    seen, items = set(), []
+    for h in reversed([h for h in history if h.get("with_link")]):  # 재활용 글은 최신 1건만
+        pid = (h.get("product") or {}).get("id")
+        if pid in seen:
+            continue
+        seen.add(pid)
+        items.append(h)
+    items = items[:config.SITE_MAX_ITEMS]
     cards = []
     for h in items:
         p = h["product"]

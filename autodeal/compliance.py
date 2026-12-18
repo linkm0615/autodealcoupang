@@ -28,7 +28,7 @@ def _numbers(text: str) -> set[str]:
 
 
 def allowed_numbers(product: dict) -> set[str]:
-    src = " ".join(str(v) for v in product.values() if v is not None)
+    src = " ".join(str(v) for v in product.values() if v is not None and not isinstance(v, (dict, list)))
     nums = _numbers(src)
     p, op = product.get("price"), product.get("original_price")
     if p and op and op > p:  # 할인 금액·할인율은 코드에서 계산해 허용

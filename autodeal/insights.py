@@ -78,6 +78,8 @@ def stats(history: list[dict]) -> dict:
 
 def choose_hook(state: dict, product: dict, rng) -> str:
     hooks = _hooks_for(product)
+    used_for_product = set((product.get("reuse") or {}).get("used_hooks", []))
+    hooks = [h for h in hooks if h not in used_for_product] or hooks  # 재활용 글은 다른 형태로
     st = stats(state["history"])
     used = {h: sum(1 for x in state["history"] if x.get("hook") == h) for h in hooks}
     thin = [h for h in hooks if st.get(h, {}).get("n", 0) < MIN_SAMPLES]

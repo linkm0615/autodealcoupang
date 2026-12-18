@@ -29,6 +29,10 @@ MIN_PRICE = int(_env("MIN_PRICE", "9900"))       # 너무 싼 상품은 수수�
 MAX_PRICE = int(_env("MAX_PRICE", "300000"))
 ROCKET_ONLY = _env("ROCKET_ONLY", "1") == "1"    # 로켓배송 상품만 (구매 전환율 높음)
 REPOST_AFTER_DAYS = int(_env("REPOST_AFTER_DAYS", "14"))
+# 시트 상품 재활용(스레드 전용): 새 상품이 없을 때만, 다른 훅 유형으로 최대 3회
+REUSE_MAX_POSTS = int(_env("REUSE_MAX_POSTS", "3"))       # 같은 링크 최대 발행 횟수(첫 글 포함)
+REUSE_GAP_DAYS = int(_env("REUSE_GAP_DAYS", "3"))         # 같은 링크 재발행 최소 간격
+REUSE_WINDOW_DAYS = int(_env("REUSE_WINDOW_DAYS", "7"))   # 첫 글 뒤 이 기간 안에서만 재활용(가격 변동 대비)
 
 # --- 구글 시트 (쿠팡 API 승인 전 반자동 모드) ---
 # 시트를 '웹에 게시(CSV)'한 주소. 쿠팡 키가 없으면 이 시트에서 상품을 가져온다.

@@ -22,7 +22,34 @@ def save_state(state: dict):
     config.STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def pick_product(candidates: list[dict], state: dict, now: datetime, rng) -> dict | None:
+def reuse_candidate(candidates: list[dict], state: dict, now: datetime) -> dict | None:
+    """새 시트 상품이 없을 때: 최근 7일 안에 처음 올렸고, 3회 미만·마지막 글 3일 이상 지난 링크를 다른 형태로 재활용."""
+    posts = {}
+    for h in state["history"]:
+        pid = (h.get("product") or {}).get("id")
+        if pid and h.get("post_id"):
+            posts.setdefault(pid, []).append(h)
+    best = None
+    for p in candidates:
+        if p.get("source") != "sheet" or any(w in p["name"] for w in compliance.BANNED):
+            continue
+        hs = posts.get(p["id"], [])
+        if not hs or len(hs) >= config.REUSE_MAX_POSTS:
+            continue
+        first = datetime.fromisoformat(hs[0]["at"])
+        last = datetime.fromisoformat(hs[-1]["at"])
+        if now - first > timedelta(days=config.REUSE_WINDOW_DAYS) or now - last < timedelta(days=config.REUSE_GAP_DAYS):
+            continue
+        if best is None or first < best[0]:  # 재활용 기한이 먼저 끝나는 상품부터
+            best = (first, p, hs)
+    if not best:
+        return None
+    first, p, hs = best
+    return {**p, "reuse": {"count": len(hs) + 1, "first_at": first.isoformat(),
+                           "used_hooks": [h.get("hook") for h in hs if h.get("hook")]}}
+
+
+def pick_product(candidates: list[dict], state: dict, now: datetime, rng, allow_reuse: bool = False) -> dict | None:
     cutoff = now - timedelta(days=config.REPOST_AFTER_DAYS)
     ok = []
     for p in candidates:
@@ -45,7 +72,7 @@ def pick_product(candidates: list[dict], state: dict, now: datetime, rng) -> dic
             continue
         ok.append(p)
     if not ok:
-        return None
+        return reuse_candidate(candidates, state, now) if allow_reuse else None
     if ok[0]["source"] == "sheet":
         return ok[0]  # 시트는 위에서부터 순서대로
     # 할인 정보가 있는 상품 우선 (영상 교훈: 가격 메리트가 핵심)
@@ -90,11 +117,12 @@ def run() -> int:
                   f"(최소 간격 {config.MIN_GAP_MINUTES}분).")
             return 0
 
-    product = pick_product(coupang.fetch_candidates(rng), state, now, rng)
+    product = pick_product(coupang.fetch_candidates(rng), state, now, rng, allow_reuse=True)
     if not product:
         print("[info] 조건에 맞는 새 상품이 없어 이번 회차는 건너뜁니다.")
         return 0
-    print(f"[info] 선정 상품: {product['name']} / {compliance.won(product['price'])}")
+    print(f"[info] 선정 상품: {product['name']} / {compliance.won(product['price'])}"
+          + (f" (재활용 {product['reuse']['count']}회차)" if product.get("reuse") else ""))
 
     hook = insights.choose_hook(state, product, rng)
     print(f"[info] 훅 유형: {hook}")

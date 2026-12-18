@@ -50,6 +50,10 @@ def _product_brief(p: dict) -> str:
         lines.append("무료배송")
     if p.get("category"):
         lines.append(f"카테고리: {p['category']}")
+    if p.get("reuse"):
+        lines.append("[재소개 글] 이 상품은 며칠 전에 소개한 적이 있다. 가격은 그때 확인한 값이라 지금은 다를 수 있다. "
+                     "'지금 ○원'이라고 쓰지 말고 '제가 봤을 땐 ○원이었어요'처럼 쓰고, 가격은 바뀔 수 있다고 한 줄 덧붙인다. "
+                     "'다시', '또' 같은 말로 재소개임을 강조하지 않는다.")
     if p.get("source") == "goldbox":
         lines.append("오늘의 골드박스(하루 특가) 상품")
     return "\n".join(lines)
@@ -103,16 +107,19 @@ def _template(p: dict, with_link: bool, fmt: str | None = None) -> dict:
     has_anchor = bool(p.get("original_price") and p["original_price"] > p["price"])
     scene, check = purchase_checks(p)
     fmt = fmt or variant(p, THREAD_FORMATS)
+    now = "봤을 땐" if p.get("reuse") else "지금"
     if fmt == "이런 분께" or (fmt == "가격 앵커" and not has_anchor):
         fmt = "상황 공감"  # 대상 설정은 Claude만 쓴다(기본 문구로 지어내지 않음)
     layout = {
-        "상황 공감": [scene, f"{short}, 지금 {price}", check],
-        "가격 앵커": [f"정가 {compliance.won(p['original_price'])}인데 지금 {price}" if has_anchor else "",
+        "상황 공감": [scene, f"{short}, {now} {price}", check],
+        "가격 앵커": [f"정가 {compliance.won(p['original_price'])}인데 {now} {price}" if has_anchor else "",
                   short, check],
         "한 줄 발견": [f"{short} {price}에 보여서 공유해요", check],
-        "고르는 기준": [f"고를 때는 {check}", f"{short}, 지금 {price}"],
+        "고르는 기준": [f"고를 때는 {check}", f"{short}, {now} {price}"],
     }
     lines = [l for l in layout[fmt] if l]
+    if p.get("reuse"):
+        lines.append("가격은 바뀔 수 있어요")
     if p.get("rocket"):
         lines.append("로켓배송 상품이에요")
     if not with_link:
