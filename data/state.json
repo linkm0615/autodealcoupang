@@ -13,7 +13,8 @@
   "https://link.coupang.com/a/jzjdjIj8HA": "2026-12-18T00:06:03.165361+00:00",
   "https://link.coupang.com/a/jzjpllMEnc": "2026-12-18T01:36:25.761221+00:00",
   "https://link.coupang.com/a/jzjAP9B3jF": "2026-12-18T03:06:47.295114+00:00",
-  "https://link.coupang.com/a/jzjBLvgxl6": "2026-12-18T04:37:07.459512+00:00"
+  "https://link.coupang.com/a/jzjBLvgxl6": "2026-12-18T04:37:07.459512+00:00",
+  "https://link.coupang.com/a/jzjFevM9HU": "2026-12-18T06:07:47.165713+00:00"
  },
  "history": [
   {
@@ -353,6 +354,28 @@
    "hook": "고르는 기준",
    "guide": "24d7084f",
    "post_id": "17998578636113440"
+  },
+  {
+   "at": "2026-12-18T06:07:47.165713+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjFevM9HU",
+    "name": "타고가요 아동용 프리미엄 캐리어 + 가드링 + 방석 세트",
+    "price": 197470,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjFevM9HU",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "타고가요 아동용 캐리어에 가드링, 방석 세트가 197,470원에 보여서 공유해요\n아이가 타는 캐리어라 구성품이 같이 들어 있는지부터 보게 되더라고요\n아이 체격에 맞는지, 사이즈만 확인해 보세요\n쿠팡에서 타고가요 아동용 캐리어 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "한 줄 발견",
+   "guide": "24d7084f",
+   "post_id": "18211617550376584"
   }
  ]
 }
