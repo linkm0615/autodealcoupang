@@ -15,7 +15,8 @@
   "https://link.coupang.com/a/jzjAP9B3jF": "2026-12-18T03:06:47.295114+00:00",
   "https://link.coupang.com/a/jzjBLvgxl6": "2026-12-18T04:37:07.459512+00:00",
   "https://link.coupang.com/a/jzjFevM9HU": "2026-12-18T06:07:47.165713+00:00",
-  "https://link.coupang.com/a/jzjGcmjB1g": "2026-12-18T07:38:06.020394+00:00"
+  "https://link.coupang.com/a/jzjGcmjB1g": "2026-12-18T07:38:06.020394+00:00",
+  "https://link.coupang.com/a/jzjHvE1A60": "2026-12-18T09:08:26.898376+00:00"
  },
  "history": [
   {
@@ -407,6 +408,29 @@
    "hook": "고르는 기준",
    "guide": "24d7084f",
    "post_id": "18140296516783106"
+  },
+  {
+   "at": "2026-12-18T09:08:26.898376+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjHvE1A60",
+    "name": "휘슬러 에센 레드 실리콘 볶음스푼, 혼합 색상, 1개",
+    "price": 15990,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjHvE1A60",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "휘슬러 에센 실리콘 볶음스푼 1개, 지금 15,990원이에요\n이런 분께 맞아요\n코팅 팬을 쓰고 있어서 볶음 도구를 따로 찾던 분\n주방 도구를 하나씩 바꿔 가려는 분\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "이런 분께",
+   "guide": "24d7084f",
+   "post_id": "18115960679223982",
+   "reply_id": "18618727435066585"
   }
  ]
 }
