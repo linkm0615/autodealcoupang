@@ -19,7 +19,8 @@
   "https://link.coupang.com/a/jzjHvE1A60": "2026-12-18T09:08:26.898376+00:00",
   "https://link.coupang.com/a/jzjM4RG8Zg": "2026-12-18T10:39:27.129942+00:00",
   "https://link.coupang.com/a/jzjLaRdCYC": "2026-12-18T12:09:53.822099+00:00",
-  "https://link.coupang.com/a/jzjNU4CqR2": "2026-12-18T13:40:19.683533+00:00"
+  "https://link.coupang.com/a/jzjNU4CqR2": "2026-12-18T13:40:19.683533+00:00",
+  "https://link.coupang.com/a/jzjO0ihj4e": "2026-12-19T00:11:46.975955+00:00"
  },
  "history": [
   {
@@ -300,7 +301,15 @@
    "writer": "claude(try 1)",
    "hook": "상황 공감",
    "guide": "cdf203ba",
-   "post_id": "18360276145280270"
+   "post_id": "18360276145280270",
+   "insights": {
+    "views": 4,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-19T00:11:46.975955+00:00"
   },
   {
    "at": "2026-12-18T01:36:25.761221+00:00",
@@ -503,6 +512,28 @@
    "guide": "24d7084f",
    "post_id": "18397086991227452",
    "reply_id": "17915814741308893"
+  },
+  {
+   "at": "2026-12-19T00:11:46.975955+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjO0ihj4e",
+    "name": "더국민 돌자반 볶음, 400g, 1개",
+    "price": 8900,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjO0ihj4e",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "반찬은 용량부터 보고 고르면 덜 헷갈리더라고요\n더국민 돌자반 볶음은 400g, 1개 구성이에요\n지금 8,900원이에요\n쿠팡에서 더국민 돌자반 볶음 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "고르는 기준",
+   "guide": "24d7084f",
+   "post_id": "18129270142936934"
   }
  ]
 }
