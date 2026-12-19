@@ -28,7 +28,8 @@
   "https://link.coupang.com/a/jzjUGySl0C": "2026-12-19T07:44:26.825200+00:00",
   "https://link.coupang.com/a/jzjVm1Tuy4": "2026-12-19T09:15:14.825059+00:00",
   "https://link.coupang.com/a/jzjVZeoOOa": "2026-12-19T10:45:42.085316+00:00",
-  "https://link.coupang.com/a/jzjWEcjwHs": "2026-12-19T12:16:08.671987+00:00"
+  "https://link.coupang.com/a/jzjWEcjwHs": "2026-12-19T12:16:08.671987+00:00",
+  "https://link.coupang.com/a/jzjXihRu5k": "2026-12-19T13:46:36.546427+00:00"
  },
  "history": [
   {
@@ -583,7 +584,15 @@
    "hook": "상황 공감",
    "guide": "24d7084f",
    "post_id": "18397086991227452",
-   "reply_id": "17915814741308893"
+   "reply_id": "17915814741308893",
+   "insights": {
+    "views": 0,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-19T13:46:36.546427+00:00"
   },
   {
    "at": "2026-12-19T00:11:46.975955+00:00",
@@ -789,6 +798,28 @@
    "guide": "24d7084f",
    "post_id": "18135795787690137",
    "reply_id": "18058886774811701"
+  },
+  {
+   "at": "2026-12-19T13:46:36.546427+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjXihRu5k",
+    "name": "르무통 메이트 발 편한 메리노울 운동화",
+    "price": 118100,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjXihRu5k",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "운동화는 예쁜 것보다 오래 신어도 편한지가 먼저더라고요\n르무통 메이트 메리노울 운동화, 지금 118,100원이에요\n발 편한 운동화로 나온 상품이라 평소 신는 양말 두께랑 발볼 기준으로 사이즈를 골라 보세요\n쿠팡에서 르무통 메이트 검색하면 나와요",
+   "writer": "claude(try 2)",
+   "hook": "고르는 기준",
+   "guide": "24d7084f",
+   "post_id": "17896185603454559"
   }
  ]
 }
