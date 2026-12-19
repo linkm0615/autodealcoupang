@@ -26,7 +26,8 @@
   "https://link.coupang.com/a/jzjRcu0MtU": "2026-12-19T04:43:24.977781+00:00",
   "https://link.coupang.com/a/jzjSIoq2oK": "2026-12-19T06:13:55.481825+00:00",
   "https://link.coupang.com/a/jzjUGySl0C": "2026-12-19T07:44:26.825200+00:00",
-  "https://link.coupang.com/a/jzjVm1Tuy4": "2026-12-19T09:15:14.825059+00:00"
+  "https://link.coupang.com/a/jzjVm1Tuy4": "2026-12-19T09:15:14.825059+00:00",
+  "https://link.coupang.com/a/jzjVZeoOOa": "2026-12-19T10:45:42.085316+00:00"
  },
  "history": [
   {
@@ -519,7 +520,15 @@
    "hook": "한 줄 발견",
    "guide": "24d7084f",
    "post_id": "18582507265074048",
-   "reply_id": "18156727936552238"
+   "reply_id": "18156727936552238",
+   "insights": {
+    "views": 0,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-19T10:45:42.085316+00:00"
   },
   {
    "at": "2026-12-18T12:09:53.822099+00:00",
@@ -725,6 +734,29 @@
    "guide": "24d7084f",
    "post_id": "18124043593960645",
    "reply_id": "18157504630565714"
+  },
+  {
+   "at": "2026-12-19T10:45:42.085316+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjVZeoOOa",
+    "name": "비바슈슈 남성용 쫀쫀하고 목이 긴 무지 중목 양말 8켤레",
+    "price": 14890,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjVZeoOOa",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "양말은 꼭 필요할 때 한 켤레씩 모자라더라고요\n비바슈슈 남성용 무지 중목 양말 8켤레, 지금 14,890원\n목이 긴 타입이라 평소 신는 양말 길이랑 비슷한지만 확인해 보세요\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "상황 공감",
+   "guide": "24d7084f",
+   "post_id": "18118482679866339",
+   "reply_id": "18122251049127732"
   }
  ]
 }
