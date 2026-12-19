@@ -25,7 +25,8 @@
   "https://link.coupang.com/a/jzjQxRxbXg": "2026-12-19T03:12:57.741323+00:00",
   "https://link.coupang.com/a/jzjRcu0MtU": "2026-12-19T04:43:24.977781+00:00",
   "https://link.coupang.com/a/jzjSIoq2oK": "2026-12-19T06:13:55.481825+00:00",
-  "https://link.coupang.com/a/jzjUGySl0C": "2026-12-19T07:44:26.825200+00:00"
+  "https://link.coupang.com/a/jzjUGySl0C": "2026-12-19T07:44:26.825200+00:00",
+  "https://link.coupang.com/a/jzjVm1Tuy4": "2026-12-19T09:15:14.825059+00:00"
  },
  "history": [
   {
@@ -487,7 +488,15 @@
    "hook": "이런 분께",
    "guide": "24d7084f",
    "post_id": "18115960679223982",
-   "reply_id": "18618727435066585"
+   "reply_id": "18618727435066585",
+   "insights": {
+    "views": 1,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-19T09:15:14.825059+00:00"
   },
   {
    "at": "2026-12-18T10:39:27.129942+00:00",
@@ -693,6 +702,29 @@
    "hook": "한 줄 발견",
    "guide": "24d7084f",
    "post_id": "18121738135817156"
+  },
+  {
+   "at": "2026-12-19T09:15:14.825059+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjVm1Tuy4",
+    "name": "라세르 겨울 방한 기모 바라클라바",
+    "price": 9800,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjVm1Tuy4",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "아침에 자전거나 출근길 바람 맞을 때 얼굴이 제일 먼저 시리더라고요\n라세르 겨울 방한 기모 바라클라바, 지금 9,800원\n쓰는 상황에 맞는지 먼저 떠올려 보세요. 목까지 덮는 형태인지 사진으로 확인해 보시면 좋아요\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "상황 공감",
+   "guide": "24d7084f",
+   "post_id": "18124043593960645",
+   "reply_id": "18157504630565714"
   }
  ]
 }
