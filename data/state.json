@@ -22,7 +22,8 @@
   "https://link.coupang.com/a/jzjNU4CqR2": "2026-12-18T13:40:19.683533+00:00",
   "https://link.coupang.com/a/jzjO0ihj4e": "2026-12-19T00:11:46.975955+00:00",
   "https://link.coupang.com/a/jzjPJ9a2uG": "2026-12-19T01:42:04.408316+00:00",
-  "https://link.coupang.com/a/jzjQxRxbXg": "2026-12-19T03:12:57.741323+00:00"
+  "https://link.coupang.com/a/jzjQxRxbXg": "2026-12-19T03:12:57.741323+00:00",
+  "https://link.coupang.com/a/jzjRcu0MtU": "2026-12-19T04:43:24.977781+00:00"
  },
  "history": [
   {
@@ -393,7 +394,15 @@
    "writer": "claude(try 1)",
    "hook": "고르는 기준",
    "guide": "24d7084f",
-   "post_id": "17998578636113440"
+   "post_id": "17998578636113440",
+   "insights": {
+    "views": 8,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-19T04:43:24.977781+00:00"
   },
   {
    "at": "2026-12-18T06:07:47.165713+00:00",
@@ -598,6 +607,29 @@
    "guide": "24d7084f",
    "post_id": "17930555502200981",
    "reply_id": "18477112048184752"
+  },
+  {
+   "at": "2026-12-19T04:43:24.977781+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjRcu0MtU",
+    "name": "엠보그 버거용 슬라이스 치즈, 800g, 1개입, 1개",
+    "price": 7990,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjRcu0MtU",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "집에서 햄버거 해 먹는 날은 치즈가 은근히 금방 떨어지더라고요\n엠보그 버거용 슬라이스 치즈 800g, 지금 7,990원\n냉장고에 둘 자리랑 한 번에 쓰는 양부터 가늠해 보세요\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "상황 공감",
+   "guide": "24d7084f",
+   "post_id": "18158827714548262",
+   "reply_id": "18114884768187346"
   }
  ]
 }
