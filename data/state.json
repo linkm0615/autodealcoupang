@@ -27,7 +27,8 @@
   "https://link.coupang.com/a/jzjSIoq2oK": "2026-12-19T06:13:55.481825+00:00",
   "https://link.coupang.com/a/jzjUGySl0C": "2026-12-19T07:44:26.825200+00:00",
   "https://link.coupang.com/a/jzjVm1Tuy4": "2026-12-19T09:15:14.825059+00:00",
-  "https://link.coupang.com/a/jzjVZeoOOa": "2026-12-19T10:45:42.085316+00:00"
+  "https://link.coupang.com/a/jzjVZeoOOa": "2026-12-19T10:45:42.085316+00:00",
+  "https://link.coupang.com/a/jzjWEcjwHs": "2026-12-19T12:16:08.671987+00:00"
  },
  "history": [
   {
@@ -551,7 +552,15 @@
    "hook": "상황 공감",
    "guide": "24d7084f",
    "post_id": "17924697474245996",
-   "reply_id": "17926803033458542"
+   "reply_id": "17926803033458542",
+   "insights": {
+    "views": 1,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-19T12:16:08.671987+00:00"
   },
   {
    "at": "2026-12-18T13:40:19.683533+00:00",
@@ -757,6 +766,29 @@
    "guide": "24d7084f",
    "post_id": "18118482679866339",
    "reply_id": "18122251049127732"
+  },
+  {
+   "at": "2026-12-19T12:16:08.671987+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjWEcjwHs",
+    "name": "이노벨런스 기능성 아치 쿠션 깔창",
+    "price": 9800,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjWEcjwHs",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "깔창은 신는 신발 크기에 맞게 자를 수 있는지부터 보게 되더라고요\n이노벨런스 기능성 아치 쿠션 깔창, 지금 9,800원이에요\n아치 쿠션이 들어간 제품이라 평소 신는 신발 안쪽 여유부터 한번 확인해 보세요\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "고르는 기준",
+   "guide": "24d7084f",
+   "post_id": "18135795787690137",
+   "reply_id": "18058886774811701"
   }
  ]
 }
