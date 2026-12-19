@@ -20,7 +20,8 @@
   "https://link.coupang.com/a/jzjM4RG8Zg": "2026-12-18T10:39:27.129942+00:00",
   "https://link.coupang.com/a/jzjLaRdCYC": "2026-12-18T12:09:53.822099+00:00",
   "https://link.coupang.com/a/jzjNU4CqR2": "2026-12-18T13:40:19.683533+00:00",
-  "https://link.coupang.com/a/jzjO0ihj4e": "2026-12-19T00:11:46.975955+00:00"
+  "https://link.coupang.com/a/jzjO0ihj4e": "2026-12-19T00:11:46.975955+00:00",
+  "https://link.coupang.com/a/jzjPJ9a2uG": "2026-12-19T01:42:04.408316+00:00"
  },
  "history": [
   {
@@ -331,7 +332,15 @@
    "writer": "claude(try 1)",
    "hook": "상황 공감",
    "guide": "24d7084f",
-   "post_id": "18456543016134412"
+   "post_id": "18456543016134412",
+   "insights": {
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-19T01:42:04.408316+00:00"
   },
   {
    "at": "2026-12-18T03:06:47.295114+00:00",
@@ -534,6 +543,29 @@
    "hook": "고르는 기준",
    "guide": "24d7084f",
    "post_id": "18129270142936934"
+  },
+  {
+   "at": "2026-12-19T01:42:04.408316+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjPJ9a2uG",
+    "name": "다우니 호텔 컬렉션 화이트티 초고농축 섬유유연제 본품, 1.05L, 3개",
+    "price": 16490,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjPJ9a2uG",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "다우니 호텔 컬렉션 화이트티 섬유유연제 1.05L 3개, 지금 16,490원이에요\n이런 분께 맞아요\n· 빨래할 때마다 유연제 남았나 확인하기 번거로운 분\n· 욕실 수납장에 3개 쌓아 둘 자리가 있는 분\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "이런 분께",
+   "guide": "24d7084f",
+   "post_id": "18401344558165721",
+   "reply_id": "17969179062233384"
   }
  ]
 }
