@@ -23,7 +23,8 @@
   "https://link.coupang.com/a/jzjO0ihj4e": "2026-12-19T00:11:46.975955+00:00",
   "https://link.coupang.com/a/jzjPJ9a2uG": "2026-12-19T01:42:04.408316+00:00",
   "https://link.coupang.com/a/jzjQxRxbXg": "2026-12-19T03:12:57.741323+00:00",
-  "https://link.coupang.com/a/jzjRcu0MtU": "2026-12-19T04:43:24.977781+00:00"
+  "https://link.coupang.com/a/jzjRcu0MtU": "2026-12-19T04:43:24.977781+00:00",
+  "https://link.coupang.com/a/jzjSIoq2oK": "2026-12-19T06:13:55.481825+00:00"
  },
  "history": [
   {
@@ -424,7 +425,15 @@
    "writer": "claude(try 1)",
    "hook": "한 줄 발견",
    "guide": "24d7084f",
-   "post_id": "18211617550376584"
+   "post_id": "18211617550376584",
+   "insights": {
+    "views": 7,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-19T06:13:55.481825+00:00"
   },
   {
    "at": "2026-12-18T07:38:06.020394+00:00",
@@ -630,6 +639,29 @@
    "guide": "24d7084f",
    "post_id": "18158827714548262",
    "reply_id": "18114884768187346"
+  },
+  {
+   "at": "2026-12-19T06:13:55.481825+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjSIoq2oK",
+    "name": "슬립핏 4D 고급 암막 수면안대",
+    "price": 5900,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjSIoq2oK",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "수면안대 고를 때는 빛 차단 표기부터 보게 되더라고요\n슬립핏 4D 암막 수면안대는 상품명에 암막이라고 적혀 있어요\n지금 5,900원이에요\n밴드가 내 머리 둘레에 맞는지만 같이 확인해 보세요\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "고르는 기준",
+   "guide": "24d7084f",
+   "post_id": "17882494398636250",
+   "reply_id": "18120913262466533"
   }
  ]
 }
