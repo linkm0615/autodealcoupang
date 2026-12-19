@@ -24,7 +24,8 @@
   "https://link.coupang.com/a/jzjPJ9a2uG": "2026-12-19T01:42:04.408316+00:00",
   "https://link.coupang.com/a/jzjQxRxbXg": "2026-12-19T03:12:57.741323+00:00",
   "https://link.coupang.com/a/jzjRcu0MtU": "2026-12-19T04:43:24.977781+00:00",
-  "https://link.coupang.com/a/jzjSIoq2oK": "2026-12-19T06:13:55.481825+00:00"
+  "https://link.coupang.com/a/jzjSIoq2oK": "2026-12-19T06:13:55.481825+00:00",
+  "https://link.coupang.com/a/jzjUGySl0C": "2026-12-19T07:44:26.825200+00:00"
  },
  "history": [
   {
@@ -455,7 +456,15 @@
    "writer": "claude(try 1)",
    "hook": "고르는 기준",
    "guide": "24d7084f",
-   "post_id": "18140296516783106"
+   "post_id": "18140296516783106",
+   "insights": {
+    "views": 37,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-19T07:44:26.825200+00:00"
   },
   {
    "at": "2026-12-18T09:08:26.898376+00:00",
@@ -662,6 +671,28 @@
    "guide": "24d7084f",
    "post_id": "17882494398636250",
    "reply_id": "18120913262466533"
+  },
+  {
+   "at": "2026-12-19T07:44:26.825200+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjUGySl0C",
+    "name": "스위스톤 대용량 노트북 백팩 확장형  ST4D18",
+    "price": 29800,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjUGySl0C",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "스위스톤 대용량 노트북 백팩 29,800원에 보여서 공유해요\n확장형이라 짐이 늘어나는 날 쓰기 괜찮아 보여요\n노트북 크기에 맞는지만 확인해 보세요\n쿠팡에서 스위스톤 노트북 백팩 ST4D18 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "한 줄 발견",
+   "guide": "24d7084f",
+   "post_id": "18121738135817156"
   }
  ]
 }
