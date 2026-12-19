@@ -21,7 +21,8 @@
   "https://link.coupang.com/a/jzjLaRdCYC": "2026-12-18T12:09:53.822099+00:00",
   "https://link.coupang.com/a/jzjNU4CqR2": "2026-12-18T13:40:19.683533+00:00",
   "https://link.coupang.com/a/jzjO0ihj4e": "2026-12-19T00:11:46.975955+00:00",
-  "https://link.coupang.com/a/jzjPJ9a2uG": "2026-12-19T01:42:04.408316+00:00"
+  "https://link.coupang.com/a/jzjPJ9a2uG": "2026-12-19T01:42:04.408316+00:00",
+  "https://link.coupang.com/a/jzjQxRxbXg": "2026-12-19T03:12:57.741323+00:00"
  },
  "history": [
   {
@@ -362,7 +363,15 @@
    "writer": "claude(try 1)",
    "hook": "이런 분께",
    "guide": "24d7084f",
-   "post_id": "18123517805601051"
+   "post_id": "18123517805601051",
+   "insights": {
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-19T03:12:57.741323+00:00"
   },
   {
    "at": "2026-12-18T04:37:07.459512+00:00",
@@ -566,6 +575,29 @@
    "guide": "24d7084f",
    "post_id": "18401344558165721",
    "reply_id": "17969179062233384"
+  },
+  {
+   "at": "2026-12-19T03:12:57.741323+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjQxRxbXg",
+    "name": "대야농협 2026년산 햅쌀 큰들의꿈 신동진 완전미, 10kg, 1개, 특등급",
+    "price": 31980,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjQxRxbXg",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "대야농협 햅쌀 신동진 10kg이 지금 31,980원에 보여서 공유해요\n특등급 완전미 구성이더라고요\n10kg이 우리 집 보관 공간이랑 먹는 양에 맞는지만 확인해 보세요\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "한 줄 발견",
+   "guide": "24d7084f",
+   "post_id": "17930555502200981",
+   "reply_id": "18477112048184752"
   }
  ]
 }
