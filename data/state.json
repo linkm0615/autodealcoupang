@@ -8,7 +8,7 @@
   "https://link.coupang.com/a/juV1DTf0fY": "2026-12-20T07:36:30.447080+00:00",
   "https://link.coupang.com/a/juV5XJAC4a": "2026-12-20T09:06:49.071635+00:00",
   "https://link.coupang.com/a/juV88v9lRc": "2026-12-20T10:37:16.369644+00:00",
-  "https://link.coupang.com/a/juWcoC1lTw": "2026-12-17T05:43:44.030115+00:00",
+  "https://link.coupang.com/a/juWcoC1lTw": "2026-12-20T12:07:37.378038+00:00",
   "https://link.coupang.com/a/juWikZ6cGy": "2026-12-17T07:14:00.434734+00:00",
   "https://link.coupang.com/a/jzjdjIj8HA": "2026-12-18T00:06:03.165361+00:00",
   "https://link.coupang.com/a/jzjpllMEnc": "2026-12-18T01:36:25.761221+00:00",
@@ -1103,6 +1103,36 @@
    "hook": "상황 공감",
    "guide": "24d7084f",
    "post_id": "18191457649426838"
+  },
+  {
+   "at": "2026-12-20T12:07:37.378038+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/juWcoC1lTw",
+    "name": "[타임특가] 감귤 고당도 제주 귤, 1개, 3kg 중.대과",
+    "price": 7100,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/juWcoC1lTw",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet",
+    "reuse": {
+     "count": 2,
+     "first_at": "2026-12-17T05:43:44.030115+00:00",
+     "used_hooks": [
+      "이런 분께"
+     ]
+    }
+   },
+   "post": "귤은 중량이랑 크기 먼저 보고 고르면 편하더라고요\n제주 감귤 3kg, 중·대과 크기예요\n제가 봤을 땐 7,100원이었어요\n가격은 바뀔 수 있어요\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "고르는 기준",
+   "guide": "24d7084f",
+   "post_id": "18116125514631323",
+   "reply_id": "17918057292573374"
   }
  ]
 }
