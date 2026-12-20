@@ -3,7 +3,7 @@
  "posted": {
   "https://link.coupang.com/a/juVI045h4C": "2026-12-20T01:34:08.988203+00:00",
   "https://link.coupang.com/a/juVQOGayxo": "2026-12-20T03:04:30.425340+00:00",
-  "https://link.coupang.com/a/juVV59Shwa": "2026-12-16T12:19:24.365992+00:00",
+  "https://link.coupang.com/a/juVV59Shwa": "2026-12-20T04:34:59.922461+00:00",
   "https://link.coupang.com/a/juVYUYXZsa": "2026-12-17T01:06:30.192411+00:00",
   "https://link.coupang.com/a/juV1DTf0fY": "2026-12-17T01:58:10.298786+00:00",
   "https://link.coupang.com/a/juV5XJAC4a": "2026-12-17T02:43:11.749610+00:00",
@@ -923,6 +923,34 @@
    "guide": "24d7084f",
    "post_id": "17948232615385713",
    "reply_id": "18139088642497469"
+  },
+  {
+   "at": "2026-12-20T04:34:59.922461+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/juVV59Shwa",
+    "name": "이동식 틈새 트롤리",
+    "price": 5870,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/juVV59Shwa",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet",
+    "reuse": {
+     "count": 2,
+     "first_at": "2026-12-16T12:19:24.365992+00:00",
+     "used_hooks": []
+    }
+   },
+   "post": "틈새 트롤리는 놓을 자리 폭이랑 깊이부터 재 보고 고르는 게 먼저더라고요\n이동식 틈새 트롤리, 제가 봤을 땐 5,870원이었어요\n가격은 바뀔 수 있어요\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "고르는 기준",
+   "guide": "24d7084f",
+   "post_id": "18386503552241438",
+   "reply_id": "18037809143884598"
   }
  ]
 }
