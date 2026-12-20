@@ -2,7 +2,7 @@
  "start_date": "2026-12-15T08:35:14.696428+00:00",
  "posted": {
   "https://link.coupang.com/a/juVI045h4C": "2026-12-20T01:34:08.988203+00:00",
-  "https://link.coupang.com/a/juVQOGayxo": "2026-12-16T00:15:03.342004+00:00",
+  "https://link.coupang.com/a/juVQOGayxo": "2026-12-20T03:04:30.425340+00:00",
   "https://link.coupang.com/a/juVV59Shwa": "2026-12-16T12:19:24.365992+00:00",
   "https://link.coupang.com/a/juVYUYXZsa": "2026-12-17T01:06:30.192411+00:00",
   "https://link.coupang.com/a/juV1DTf0fY": "2026-12-17T01:58:10.298786+00:00",
@@ -887,6 +887,34 @@
    "hook": "고르는 기준",
    "guide": "24d7084f",
    "post_id": "18663888148061761"
+  },
+  {
+   "at": "2026-12-20T03:04:30.425340+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/juVQOGayxo",
+    "name": "엠페니 다용도 청소솔 청소브러쉬, 화이트, 2개",
+    "price": 5400,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/juVQOGayxo",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet",
+    "reuse": {
+     "count": 2,
+     "first_at": "2026-12-16T00:15:03.342004+00:00",
+     "used_hooks": []
+    }
+   },
+   "post": "청소솔은 쓸 곳 표면에 맞는지부터 보고 고르는 게 편하더라고요\n엠페니 다용도 청소솔, 화이트 2개 구성이에요\n제가 봤을 땐 5,400원이었어요\n가격은 바뀔 수 있어요\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "고르는 기준",
+   "guide": "24d7084f",
+   "post_id": "17948232615385713",
+   "reply_id": "18139088642497469"
   }
  ]
 }
