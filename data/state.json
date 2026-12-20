@@ -29,7 +29,8 @@
   "https://link.coupang.com/a/jzjVm1Tuy4": "2026-12-19T09:15:14.825059+00:00",
   "https://link.coupang.com/a/jzjVZeoOOa": "2026-12-19T10:45:42.085316+00:00",
   "https://link.coupang.com/a/jzjWEcjwHs": "2026-12-19T12:16:08.671987+00:00",
-  "https://link.coupang.com/a/jzjXihRu5k": "2026-12-19T13:46:36.546427+00:00"
+  "https://link.coupang.com/a/jzjXihRu5k": "2026-12-19T13:46:36.546427+00:00",
+  "https://link.coupang.com/a/jzj0gzMTUi": "2026-12-20T00:02:52.903586+00:00"
  },
  "history": [
   {
@@ -820,6 +821,29 @@
    "hook": "고르는 기준",
    "guide": "24d7084f",
    "post_id": "17896185603454559"
+  },
+  {
+   "at": "2026-12-20T00:02:52.903586+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jzj0gzMTUi",
+    "name": "키루에 행거 이동식행거 스탠드 옷걸이행거 이동식 튼튼한행거 스탠드행거 철제 다용도, 화이트",
+    "price": 23000,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzj0gzMTUi",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet"
+   },
+   "post": "키루에 이동식 스탠드 행거, 지금 23,000원이에요\n이런 분께 맞아요\n옷장이 좁아서 옷 둘 자리가 따로 필요한 분\n계절 옷을 방 한쪽에 걸어 두려는 분\n놓을 자리 폭이랑 높이부터 재 보세요.\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "이런 분께",
+   "guide": "24d7084f",
+   "post_id": "17893325133478188",
+   "reply_id": "18180273985460145"
   }
  ]
 }
