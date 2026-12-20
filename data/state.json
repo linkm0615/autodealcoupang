@@ -1,7 +1,7 @@
 {
  "start_date": "2026-12-15T08:35:14.696428+00:00",
  "posted": {
-  "https://link.coupang.com/a/juVI045h4C": "2026-12-15T08:35:14.696428+00:00",
+  "https://link.coupang.com/a/juVI045h4C": "2026-12-20T01:34:08.988203+00:00",
   "https://link.coupang.com/a/juVQOGayxo": "2026-12-16T00:15:03.342004+00:00",
   "https://link.coupang.com/a/juVV59Shwa": "2026-12-16T12:19:24.365992+00:00",
   "https://link.coupang.com/a/juVYUYXZsa": "2026-12-17T01:06:30.192411+00:00",
@@ -852,6 +852,33 @@
    "guide": "24d7084f",
    "post_id": "17893325133478188",
    "reply_id": "18180273985460145"
+  },
+  {
+   "at": "2026-12-20T01:34:08.988203+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/juVI045h4C",
+    "name": "코멧 스프레이 밀대걸레 + 극세사 패드 5개 + 다용도 클리너 1개",
+    "price": 9810,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/juVI045h4C",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet",
+    "reuse": {
+     "count": 2,
+     "first_at": "2026-12-15T08:35:14.696428+00:00",
+     "used_hooks": []
+    }
+   },
+   "post": "스프레이 밀대는 패드가 몇 장 들어 있는지부터 보게 되더라고요\n코멧 스프레이 밀대는 극세사 패드 5개, 다용도 클리너 1개 구성이에요\n제가 봤을 땐 9,810원이었어요. 가격은 바뀔 수 있어요\n쿠팡에서 코멧 스프레이 밀대 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "고르는 기준",
+   "guide": "24d7084f",
+   "post_id": "18663888148061761"
   }
  ]
 }
