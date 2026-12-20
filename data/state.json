@@ -9,7 +9,7 @@
   "https://link.coupang.com/a/juV5XJAC4a": "2026-12-20T09:06:49.071635+00:00",
   "https://link.coupang.com/a/juV88v9lRc": "2026-12-20T10:37:16.369644+00:00",
   "https://link.coupang.com/a/juWcoC1lTw": "2026-12-20T12:07:37.378038+00:00",
-  "https://link.coupang.com/a/juWikZ6cGy": "2026-12-17T07:14:00.434734+00:00",
+  "https://link.coupang.com/a/juWikZ6cGy": "2026-12-20T13:38:31.262692+00:00",
   "https://link.coupang.com/a/jzjdjIj8HA": "2026-12-18T00:06:03.165361+00:00",
   "https://link.coupang.com/a/jzjpllMEnc": "2026-12-18T01:36:25.761221+00:00",
   "https://link.coupang.com/a/jzjAP9B3jF": "2026-12-18T03:06:47.295114+00:00",
@@ -1141,6 +1141,35 @@
    "guide": "24d7084f",
    "post_id": "18116125514631323",
    "reply_id": "17918057292573374"
+  },
+  {
+   "at": "2026-12-20T13:38:31.262692+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/juWikZ6cGy",
+    "name": "리노아 강아지 미끄럼방지 양말 반려동물 애견 고양이 발보호 미끄럼방지 양말",
+    "price": 12500,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/juWikZ6cGy",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet",
+    "reuse": {
+     "count": 2,
+     "first_at": "2026-12-17T07:14:00.434734+00:00",
+     "used_hooks": [
+      "고르는 기준"
+     ]
+    }
+   },
+   "post": "바닥이 미끄러운 집이면 강아지 걸음이 괜히 신경 쓰이더라고요\n리노아 강아지 미끄럼방지 양말, 제가 봤을 땐 12,500원이었어요\n가격은 바뀔 수 있어요\n사기 전에 우리 아이 발 크기부터 재 보세요\n쿠팡에서 리노아 강아지 양말 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "상황 공감",
+   "guide": "24d7084f",
+   "post_id": "18144861976529737"
   }
  ]
 }
