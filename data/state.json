@@ -6,7 +6,7 @@
   "https://link.coupang.com/a/juVV59Shwa": "2026-12-20T04:34:59.922461+00:00",
   "https://link.coupang.com/a/juVYUYXZsa": "2026-12-20T06:05:28.298238+00:00",
   "https://link.coupang.com/a/juV1DTf0fY": "2026-12-20T07:36:30.447080+00:00",
-  "https://link.coupang.com/a/juV5XJAC4a": "2026-12-17T02:43:11.749610+00:00",
+  "https://link.coupang.com/a/juV5XJAC4a": "2026-12-20T09:06:49.071635+00:00",
   "https://link.coupang.com/a/juV88v9lRc": "2026-12-17T04:13:27.516792+00:00",
   "https://link.coupang.com/a/juWcoC1lTw": "2026-12-17T05:43:44.030115+00:00",
   "https://link.coupang.com/a/juWikZ6cGy": "2026-12-17T07:14:00.434734+00:00",
@@ -1030,6 +1030,34 @@
    "hook": "고르는 기준",
    "guide": "24d7084f",
    "post_id": "18082181324777255"
+  },
+  {
+   "at": "2026-12-20T09:06:49.071635+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/juV5XJAC4a",
+    "name": "홈스타 핑크파워 욕실 찌든때 클리너, 750ml, 2개",
+    "price": 10690,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/juV5XJAC4a",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet",
+    "reuse": {
+     "count": 2,
+     "first_at": "2026-12-17T02:43:11.749610+00:00",
+     "used_hooks": []
+    }
+   },
+   "post": "욕실 클리너는 용량이랑 구성부터 보고 고르면 편하더라고요\n홈스타 핑크파워 욕실 찌든때 클리너는 750ml 2개 구성이에요\n제가 봤을 땐 10,690원이었어요\n가격은 바뀔 수 있어요\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "고르는 기준",
+   "guide": "24d7084f",
+   "post_id": "18399148939163125",
+   "reply_id": "17947269996389561"
   }
  ]
 }
