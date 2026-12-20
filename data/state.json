@@ -4,7 +4,7 @@
   "https://link.coupang.com/a/juVI045h4C": "2026-12-20T01:34:08.988203+00:00",
   "https://link.coupang.com/a/juVQOGayxo": "2026-12-20T03:04:30.425340+00:00",
   "https://link.coupang.com/a/juVV59Shwa": "2026-12-20T04:34:59.922461+00:00",
-  "https://link.coupang.com/a/juVYUYXZsa": "2026-12-17T01:06:30.192411+00:00",
+  "https://link.coupang.com/a/juVYUYXZsa": "2026-12-20T06:05:28.298238+00:00",
   "https://link.coupang.com/a/juV1DTf0fY": "2026-12-17T01:58:10.298786+00:00",
   "https://link.coupang.com/a/juV5XJAC4a": "2026-12-17T02:43:11.749610+00:00",
   "https://link.coupang.com/a/juV88v9lRc": "2026-12-17T04:13:27.516792+00:00",
@@ -959,6 +959,34 @@
    "guide": "24d7084f",
    "post_id": "18386503552241438",
    "reply_id": "18037809143884598"
+  },
+  {
+   "at": "2026-12-20T06:05:28.298238+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/juVYUYXZsa",
+    "name": "코멧 원터치 접이식 다용도 이동식 선반",
+    "price": 32540,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/juVYUYXZsa",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet",
+    "reuse": {
+     "count": 2,
+     "first_at": "2026-12-17T01:06:30.192411+00:00",
+     "used_hooks": []
+    }
+   },
+   "post": "이동식 선반은 접었을 때 보관 자리가 되는지부터 보게 되더라고요\n코멧 원터치 접이식 이동식 선반은 제가 봤을 땐 32,540원이었어요\n접이식이라 쓸 곳이랑 접어 둘 곳 폭을 같이 재 보세요\n가격은 바뀔 수 있어요\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "고르는 기준",
+   "guide": "24d7084f",
+   "post_id": "18185164642435048",
+   "reply_id": "18126469226102922"
   }
  ]
 }
