@@ -271,6 +271,9 @@ def save_state(path: Path, state: dict):
 
 def run(pick_product) -> int:
     now = datetime.now(timezone.utc)
+    if config.paused(now):
+        print(f"[info] WordPress 일시 중지 중 — {config.PAUSE_UNTIL}(KST)부터 자동 재개합니다.")
+        return 0
     rng = random.Random()
     path = Path(os.getenv("WP_STATE_FILE") or config.ROOT / "data" / "state-wordpress.json")
     if path.resolve() == config.STATE_FILE.resolve() or (

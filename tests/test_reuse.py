@@ -59,3 +59,10 @@ def test_low_link_ratio_window(monkeypatch):
     from autodeal import config
     monkeypatch.setattr(config, "LOW_LINK_UNTIL", "2027-01-04")
     assert "2026-12-22" < config.LOW_LINK_UNTIL and not "2027-01-04" < config.LOW_LINK_UNTIL
+
+
+def test_pause_window(monkeypatch):
+    from autodeal import config
+    monkeypatch.setattr(config, "PAUSE_UNTIL", "2026-12-24")
+    assert config.paused(datetime(2026, 12, 23, 14, 59, tzinfo=timezone.utc))      # 12/23 23:59 KST
+    assert not config.paused(datetime(2026, 12, 23, 15, 0, tzinfo=timezone.utc))   # 12/24 00:00 KST

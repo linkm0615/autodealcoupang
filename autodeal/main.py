@@ -87,6 +87,9 @@ def run() -> int:
     # 지난 글의 성과(인사이트)를 먼저 모은다 — 발행을 건너뛰는 회차에도 수집
     if insights.collect(state, now):
         save_state(state)
+    if config.paused(now):
+        print(f"[info] 일시 중지 중 — {config.PAUSE_UNTIL}(KST)부터 자동 재개합니다.")
+        return 0
     # 예열 시작일은 '첫 실제 발행' 시점에 기록한다 (키 등록 전 빈 실행·테스트 실행은 제외)
     start = datetime.fromisoformat(state["start_date"]) if state["start_date"] else now
     days = (now - start).days
