@@ -12,7 +12,7 @@
   "https://link.coupang.com/a/juWikZ6cGy": "2026-12-20T13:38:31.262692+00:00",
   "https://link.coupang.com/a/jzjdjIj8HA": "2026-12-21T00:10:00.546406+00:00",
   "https://link.coupang.com/a/jzjpllMEnc": "2026-12-21T01:40:19.275065+00:00",
-  "https://link.coupang.com/a/jzjAP9B3jF": "2026-12-18T03:06:47.295114+00:00",
+  "https://link.coupang.com/a/jzjAP9B3jF": "2026-12-21T03:10:52.675011+00:00",
   "https://link.coupang.com/a/jzjBLvgxl6": "2026-12-18T04:37:07.459512+00:00",
   "https://link.coupang.com/a/jzjFevM9HU": "2026-12-18T06:07:47.165713+00:00",
   "https://link.coupang.com/a/jzjGcmjB1g": "2026-12-18T07:38:06.020394+00:00",
@@ -379,7 +379,7 @@
     "reposts": 0,
     "quotes": 0
    },
-   "insights_at": "2026-12-19T03:12:57.741323+00:00"
+   "insights_at": "2026-12-21T03:10:52.675011+00:00"
   },
   {
    "at": "2026-12-18T04:37:07.459512+00:00",
@@ -994,7 +994,15 @@
    "hook": "고르는 기준",
    "guide": "24d7084f",
    "post_id": "17948232615385713",
-   "reply_id": "18139088642497469"
+   "reply_id": "18139088642497469",
+   "insights": {
+    "views": 2,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-21T03:10:52.675011+00:00"
   },
   {
    "at": "2026-12-20T04:34:59.922461+00:00",
@@ -1253,6 +1261,35 @@
    "guide": "41fd4cba",
    "post_id": "17992460843881815",
    "reply_id": "18398847586225541"
+  },
+  {
+   "at": "2026-12-21T03:10:52.675011+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjAP9B3jF",
+    "name": "내시경 귀이개 무선 LED 조명 1500W 고화질 스마트 360도 고화질 카메라 귀이개, 1개",
+    "price": 17900,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjAP9B3jF",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet",
+    "reuse": {
+     "count": 2,
+     "first_at": "2026-12-18T03:06:47.295114+00:00",
+     "used_hooks": [
+      "이런 분께"
+     ]
+    }
+   },
+   "post": "카메라 귀이개는 무선인지, LED 조명이 있는지가 먼저 보이는 기준이에요\n이 내시경 귀이개는 무선에 LED 조명까지 들어간 제품이에요\n제가 봤을 땐 17,900원이었어요\n가격은 바뀔 수 있어요\n쿠팡에서 내시경 귀이개 무선 LED 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "고르는 기준",
+   "guide": "41fd4cba",
+   "post_id": "18135277855890858"
   }
  ]
 }
