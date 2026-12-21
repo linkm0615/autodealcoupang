@@ -13,7 +13,7 @@
   "https://link.coupang.com/a/jzjdjIj8HA": "2026-12-21T00:10:00.546406+00:00",
   "https://link.coupang.com/a/jzjpllMEnc": "2026-12-21T01:40:19.275065+00:00",
   "https://link.coupang.com/a/jzjAP9B3jF": "2026-12-21T03:10:52.675011+00:00",
-  "https://link.coupang.com/a/jzjBLvgxl6": "2026-12-18T04:37:07.459512+00:00",
+  "https://link.coupang.com/a/jzjBLvgxl6": "2026-12-21T04:41:14.354528+00:00",
   "https://link.coupang.com/a/jzjFevM9HU": "2026-12-18T06:07:47.165713+00:00",
   "https://link.coupang.com/a/jzjGcmjB1g": "2026-12-18T07:38:06.020394+00:00",
   "https://link.coupang.com/a/jzjHvE1A60": "2026-12-18T09:08:26.898376+00:00",
@@ -409,7 +409,7 @@
     "reposts": 0,
     "quotes": 0
    },
-   "insights_at": "2026-12-19T04:43:24.977781+00:00"
+   "insights_at": "2026-12-21T04:41:14.354528+00:00"
   },
   {
    "at": "2026-12-18T06:07:47.165713+00:00",
@@ -1030,7 +1030,15 @@
    "hook": "고르는 기준",
    "guide": "24d7084f",
    "post_id": "18386503552241438",
-   "reply_id": "18037809143884598"
+   "reply_id": "18037809143884598",
+   "insights": {
+    "views": 0,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-21T04:41:14.354528+00:00"
   },
   {
    "at": "2026-12-20T06:05:28.298238+00:00",
@@ -1290,6 +1298,35 @@
    "hook": "고르는 기준",
    "guide": "41fd4cba",
    "post_id": "18135277855890858"
+  },
+  {
+   "at": "2026-12-21T04:41:14.354528+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjBLvgxl6",
+    "name": "핀즈 외풍차단 비닐 창문 방풍비닐, 1개",
+    "price": 14480,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjBLvgxl6",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet",
+    "reuse": {
+     "count": 2,
+     "first_at": "2026-12-18T04:37:07.459512+00:00",
+     "used_hooks": [
+      "고르는 기준"
+     ]
+    }
+   },
+   "post": "핀즈 외풍차단 비닐 창문 방풍비닐 1개, 제가 봤을 땐 14,480원이었어요\n붙일 창문 크기부터 재 보면 편해요\n가격은 바뀔 수 있어요\n쿠팡에서 핀즈 외풍차단 비닐 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "한 줄 발견",
+   "guide": "41fd4cba",
+   "post_id": "18065051366581022"
   }
  ]
 }
