@@ -11,7 +11,7 @@
   "https://link.coupang.com/a/juWcoC1lTw": "2026-12-20T12:07:37.378038+00:00",
   "https://link.coupang.com/a/juWikZ6cGy": "2026-12-20T13:38:31.262692+00:00",
   "https://link.coupang.com/a/jzjdjIj8HA": "2026-12-21T00:10:00.546406+00:00",
-  "https://link.coupang.com/a/jzjpllMEnc": "2026-12-18T01:36:25.761221+00:00",
+  "https://link.coupang.com/a/jzjpllMEnc": "2026-12-21T01:40:19.275065+00:00",
   "https://link.coupang.com/a/jzjAP9B3jF": "2026-12-18T03:06:47.295114+00:00",
   "https://link.coupang.com/a/jzjBLvgxl6": "2026-12-18T04:37:07.459512+00:00",
   "https://link.coupang.com/a/jzjFevM9HU": "2026-12-18T06:07:47.165713+00:00",
@@ -349,7 +349,7 @@
     "reposts": 0,
     "quotes": 0
    },
-   "insights_at": "2026-12-19T01:42:04.408316+00:00"
+   "insights_at": "2026-12-21T01:40:19.275065+00:00"
   },
   {
    "at": "2026-12-18T03:06:47.295114+00:00",
@@ -958,7 +958,15 @@
    "writer": "claude(try 1)",
    "hook": "고르는 기준",
    "guide": "24d7084f",
-   "post_id": "18663888148061761"
+   "post_id": "18663888148061761",
+   "insights": {
+    "views": 18,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-21T01:40:19.275065+00:00"
   },
   {
    "at": "2026-12-20T03:04:30.425340+00:00",
@@ -1215,6 +1223,36 @@
    "hook": "고르는 기준",
    "guide": "24d7084f",
    "post_id": "18217350412364876"
+  },
+  {
+   "at": "2026-12-21T01:40:19.275065+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjpllMEnc",
+    "name": "러블리팜 LED 크리스마스 매직벌룬 + 아크릴 트리 세트, 3 메리X-MAS + 1화이트",
+    "price": 33390,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjpllMEnc",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet",
+    "reuse": {
+     "count": 2,
+     "first_at": "2026-12-18T01:36:25.761221+00:00",
+     "used_hooks": [
+      "상황 공감"
+     ]
+    }
+   },
+   "post": "크리스마스 장식은 놓을 자리부터 정해 두면 고르기 쉬워요\n러블리팜 LED 매직벌룬 + 아크릴 트리 세트는 메리X-MAS 3, 화이트 1 구성이에요\n제가 봤을 땐 33,390원이었어요\n가격은 바뀔 수 있어요\n\n(광고 · 쿠팡 파트너스)",
+   "writer": "claude(try 1)",
+   "hook": "고르는 기준",
+   "guide": "41fd4cba",
+   "post_id": "17992460843881815",
+   "reply_id": "18398847586225541"
   }
  ]
 }
