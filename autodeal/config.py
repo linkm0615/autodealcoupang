@@ -49,7 +49,7 @@ WARMUP_DAYS = int(_env("WARMUP_DAYS", "3"))      # 첫 N일은 링크 없는 글
 LINK_RATIO = float(_env("LINK_RATIO", "0.7"))    # 예열 이후 링크 글 비율(나머지는 링크 없는 정보 글)
 # 계정 노출 확보 기간(주간 보고 12/21 결정): 이 날짜(KST) 전까지 스레드 링크 비율을 낮춘다
 # 일시 중지: 이 날짜(KST) 전까지 스레드·워드프레스 발행을 쉬고, 이 날짜부터 자동 재개 (사장님 요청 12/21)
-PAUSE_UNTIL = _env("PAUSE_UNTIL", "2026-12-24T07:00")  # KST, 이 시각부터 재개
+PAUSE_UNTIL = _env("PAUSE_UNTIL", "9999-12-31T00:00")  # KST. 쿠팡 파트너스 종료(12/21 사장님 결정): 무기한 중지. 재개하려면 날짜를 바꾼다
 LOW_LINK_RATIO = float(_env("LOW_LINK_RATIO", "0.3"))
 LOW_LINK_UNTIL = _env("LOW_LINK_UNTIL", "2027-01-04")
 
