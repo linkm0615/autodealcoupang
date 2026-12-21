@@ -63,6 +63,6 @@ def test_low_link_ratio_window(monkeypatch):
 
 def test_pause_window(monkeypatch):
     from autodeal import config
-    monkeypatch.setattr(config, "PAUSE_UNTIL", "2026-12-24")
-    assert config.paused(datetime(2026, 12, 23, 14, 59, tzinfo=timezone.utc))      # 12/23 23:59 KST
-    assert not config.paused(datetime(2026, 12, 23, 15, 0, tzinfo=timezone.utc))   # 12/24 00:00 KST
+    monkeypatch.setattr(config, "PAUSE_UNTIL", "2026-12-24T07:00")
+    assert config.paused(datetime(2026, 12, 23, 21, 59, tzinfo=timezone.utc))      # 12/24 06:59 KST
+    assert not config.paused(datetime(2026, 12, 23, 22, 0, tzinfo=timezone.utc))   # 12/24 07:00 KST

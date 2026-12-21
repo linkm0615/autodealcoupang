@@ -287,7 +287,7 @@ def run(pick_product) -> int:
     warmup_days = max(3, config.WARMUP_DAYS)
     with_link = (now - start).days >= warmup_days and rng.random() < min(.7, float(os.getenv("WP_LINK_RATIO") or .7))
     hour = now.astimezone(KST).hour
-    start_h, end_h = int(os.getenv("WP_START_HOUR") or 10), int(os.getenv("WP_END_HOUR") or 19)
+    start_h, end_h = int(os.getenv("WP_START_HOUR") or 7), int(os.getenv("WP_END_HOUR") or 19)
     if not start_h <= hour <= end_h:
         print(f"[info] WordPress 발행 시간대({start_h}~{end_h}시)가 아니라 건너뜁니다.")
         return 0

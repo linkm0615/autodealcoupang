@@ -39,9 +39,9 @@ REUSE_WINDOW_DAYS = int(_env("REUSE_WINDOW_DAYS", "7"))   # 첫 글 뒤 이 기�
 _sheet_file = ROOT / "data" / "sheet_url.txt"  # 시트 주소는 비밀값이 아니라 파일로 둬도 됨
 SHEET_CSV_URL = _env("SHEET_CSV_URL") or (_sheet_file.read_text().strip() if _sheet_file.exists() else "")
 SHEET_POSTS_PER_DAY = int(_env("SHEET_POSTS_PER_DAY", "10"))
-POST_START_HOUR = int(_env("POST_START_HOUR", "9"))   # 한국시간 발행 시작 시각
+POST_START_HOUR = int(_env("POST_START_HOUR", "7"))   # 한국시간 발행 시작 시각 (12/24부터 7시, 사장님 요청)
 POST_END_HOUR = int(_env("POST_END_HOUR", "23"))      # 이 시각대(23:00~23:59)까지 발행
-MIN_GAP_MINUTES = int(_env("MIN_GAP_MINUTES", "85"))  # 스레드 글 사이 최소 간격(분): 9~23시에 10개를 고르게 분산
+MIN_GAP_MINUTES = int(_env("MIN_GAP_MINUTES", "95"))  # 스레드 글 사이 최소 간격(분): 7~23시에 10개를 고르게 분산
 API_POSTS_PER_DAY = int(_env("API_POSTS_PER_DAY", "10"))
 
 # --- 운영 전략 (영상 실험에서 얻은 교훈 반영) ---
@@ -49,7 +49,7 @@ WARMUP_DAYS = int(_env("WARMUP_DAYS", "3"))      # 첫 N일은 링크 없는 글
 LINK_RATIO = float(_env("LINK_RATIO", "0.7"))    # 예열 이후 링크 글 비율(나머지는 링크 없는 정보 글)
 # 계정 노출 확보 기간(주간 보고 12/21 결정): 이 날짜(KST) 전까지 스레드 링크 비율을 낮춘다
 # 일시 중지: 이 날짜(KST) 전까지 스레드·워드프레스 발행을 쉬고, 이 날짜부터 자동 재개 (사장님 요청 12/21)
-PAUSE_UNTIL = _env("PAUSE_UNTIL", "2026-12-24")
+PAUSE_UNTIL = _env("PAUSE_UNTIL", "2026-12-24T07:00")  # KST, 이 시각부터 재개
 LOW_LINK_RATIO = float(_env("LOW_LINK_RATIO", "0.3"))
 LOW_LINK_UNTIL = _env("LOW_LINK_UNTIL", "2027-01-04")
 
@@ -81,4 +81,4 @@ DISCLOSURE = _env(
 
 def paused(now) -> bool:
     from datetime import timedelta, timezone
-    return now.astimezone(timezone(timedelta(hours=9))).date().isoformat() < PAUSE_UNTIL
+    return now.astimezone(timezone(timedelta(hours=9))).strftime("%Y-%m-%dT%H:%M") < PAUSE_UNTIL

@@ -5,7 +5,7 @@ on:
     # KST 10:00–19:59, 15분마다 깨움. GitHub 예약 실행은 자주 누락되므로 자주 깨우고,
     # 실제 간격은 WP_MIN_GAP_MINUTES(기본 45분)와 하루 한도로 조절한다.
     # 예약 실행은 WP_DRY_RUN=0이면 작동한다. 끄려면 변수 WP_ENABLE_SCHEDULE=0.
-    - cron: "11,26,41,56 1-10 * * *"
+    - cron: "11,26,41,56 22,23,0-10 * * *"   # 보조: KST 07~19시
   workflow_dispatch:
     inputs:
       publish:
