@@ -47,3 +47,9 @@ def test_collect_timing_and_report(monkeypatch, tmp_path):
 def test_template_reports_effective_hook():
     out = writer._template(P, False, "이런 분께")
     assert out["hook"] == "상황 공감"  # 기본 문구는 대상을 지어내지 않으므로 상황 공감으로 대체
+
+
+def test_own_link_reply_not_counted():
+    h = rec("상황 공감", 3, reply_id="r1")
+    h["insights"] = {"views": 3, "replies": 1}
+    assert insights.score(insights.adjusted(h)) == 3

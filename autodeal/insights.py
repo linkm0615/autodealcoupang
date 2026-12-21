@@ -61,17 +61,25 @@ def _hooks_for(product: dict) -> list[str]:
     return [h for h in writer.THREAD_FORMATS if h != "가격 앵커" or has_anchor]
 
 
+def adjusted(h: dict) -> dict:
+    """우리가 단 링크 댓글 1개는 반응에서 뺀다(링크 글 점수가 부풀려지지 않게)."""
+    ins = dict(h.get("insights") or {})
+    if h.get("reply_id"):
+        ins["replies"] = max(0, ins.get("replies", 0) - 1)
+    return ins
+
+
 def stats(history: list[dict]) -> dict:
     out = {}
     for h in history:
         if h.get("hook") and h.get("insights"):
             s = out.setdefault(h["hook"], {"n": 0, "score": 0.0, "views": 0, "eng": 0, "best": None})
-            ins = h["insights"]
+            ins = adjusted(h)
             s["n"] += 1
             s["score"] += score(ins)
             s["views"] += ins.get("views", 0)
             s["eng"] += sum(ins.get(k, 0) for k in ("likes", "replies", "reposts", "quotes"))
-            if not s["best"] or score(ins) > score(s["best"]["insights"]):
+            if not s["best"] or score(ins) > score(adjusted(s["best"])):
                 s["best"] = h
     return out
 
