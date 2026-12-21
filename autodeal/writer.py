@@ -67,7 +67,7 @@ def variant(p: dict, choices):
 # (키워드, 생활 장면 한 줄, 판단 기준 한 줄) — 기본 문구(Claude 미사용 시)에 쓴다. 성능 주장 금지.
 CHECKS = (
     (("밀대", "걸레", "청소솔", "브러쉬", "클리너"),
-     "청소 도구는 바꿀 타이밍 놓치면 계속 미루게 되더라고요",
+     "청소 도구는 바꿀 타이밍 놓치면 계속 미루게 돼요",
      "쓸 곳 표면에 맞는지만 확인해 보세요"),
     (("선반", "트롤리", "수납"),
      "틈새 공간 그냥 두기 아까울 때 보여서요",
@@ -76,10 +76,10 @@ CHECKS = (
      "제철 먹거리는 장보기 전에 가격부터 보게 되더라고요",
      "중량이랑 구성부터 비교해 보세요"),
     (("강아지", "고양이", "반려"),
-     "반려동물 용품은 사이즈가 제일 고민되더라고요",
+     "반려동물 용품은 사이즈가 제일 고민이에요",
      "치수표부터 확인해 보세요"),
 )
-DEFAULT_CHECK = ("필요할 때 가격 괜찮은 걸 보면 메모해 두게 되더라고요",
+DEFAULT_CHECK = ("필요할 때 가격 괜찮은 걸 보면 메모해 둬요",
                  "필요한 옵션이 들어 있는지 확인해 보세요")
 
 
@@ -127,7 +127,8 @@ def _template(p: dict, with_link: bool, fmt: str | None = None) -> dict:
     return {"post": "\n".join(lines), "reply_line": REPLY_LINE if with_link else "", "hook": fmt}
 
 
-def _ask_claude(p: dict, with_link: bool, feedback: str | None, fmt: str | None = None) -> dict:
+def _ask_claude(p: dict, with_link: bool, feedback: str | None, fmt: str | None = None,
+                recent: list[str] | None = None) -> dict:
     mode = (
         "본문에는 링크를 넣지 않는다. 링크는 바로 아래 댓글에 따로 단다."
         if with_link
@@ -137,6 +138,9 @@ def _ask_claude(p: dict, with_link: bool, feedback: str | None, fmt: str | None 
     if fmt == "가격 앵커" and not (p.get("original_price") and p["original_price"] > p["price"]):
         fmt = "상황 공감"
     user = f"[상품 정보]\n{_product_brief(p)}\n\n[이번 글 형식]\n훅 유형: {fmt}\n{mode}"
+    if recent:
+        user += ("\n\n[최근 글 첫 줄 — 이 문장들과 같은 끝맺음(예: '~더라고요')·같은 문장 구조를 쓰지 마라]\n"
+                 + "\n".join(f"- {line}" for line in recent))
     if feedback:
         user += f"\n\n[이전 시안이 검수에서 반려된 이유 - 고쳐서 다시 써라]\n{feedback}"
 
@@ -189,7 +193,8 @@ def _ask_claude_code(user: str, system: str = SYSTEM, schema: dict = SCHEMA) -> 
     return out
 
 
-def write(p: dict, with_link: bool, channel: str = "threads", hook: str | None = None) -> dict:
+def write(p: dict, with_link: bool, channel: str = "threads", hook: str | None = None,
+          recent: list[str] | None = None) -> dict:
     if channel != "threads":
         from .channels import CHANNELS
 
@@ -202,7 +207,7 @@ def write(p: dict, with_link: bool, channel: str = "threads", hook: str | None =
     feedback = None
     for attempt in range(2):
         try:
-            out = _ask_claude(p, with_link, feedback, hook)
+            out = _ask_claude(p, with_link, feedback, hook, recent)
         except Exception as e:
             print(f"[warn] Claude 호출 실패: {e}")
             break

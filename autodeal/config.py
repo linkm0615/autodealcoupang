@@ -47,6 +47,9 @@ API_POSTS_PER_DAY = int(_env("API_POSTS_PER_DAY", "10"))
 # --- 운영 전략 (영상 실험에서 얻은 교훈 반영) ---
 WARMUP_DAYS = int(_env("WARMUP_DAYS", "3"))      # 첫 N일은 링크 없는 글만 올려 계정 예열
 LINK_RATIO = float(_env("LINK_RATIO", "0.7"))    # 예열 이후 링크 글 비율(나머지는 링크 없는 정보 글)
+# 계정 노출 확보 기간(주간 보고 12/21 결정): 이 날짜(KST) 전까지 스레드 링크 비율을 낮춘다
+LOW_LINK_RATIO = float(_env("LOW_LINK_RATIO", "0.3"))
+LOW_LINK_UNTIL = _env("LOW_LINK_UNTIL", "2027-01-04")
 
 # --- Claude ---
 # subscription: Claude Pro/Max 구독으로 글쓰기 (CLAUDE_CODE_OAUTH_TOKEN 필요, 추가 비용 없음)

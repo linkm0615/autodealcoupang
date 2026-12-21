@@ -72,7 +72,7 @@ def allowed_product(product: dict) -> bool:
     return bool(
         url and url.hostname in LINK_HOSTS
         and product["price"] > 0
-        and name and not any(word in name for word in compliance.BANNED + list(EXTRA_BANNED))
+        and name and not compliance.risky_name(name) and not any(word in name for word in EXTRA_BANNED)
         and not re.search(r"https?://|[<>]", name, re.IGNORECASE)
     )
 
@@ -282,7 +282,7 @@ def run(pick_product) -> int:
     }
     start = datetime.fromisoformat(state["start_date"]) if state["start_date"] else now
     warmup_days = max(3, config.WARMUP_DAYS)
-    with_link = (now - start).days >= warmup_days and rng.random() < min(.7, config.LINK_RATIO)
+    with_link = (now - start).days >= warmup_days and rng.random() < min(.7, float(os.getenv("WP_LINK_RATIO") or .7))
     hour = now.astimezone(KST).hour
     start_h, end_h = int(os.getenv("WP_START_HOUR") or 10), int(os.getenv("WP_END_HOUR") or 19)
     if not start_h <= hour <= end_h:

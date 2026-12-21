@@ -53,3 +53,11 @@ def check(text: str, product: dict) -> list[str]:
 
 def won(n: int) -> str:
     return f"{n:,}원"
+
+
+# 상품명에 들어 있으면 상품 자체를 다루지 않는 표현(확인할 수 없는 기간·수량 한정 주장)
+NAME_BANNED = ("오늘만", "한정", "마감", "품절임박", "품절 임박", "단하루", "단 하루", "선착순", "마지막 기회", "타임딜 종료")
+
+
+def risky_name(name: str) -> bool:
+    return any(w in name for w in BANNED) or any(w in name.replace(" ", "") for w in (x.replace(" ", "") for x in NAME_BANNED))

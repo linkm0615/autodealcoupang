@@ -31,7 +31,7 @@ def reuse_candidate(candidates: list[dict], state: dict, now: datetime) -> dict 
             posts.setdefault(pid, []).append(h)
     best = None
     for p in candidates:
-        if p.get("source") != "sheet" or any(w in p["name"] for w in compliance.BANNED):
+        if p.get("source") != "sheet" or compliance.risky_name(p["name"]):
             continue
         hs = posts.get(p["id"], [])
         if not hs or len(hs) >= config.REUSE_MAX_POSTS:
@@ -68,7 +68,7 @@ def pick_product(candidates: list[dict], state: dict, now: datetime, rng, allow_
             if last and datetime.fromisoformat(last) > cutoff:
                 continue
         # 상품명 자체에 위험 표현(효능·최저가 등)이 있으면 아예 다루지 않는다
-        if any(w in p["name"] for w in compliance.BANNED):
+        if compliance.risky_name(p["name"]):
             continue
         ok.append(p)
     if not ok:
@@ -91,7 +91,9 @@ def run() -> int:
     start = datetime.fromisoformat(state["start_date"]) if state["start_date"] else now
     days = (now - start).days
     warmup = days < config.WARMUP_DAYS
-    with_link = (not warmup) and rng.random() < config.LINK_RATIO
+    low_link = now.astimezone(timezone(timedelta(hours=9))).date().isoformat() < config.LOW_LINK_UNTIL
+    ratio = min(config.LINK_RATIO, config.LOW_LINK_RATIO) if low_link else config.LINK_RATIO
+    with_link = (not warmup) and rng.random() < ratio
     print(f"[info] 운영 {days + 1}일차 · {'예열 기간' if warmup else '수익화 기간'} · 이번 글: "
           f"{'링크 글' if with_link else '링크 없는 정보 글'}")
 
@@ -126,7 +128,8 @@ def run() -> int:
 
     hook = insights.choose_hook(state, product, rng)
     print(f"[info] 훅 유형: {hook}")
-    copy = writer.write(product, with_link, hook=hook)
+    recent = [h["post"].splitlines()[0] for h in state["history"][-4:] if h.get("post")]
+    copy = writer.write(product, with_link, hook=hook, recent=recent)
     post_text = copy["post"].strip()
     reply_text = None
     if with_link:

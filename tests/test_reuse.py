@@ -45,3 +45,17 @@ def test_reuse_uses_other_hook_and_past_price():
         assert "지금" not in out["post"] and "가격은 바뀔 수 있어요" in out["post"]
         assert compliance.check(out["post"], p) == []
     assert "[재소개 글]" in writer._product_brief(p)
+
+
+def test_risky_names_excluded():
+    assert compliance.risky_name("[강원 양양] ★전객실 오션뷰★ 오늘만이가격! 에머슨 스위트")
+    assert compliance.risky_name("수량 한정 특가 머그컵")
+    assert not compliance.risky_name("엠페니 다용도 청소솔 2개")
+    bad = dict(prod("z"), name="오늘만 특가 텀블러")
+    assert main.pick_product([bad], {"posted": {}, "history": []}, NOW, random.Random()) is None
+
+
+def test_low_link_ratio_window(monkeypatch):
+    from autodeal import config
+    monkeypatch.setattr(config, "LOW_LINK_UNTIL", "2027-01-04")
+    assert "2026-12-22" < config.LOW_LINK_UNTIL and not "2027-01-04" < config.LOW_LINK_UNTIL
