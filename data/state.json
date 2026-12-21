@@ -10,7 +10,7 @@
   "https://link.coupang.com/a/juV88v9lRc": "2026-12-20T10:37:16.369644+00:00",
   "https://link.coupang.com/a/juWcoC1lTw": "2026-12-20T12:07:37.378038+00:00",
   "https://link.coupang.com/a/juWikZ6cGy": "2026-12-20T13:38:31.262692+00:00",
-  "https://link.coupang.com/a/jzjdjIj8HA": "2026-12-18T00:06:03.165361+00:00",
+  "https://link.coupang.com/a/jzjdjIj8HA": "2026-12-21T00:10:00.546406+00:00",
   "https://link.coupang.com/a/jzjpllMEnc": "2026-12-18T01:36:25.761221+00:00",
   "https://link.coupang.com/a/jzjAP9B3jF": "2026-12-18T03:06:47.295114+00:00",
   "https://link.coupang.com/a/jzjBLvgxl6": "2026-12-18T04:37:07.459512+00:00",
@@ -313,13 +313,13 @@
    "guide": "cdf203ba",
    "post_id": "18360276145280270",
    "insights": {
-    "views": 4,
+    "views": 5,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
     "quotes": 0
    },
-   "insights_at": "2026-12-19T00:11:46.975955+00:00"
+   "insights_at": "2026-12-21T00:10:00.546406+00:00"
   },
   {
    "at": "2026-12-18T01:36:25.761221+00:00",
@@ -923,7 +923,15 @@
    "hook": "이런 분께",
    "guide": "24d7084f",
    "post_id": "17893325133478188",
-   "reply_id": "18180273985460145"
+   "reply_id": "18180273985460145",
+   "insights": {
+    "views": 0,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-21T00:10:00.546406+00:00"
   },
   {
    "at": "2026-12-20T01:34:08.988203+00:00",
@@ -1178,6 +1186,35 @@
    "hook": "상황 공감",
    "guide": "24d7084f",
    "post_id": "18144861976529737"
+  },
+  {
+   "at": "2026-12-21T00:10:00.546406+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jzjdjIj8HA",
+    "name": "모던하우스 키즈세이프 렌지안심 네스틱 소스볼 6개",
+    "price": 10290,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jzjdjIj8HA",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "source": "sheet",
+    "reuse": {
+     "count": 2,
+     "first_at": "2026-12-18T00:06:03.165361+00:00",
+     "used_hooks": [
+      "상황 공감"
+     ]
+    }
+   },
+   "post": "소스볼은 전자레인지에 돌려도 되는 건지부터 보게 되더라고요\n모던하우스 키즈세이프 렌지안심 네스틱 소스볼 6개\n제가 봤을 땐 10,290원이었어요\n가격은 바뀔 수 있어요\n쿠팡에서 모던하우스 네스틱 소스볼 검색하면 나와요",
+   "writer": "claude(try 1)",
+   "hook": "고르는 기준",
+   "guide": "24d7084f",
+   "post_id": "18217350412364876"
   }
  ]
 }
