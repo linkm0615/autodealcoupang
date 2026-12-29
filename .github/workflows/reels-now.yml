@@ -24,6 +24,7 @@ jobs:
           INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID || secrets.INSTAGRAM_USER_ID }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           PAUSE_UNTIL: ${{ vars.PAUSE_UNTIL }}
+          DRY_RUN: ${{ vars.DRY_RUN }}
           REELS_START_HOUR: '0'
           REELS_END_HOUR: '23'
         run: python -m autodeal.reels || echo "[warn] 릴스 실패 - data/reels_status.json 참고"
