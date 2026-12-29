@@ -32,6 +32,7 @@ def _key(header: str):
 
 _HREF = re.compile(r'href\s*=\s*"([^"]+)"', re.I)
 _ALT = re.compile(r'alt\s*=\s*"([^"]*)"', re.I)
+_SRC = re.compile(r'<img[^>]+src\s*=\s*"(https://[a-z0-9.]*coupangcdn\.com/image/affiliate/banner/[^"]+)"', re.I)
 
 
 def from_html(cell: str) -> tuple[str, str]:
@@ -57,6 +58,9 @@ def parse(text: str) -> list[dict]:
             if href.startswith("https://link.coupang.com/") or href.startswith("https://coupa.ng/"):
                 r["url"] = href
                 r["name"] = r.get("name") or alt
+                src = _SRC.search(code)
+                if src:
+                    r["banner"] = html.unescape(src.group(1))  # 가격이 박힌 배너 → 위쪽 사진 부분만 잘라 쓴다(card.py)
         url = r.get("url", "")
         if not url.startswith("http") or not r.get("name") or not _num(r.get("price")):
             continue  # 예시 행·빈 행·덜 채운 행은 건너뜀
@@ -74,6 +78,7 @@ def parse(text: str) -> list[dict]:
             "free_shipping": False,
             "category": r.get("category", ""),
             "qty": r.get("qty", ""),  # 묶음 낱개 수(예: 6). 비우면 상품명 끝에서 찾고, 없으면 총액만 쓴다
+            "banner": r.get("banner"),
             "source": "sheet",
         })
     return items

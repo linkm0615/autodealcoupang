@@ -26,6 +26,7 @@ def test_html_code_in_link_cell():
     assert a["url"] == "https://link.coupang.com/a/jzjpllMEnc"
     assert a["name"].startswith("러블리팜 LED 크리스마스 매직벌룬")
     assert a["price"] == 12900 and a["original_price"] == 19900 and a["image"] is None
+    assert a["banner"] == "https://img2a.coupangcdn.com/image/affiliate/banner/x@2x.jpg"
     assert b["name"] == "직접 쓴 이름"
 
 

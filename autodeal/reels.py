@@ -21,7 +21,7 @@ import requests
 from PIL import Image, ImageDraw
 
 from . import card, compliance, config
-from .card import BG, INK, RED, _font
+from .card import RED, _font
 from .deal3 import price_parts
 
 KST = timezone(timedelta(hours=9))
@@ -34,68 +34,156 @@ HASHTAGS = "#쿠팡추천템 #쿠팡템 #살림템 #자취템 #가성비템 #생
 
 
 # ---------- 영상 ----------
-def _outlined(d, xy, text, font, fill=(255, 255, 255), stroke=(20, 20, 20), width=8, anchor="mm"):
-    d.text(xy, text, font=font, fill=fill, stroke_width=width, stroke_fill=stroke, anchor=anchor)
+FPS = 30
+YELLOW, BLACK, WHITE, CREAM = (255, 210, 63), (18, 18, 20), (255, 255, 255), (247, 243, 236)
+# (장면, 길이 초): 훅 → 상품 사진 → 가격 → 안내. 자막은 위쪽 1/3(아래는 인스타 버튼·캡션에 가림)
+TIMELINE = (("hook", 1.5), ("product", 3.0), ("price", 3.5), ("cta", 3.0))
 
 
-def _frame(card_img: Image.Image, top: list[tuple[str, int, tuple]], bottom: str | None = None, ad=False):
-    """세로 화면: 위쪽 1/3에 자막(인스타 버튼에 가리지 않게), 가운데 카드."""
-    img = Image.new("RGB", (W, H), BG)
-    c = card_img.copy()
-    c.thumbnail((940, 1175))
-    img.paste(c, ((W - c.width) // 2, 560))
+def _ease_back(t: float) -> float:  # 살짝 튀어나왔다 자리 잡는 움직임
+    t = min(max(t, 0.0), 1.0)
+    c1, c3 = 1.70158, 2.70158
+    return 1 + c3 * (t - 1) ** 3 + c1 * (t - 1) ** 2
+
+
+def _text(d, xy, text, size, fill, weight="ExtraBold", stroke=0, stroke_fill=BLACK, scale=1.0):
+    f = _font(weight, max(10, int(size * scale)))
+    d.text(xy, text, font=f, fill=fill, anchor="mm", stroke_width=stroke, stroke_fill=stroke_fill)
+
+
+def _fit_size(text: str, size: int, max_w: int, weight="ExtraBold") -> int:
+    d = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    while size > 40 and d.textlength(text, font=_font(weight, size)) > max_w:
+        size -= 4
+    return size
+
+
+def _paste_photo(img, photo, cx, cy, side, scale=1.0, frame=True):
+    side = max(10, int(side * scale))
+    ph = photo.copy()
+    ph.thumbnail((side, side), Image.LANCZOS)
+    pad = 36 if frame else 0
+    box = Image.new("RGB", (ph.width + pad * 2, ph.height + pad * 2), WHITE)
+    box.paste(ph, (pad, pad))
+    mask = Image.new("L", box.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, *box.size), radius=48, fill=255)
+    img.paste(box, (int(cx - box.width / 2), int(cy - box.height / 2)), mask)
+
+
+def _partial_circle(d, box, frac, seed=7):
+    import math
+    import random as _r
+    rnd = _r.Random(seed)
+    x0, y0, x1, y1 = box
+    cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+    steps = max(2, int(90 * frac))
+    pts = []
+    for i in range(steps + 1):
+        t = 2.4 + 2 * math.pi * 1.12 * i / 90
+        wob = 1 + 0.04 * math.sin(3 * t) + rnd.uniform(-0.006, 0.006)
+        pts.append((cx + rx * wob * math.cos(t), cy + ry * wob * math.sin(t)))
+    d.line(pts, fill=RED, width=12, joint="curve")
+
+
+def _frame(kind: str, t: float, p: dict, call: str, photo, parts: dict) -> Image.Image:
+    """t: 장면 안에서 흐른 초."""
+    if kind == "hook":
+        img = Image.new("RGB", (W, H), YELLOW)
+        d = ImageDraw.Draw(img)
+        d.text((W // 2, 110), "광고 · 쿠팡 파트너스", font=_font("Bold", 34), fill=(90, 70, 10), anchor="mm")
+        sc = 1.35 - 0.35 * _ease_back(t / 0.25)
+        _text(d, (W // 2, 520), "생활비", 190, BLACK, scale=sc)
+        _text(d, (W // 2, 740), "아끼자 🔥".replace(" 🔥", ""), 190, BLACK, scale=sc)
+        if photo is not None and t > 0.5:
+            _paste_photo(img, photo, W // 2, 1250, 520, scale=_ease_back((t - 0.5) / 0.3))
+        return img
+    if kind == "product":
+        img = Image.new("RGB", (W, H), CREAM)
+        d = ImageDraw.Draw(img)
+        size = _fit_size(call, 120, W - 120)
+        _text(d, (W // 2, 330), call, size, BLACK, scale=0.85 + 0.15 * _ease_back(t / 0.25))
+        if parts["sub"]:
+            _text(d, (W // 2, 470), parts["sub"], 70, (120, 110, 96), weight="Bold")
+        if photo is not None:
+            _paste_photo(img, photo, W // 2, 1060, 700, scale=_ease_back(t / 0.35) * (1 + 0.03 * t / 3))
+        else:
+            _text(d, (W // 2, 1000), "오늘 찾은 특가", 90, RED, scale=_ease_back(t / 0.35))
+        return img
+    if kind == "price":
+        img = Image.new("RGB", (W, H), BLACK)
+        d = ImageDraw.Draw(img)
+        target = parts.get("unit_price") or p["price"]
+        roll = min(1.0, t / 0.7)
+        shown = compliance.won(int(target * (1 - (1 - roll) ** 3)))
+        if parts["label"]:
+            _text(d, (W // 2, 300), f"{parts['label']}에", 110, WHITE)
+        size = _fit_size(compliance.won(target), 230, W - 160)
+        _text(d, (W // 2, 560), shown, size, YELLOW if roll >= 1 else WHITE)
+        if roll >= 1:
+            fb = _font("ExtraBold", size)
+            tw = d.textlength(compliance.won(target), font=fb)
+            _partial_circle(d, (W / 2 - tw / 2 - 50, 560 - size * 0.62, W / 2 + tw / 2 + 50, 560 + size * 0.62),
+                            min(1.0, (t - 0.7) / 0.45))
+        if parts["sub"] and t > 1.3:
+            _text(d, (W // 2, 820), parts["sub"], 80, (200, 200, 200), weight="Bold")
+        if photo is not None:
+            _paste_photo(img, photo, W // 2, 1300, 440, scale=_ease_back((t - 0.2) / 0.35))
+        d.text((W // 2, 1640), "가격은 바뀔 수 있어요", font=_font("Medium", 36), fill=(150, 150, 150), anchor="mm")
+        return img
+    img = Image.new("RGB", (W, H), YELLOW)  # cta
     d = ImageDraw.Draw(img)
-    y = 190
-    for text, size, color in top:
-        f = _font("ExtraBold", size)
-        _outlined(d, (W // 2, y), text, f, fill=color)
-        y += int(size * 1.25)
-    if ad:
-        d.text((W // 2, 90), "광고 · 쿠팡 파트너스", font=_font("Bold", 34), fill=(110, 104, 96), anchor="mm")
-    if bottom:
-        f = _font("ExtraBold", 64)
-        bw = d.textlength(bottom, font=f) + 80
-        d.rounded_rectangle(((W - bw) / 2, 1520, (W + bw) / 2, 1630), radius=55, fill=INK)
-        d.text((W // 2, 1575), bottom, font=f, fill=(255, 255, 255), anchor="mm")
+    _text(d, (W // 2, 330), "이런 특가", 130, BLACK, scale=0.9 + 0.1 * _ease_back(t / 0.25))
+    _text(d, (W // 2, 500), "매일 찾아서", 130, BLACK, scale=0.9 + 0.1 * _ease_back((t - 0.1) / 0.25))
+    pill = "프로필 링크에 모아둬요"
+    fb = _font("ExtraBold", 78)
+    bw = ImageDraw.Draw(img).textlength(pill, font=fb) + 90
+    bounce = abs(__import__("math").sin(t * 5)) * 18
+    d.rounded_rectangle(((W - bw) / 2, 640 - bounce, (W + bw) / 2, 770 - bounce), radius=65, fill=BLACK)
+    d.text((W // 2, 705 - bounce), pill, font=fb, fill=YELLOW, anchor="mm")
+    if photo is not None:
+        _paste_photo(img, photo, W // 2, 1200, 480)
     return img
 
 
-def scenes(p: dict, call: str, card_img: Image.Image) -> list[tuple[Image.Image, float]]:
-    parts = price_parts(p)
-    hook = f"이게 {parts['big']}?!" if not parts["label"] else f"{parts['label']}에 {parts['big']}?!"
-    name = call if len(call) <= 12 else call[:12]
-    second = parts["sub"] or compliance.won(p["price"])
-    return [
-        (_frame(card_img, [(hook, 104, (255, 255, 255))], ad=True), 2.5),
-        (_frame(card_img, [(name, 92, (255, 255, 255)), (second, 76, (255, 214, 64))]), 5.0),
-        # 아래쪽은 인스타 버튼·캡션에 가리므로 안내도 위쪽 1/3에 둔다
-        (_frame(card_img, [("이런 특가 매일 찾아서", 80, (255, 255, 255)), ("프로필 링크에 모아둬요", 84, (255, 214, 64))]), 3.5),
-    ]
+def _audio(out: Path, total: float):
+    """장면이 바뀔 때 '톡', 가격이 멈출 때 '띵' — 저작권 없는 합성음."""
+    marks, at = [], 0.0
+    for kind, sec in TIMELINE:
+        marks.append(("pop", at))
+        if kind == "price":
+            marks.append(("ding", at + 0.7))
+        at += sec
+    ins, labels = [], []
+    for i, (kind, start) in enumerate(marks):
+        src = ("sine=f=660:d=0.09" if kind == "pop" else "sine=f=1320:d=0.6")
+        fade = "afade=t=out:st=0:d=0.09" if kind == "pop" else "afade=t=out:st=0.05:d=0.55"
+        ins += ["-f", "lavfi", "-i", src]
+        labels.append(f"[{i}:a]{fade},volume=0.5,adelay={int(start * 1000)}|{int(start * 1000)}[a{i}]")
+    graph = ";".join(labels) + ";" + "".join(f"[a{i}]" for i in range(len(marks))) + \
+        f"amix=inputs={len(marks)}:normalize=0,apad,atrim=0:{total},aformat=channel_layouts=stereo[a]"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", graph, "-map", "[a]",
+                    "-ar", "44100", str(out)], check=True)
 
 
 def render(p: dict, call: str, out: Path, now: datetime) -> Path:
+    photo = card.product_photo(p)
+    parts = price_parts(p)
+    total = sum(sec for _, sec in TIMELINE)
     tmp = Path(tempfile.mkdtemp())
-    card_path = card.render(p, call, tmp / "card.jpg", now)
-    card_img = Image.open(card_path).convert("RGB")
-    inputs, filters = [], []
-    for i, (img, sec) in enumerate(scenes(p, call, card_img)):
-        f = tmp / f"s{i}.png"
-        img.save(f)
-        inputs += ["-i", str(f)]  # 사진 1장 → zoompan이 장면 길이만큼 프레임을 만든다
-        frames = int(sec * 30)
-        # 아주 천천히 다가가는 줌(1.00→1.03)으로 정지 화면 느낌을 줄인다
-        filters.append(f"[{i}:v]scale=2160:3840,zoompan=z='1+0.03*on/{frames}':x='iw/2-(iw/zoom/2)':"
-                       f"y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps=30,setsar=1[v{i}]")
-    n = len(filters)
-    graph = ";".join(filters) + ";" + "".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[v]"
-    total = sum(sec for _, sec in scenes(p, call, card_img))
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs,
-           "-f", "lavfi", "-t", str(total), "-i", "anullsrc=r=44100:cl=stereo",
-           "-filter_complex", graph, "-map", "[v]", "-map", f"{n}:a",
-           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-r", "30", "-b:v", "5M",
-           "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(out)]
+    wav = tmp / "a.wav"
+    _audio(wav, total)
     out.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(cmd, check=True)
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav),
+                            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-b:v", "6M",
+                            "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(out)],
+                           stdin=subprocess.PIPE)
+    for kind, sec in TIMELINE:
+        for i in range(int(sec * FPS)):
+            enc.stdin.write(_frame(kind, i / FPS, p, call, photo, parts).tobytes())
+    enc.stdin.close()
+    if enc.wait() != 0:
+        raise RuntimeError("영상 인코딩 실패")
     return out
 
 

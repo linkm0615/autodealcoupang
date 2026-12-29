@@ -30,14 +30,28 @@ def _font(weight: str, size: int):
     return ImageFont.truetype(str(FONTS / f"Pretendard-{weight}.otf"), size)
 
 
-def _photo(url: str | None) -> Image.Image | None:
+def product_photo(p: dict) -> Image.Image | None:
+    """시트 '이미지' 칸 사진이 우선. 없으면 파트너스 배너(120×240, 위 정사각형=상품 사진, 아래=상품명·가격)에서
+    위쪽 정사각형만 잘라 쓴다 — 가격 글자는 잘려 나가므로 배너 가격이 섞이지 않는다."""
+    photo = _photo(p.get("image"))
+    if photo:
+        return photo
+    banner = _photo(p.get("banner"), min_side=100)
+    if not banner or banner.height < banner.width * 1.5:
+        return None
+    w = banner.width
+    sq = banner.crop((0, 0, w, w))
+    return sq.resize((w * 3, w * 3), Image.LANCZOS)
+
+
+def _photo(url: str | None, min_side: int = 200) -> Image.Image | None:
     if not url:
         return None
     try:
         r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
         r.raise_for_status()
         img = Image.open(io.BytesIO(r.content)).convert("RGB")
-        return img if min(img.size) >= 200 else None
+        return img if min(img.size) >= min_side else None
     except Exception as e:
         print(f"[warn] 상품 사진을 받지 못해 글자형 카드로 만듭니다: {e}")
         return None
@@ -106,7 +120,7 @@ def render(p: dict, call: str, out_path: Path, now: datetime | None = None) -> P
     df = _font("Medium", 30)
     d.text((W - 70 - d.textlength(date, font=df), 88), date, font=df, fill=GRAY)
 
-    photo = _photo(p.get("image"))
+    photo = product_photo(p)
     side = 500 if photo else 0
     name_size, price_size = (64, 116) if photo else (92, 170)
     nf = _fit(d, call, "ExtraBold", name_size, W - 160)
