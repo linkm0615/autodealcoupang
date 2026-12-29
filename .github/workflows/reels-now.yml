@@ -1,0 +1,36 @@
+name: reels-now
+# 사장님 요청 시 릴스를 시간대(19~22시)와 상관없이 지금 한 편 만들어 올린다. 하루 1편 제한은 그대로.
+on: workflow_dispatch
+permissions:
+  contents: write
+concurrency:
+  group: reels-now
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: 릴스 만들기·게시
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID || secrets.INSTAGRAM_USER_ID }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          PAUSE_UNTIL: ${{ vars.PAUSE_UNTIL }}
+          REELS_START_HOUR: '0'
+          REELS_END_HOUR: '23'
+        run: python -m autodeal.reels || echo "[warn] 릴스 실패 - data/reels_status.json 참고"
+      - name: 결과 기록
+        run: |
+          git config user.name "autodeal-bot"; git config user.email "autodeal-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -qm "reels-now: $(date -u +%Y-%m-%dT%H:%M)"
+          for i in 1 2 3; do git fetch -q origin main && git rebase -q origin/main && git push -q origin HEAD:main && break; sleep 5; done
