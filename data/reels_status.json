@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T12:27:53.861495+00:00",
+ "at": "2026-12-29T12:43:13.890201+00:00",
  "ok": false,
- "message": "RuntimeError: Instagram API 400: {\"error\":{\"message\":\"Invalid OAuth access token - Cannot parse access token\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AeMtdJz1XWOWGMfBUynINGi\"}}"
+ "message": "RuntimeError: 페이스북 페이지에 연결된 인스타 비즈니스 계정을 찾지 못했습니다."
 }
