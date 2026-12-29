@@ -35,6 +35,23 @@ jobs:
           SHEET_CSV_URL: ${{ vars.SHEET_CSV_URL }}
           SITE_TITLE: ${{ vars.SITE_TITLE }}
         run: python -m autodeal.channels.deals
+      - name: Netlify에도 배포 (링크엠·GitHub가 드러나지 않는 주소, 프로필 링크용)
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          SITE_NAME: ${{ vars.NETLIFY_SITE_NAME || 'oneul-teukga-moa' }}
+          DIR: ${{ runner.temp }}/deals
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ]; then echo "[info] NETLIFY_AUTH_TOKEN 없음 - Netlify 배포 건너뜀"; exit 0; fi
+          api=https://api.netlify.com/api/v1
+          auth="Authorization: Bearer $NETLIFY_AUTH_TOKEN"
+          id=$(curl -fsS -H "$auth" "$api/sites?name=$SITE_NAME&filter=all" | jq -r --arg n "$SITE_NAME" '.[]|select(.name==$n)|.id' | head -1)
+          if [ -z "$id" ]; then
+            id=$(curl -fsS -H "$auth" -H "Content-Type: application/json" -d "{\"name\":\"$SITE_NAME\"}" "$api/sites" | jq -r .id)
+            echo "[info] Netlify 사이트 생성: $SITE_NAME"
+          fi
+          (cd "$DIR" && zip -qr "$RUNNER_TEMP/site.zip" .)
+          curl -fsS -H "$auth" -H "Content-Type: application/zip" --data-binary "@$RUNNER_TEMP/site.zip" "$api/sites/$id/deploys" > /dev/null
+          echo "[info] Netlify 배포 완료: https://$SITE_NAME.netlify.app/"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
