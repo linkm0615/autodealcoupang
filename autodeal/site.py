@@ -41,11 +41,18 @@ def _image(p: dict, output_dir) -> str | None:
     if not p.get("banner") or output_dir is None:
         return None
     import hashlib
-    from . import card
+    try:
+        from . import card
+    except ImportError:
+        return None
     name = hashlib.sha256(p["banner"].encode()).hexdigest()[:12] + ".jpg"
     path = output_dir / "img" / name
     if not path.exists():
-        photo = card.product_photo(p)
+        try:
+            photo = card.product_photo(p)
+        except Exception as e:  # 사진 하나 때문에 사이트 전체가 멈추지 않게
+            print(f"[warn] 사이트 사진 생략: {e}")
+            return None
         if photo is None:
             return None
         path.parent.mkdir(parents=True, exist_ok=True)
