@@ -31,30 +31,33 @@ def _font(weight: str, size: int):
 
 
 def product_photo(p: dict) -> Image.Image | None:
-    """시트 '이미지' 칸 사진이 우선. 없으면 파트너스 배너(120×240, 위 정사각형=상품 사진, 아래=상품명·가격)에서
-    위쪽 정사각형만 잘라 쓴다 — 가격 글자는 잘려 나가므로 배너 가격이 섞이지 않는다."""
+    """시트 '이미지' 칸 사진이 우선. 없으면 파트너스 '이미지+텍스트' 배너에서 상품 사진 영역만 잘라 쓴다
+    (쿠팡 로고·상품명·버튼은 잘려 나간다)."""
     photo = _photo(p.get("image"))
     if photo:
         return photo
     banner = _photo(p.get("banner"), min_side=100)
     if not banner or banner.height < banner.width * 1.5:
         return None
-    w = banner.width
-    sq = banner.crop((0, 0, w, w))
-    return sq.resize((w * 3, w * 3), Image.LANCZOS)
+    # 실측(240×480, 12/29 배너 14장 동일): 위 로고, 사진 x 10~230 · y 74~294, 아래 상품명·로켓·버튼(가격 없음)
+    w, h = banner.size
+    sq = banner.crop((round(w * 10 / 240), round(h * 74 / 480), round(w * 230 / 240), round(h * 294 / 480)))
+    return sq.resize((sq.width * 3, sq.height * 3), Image.LANCZOS)
 
 
 def _photo(url: str | None, min_side: int = 200) -> Image.Image | None:
     if not url:
         return None
-    try:
-        r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
-        r.raise_for_status()
-        img = Image.open(io.BytesIO(r.content)).convert("RGB")
-        return img if min(img.size) >= min_side else None
-    except Exception as e:
-        print(f"[warn] 상품 사진을 받지 못해 글자형 카드로 만듭니다: {e}")
-        return None
+    for attempt in range(3):  # 이미지 서버 연결이 가끔 끊겨 두 번 더 시도한다
+        try:
+            r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+            r.raise_for_status()
+            img = Image.open(io.BytesIO(r.content)).convert("RGB")
+            return img if min(img.size) >= min_side else None
+        except Exception as e:
+            if attempt == 2:
+                print(f"[warn] 상품 사진을 받지 못해 글자형 카드로 만듭니다: {e}")
+    return None
 
 
 def _fit(draw, text: str, weight: str, size: int, max_w: int, min_size: int = 28):
