@@ -56,6 +56,9 @@ jobs:
             if curl -fsS "https://$SITE_NAME.netlify.app/" | grep -q "쿠팡 파트너스"; then echo "[info] 새 주소 접속 확인(고지 문구 포함)"; break; fi
             sleep 10
           done
+          # 진단용: 사이트 보호·상태 설정(비밀값 제외)
+          curl -fsS -H "$auth" "$api/sites/$id" | jq -c '{state, published_deploy: (.published_deploy.state // null), has_password: (.password != null and .password != ""), sso: .sso_login, protect: (to_entries | map(select(.key|test("protect|password|visitor|auth";"i"))) | map({(.key): (if (.value|type)=="string" then "(set)" else .value end)}) | add)}' || true
+          curl -fsS -H "$auth" "$api/user" | jq -c '{created_at, email_verified: (.email_verified // .confirmed_at // null), site_count}' || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
