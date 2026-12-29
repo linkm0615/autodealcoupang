@@ -52,6 +52,10 @@ jobs:
           (cd "$DIR" && zip -qr "$RUNNER_TEMP/site.zip" .)
           curl -fsS -H "$auth" -H "Content-Type: application/zip" --data-binary "@$RUNNER_TEMP/site.zip" "$api/sites/$id/deploys" > /dev/null
           echo "[info] Netlify 배포 완료: https://$SITE_NAME.netlify.app/"
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS "https://$SITE_NAME.netlify.app/" | grep -q "쿠팡 파트너스"; then echo "[info] 새 주소 접속 확인(고지 문구 포함)"; break; fi
+            sleep 10
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
