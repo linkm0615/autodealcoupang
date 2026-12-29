@@ -30,6 +30,8 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Install ffmpeg (릴스 영상 제작용)
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Install Claude Code (구독으로 글쓰기용)
         run: npm install -g @anthropic-ai/claude-code
       - name: Run autodeal
@@ -53,6 +55,8 @@ jobs:
           PAUSE_UNTIL: ${{ vars.PAUSE_UNTIL }}   # 비어 있으면 코드 기본값(무기한 중지). 재개 시각(KST)을 넣으면 그때부터 발행
           CARD_DIR: ${{ runner.temp }}/cards
           GH_TOKEN: ${{ github.token }}   # 카드 이미지를 cards 브랜치에 올릴 때 사용
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}   # 릴스(없으면 건너뜀)
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}           # 릴스 영상 공개 주소
           LOOP_MINUTES: '330'
         run: |
           git config user.name "autodeal-bot"
@@ -66,6 +70,7 @@ jobs:
           while :; do
             sync || echo "[warn] 동기화 실패"
             python -m autodeal.main || echo "[warn] 이번 회차 실패, 다음 회차에 다시 시도"
+            python -m autodeal.reels || echo "[warn] 릴스 실패, 다음 회차에 다시 시도"   # 하루 1편, 19~22시
             git add data docs
             if ! git diff --cached --quiet; then
               git commit -q -m "autodeal: $(date -u +%Y-%m-%dT%H:%M)"

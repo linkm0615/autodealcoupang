@@ -97,7 +97,7 @@ def publish_deal3(product: dict, state: dict, now: datetime) -> int:
     print(f"[info] 카드: {path} · 호칭: {copy['writer']}")
     record = {"at": now.isoformat(), "with_link": False, "product": product, "post": copy["post"],
               "writer": copy["writer"], "hook": copy["hook"], "guide": insights.guide_version(),
-              "style": "deal3"}
+              "style": "deal3", "call": copy["call"]}
     if config.DRY_RUN:
         print("[info] DRY_RUN: 스레드에 올리지 않았고, 기록도 저장하지 않았습니다.")
         return 0
