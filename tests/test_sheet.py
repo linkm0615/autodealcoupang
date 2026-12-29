@@ -38,3 +38,15 @@ def test_wordpress_parser_accepts_html_code():
     text = _csv([["파트너스 상품 링크", "상품명", "가격"], [CODE, "", "12,900"]])
     items = wordpress.parse_csv(text)
     assert items and items[0]["url"] == "https://link.coupang.com/a/jzjpllMEnc"
+
+
+def test_local_products_first_and_deduped(tmp_path, monkeypatch):
+    from autodeal import config
+    f = tmp_path / "products.csv"
+    f.write_text(_csv([["링크", "상품명", "가격", "수량"],
+                       ["https://link.coupang.com/a/local1", "로컬 상품", "5000", "6"]]), encoding="utf-8")
+    monkeypatch.setattr(config, "LOCAL_PRODUCTS_FILE", f)
+    remote = [{"id": "https://link.coupang.com/a/local1"}, {"id": "https://link.coupang.com/a/r2"}]
+    merged = sheet.merge(sheet.local_items(), remote)
+    assert [p["id"] for p in merged] == ["https://link.coupang.com/a/local1", "https://link.coupang.com/a/r2"]
+    assert merged[0]["qty"] == "6"

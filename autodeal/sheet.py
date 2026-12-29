@@ -79,11 +79,33 @@ def parse(text: str) -> list[dict]:
     return items
 
 
+def local_items() -> list[dict]:
+    """저장소의 data/products.csv(채팅으로 받은 상품). 구글시트와 같은 칸을 쓴다."""
+    p = config.LOCAL_PRODUCTS_FILE
+    return parse(p.read_text(encoding="utf-8-sig")) if p.exists() else []
+
+
+def merge(*groups: list[dict]) -> list[dict]:
+    seen, out = set(), []
+    for group in groups:
+        for item in group:
+            if item["id"] not in seen:
+                seen.add(item["id"])
+                out.append(item)
+    return out
+
+
 def fetch() -> list[dict]:
     src = config.SHEET_CSV_URL
-    if src.startswith("http"):
-        r = requests.get(src, timeout=20)
-        r.raise_for_status()
-        r.encoding = "utf-8"
-        return parse(r.text)
-    return parse(Path(src).read_text(encoding="utf-8"))  # 로컬 테스트용 경로
+    remote = []
+    try:
+        if src.startswith("http"):
+            r = requests.get(src, timeout=20)
+            r.raise_for_status()
+            r.encoding = "utf-8"
+            remote = parse(r.text)
+        elif src:
+            remote = parse(Path(src).read_text(encoding="utf-8"))  # 로컬 테스트용 경로
+    except Exception as e:
+        print(f"[warn] 구글시트를 읽지 못했습니다(저장소 상품 목록만 사용): {e}")
+    return merge(local_items(), remote)

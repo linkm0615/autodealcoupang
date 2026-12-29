@@ -38,6 +38,8 @@ REUSE_WINDOW_DAYS = int(_env("REUSE_WINDOW_DAYS", "7"))   # 첫 글 뒤 이 기�
 # 시트를 '웹에 게시(CSV)'한 주소. 쿠팡 키가 없으면 이 시트에서 상품을 가져온다.
 _sheet_file = ROOT / "data" / "sheet_url.txt"  # 시트 주소는 비밀값이 아니라 파일로 둬도 됨
 SHEET_CSV_URL = _env("SHEET_CSV_URL") or (_sheet_file.read_text().strip() if _sheet_file.exists() else "")
+# 채팅으로 받은 상품을 넣는 저장소 안 목록(구글시트와 같은 칸). 구글시트보다 먼저 쓴다.
+LOCAL_PRODUCTS_FILE = ROOT / "data" / "products.csv"
 SHEET_POSTS_PER_DAY = int(_env("SHEET_POSTS_PER_DAY", "10"))
 POST_START_HOUR = int(_env("POST_START_HOUR", "7"))   # 한국시간 발행 시작 시각 (12/24부터 7시, 사장님 요청)
 POST_END_HOUR = int(_env("POST_END_HOUR", "23"))      # 이 시각대(23:00~23:59)까지 발행

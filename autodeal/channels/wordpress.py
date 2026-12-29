@@ -80,6 +80,15 @@ def allowed_product(product: dict) -> bool:
 def fetch_candidates(rng) -> list[dict]:
     if config.USE_FIXTURES or (config.COUPANG_ACCESS_KEY and config.COUPANG_SECRET_KEY):
         return coupang.fetch_candidates(rng)
+    local = sheet.local_items()  # 채팅으로 받은 상품(data/products.csv)
+    try:
+        return sheet.merge(local, _sheet_candidates())
+    except Exception as e:
+        print(f"[warn] 구글시트를 읽지 못했습니다(저장소 상품 목록만 사용): {e}")
+        return local
+
+
+def _sheet_candidates() -> list[dict]:
     source = config.SHEET_CSV_URL
     if not source:
         return []
