@@ -1,0 +1,21 @@
+name: research-shorts
+# 분석용(수동 실행): 한국 쿠팡 특가 쇼츠 상위 영상을 장면 사진으로 만든다. 결과는 아티팩트로만(저장소에 올리지 않음).
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -U yt-dlp && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python tools/research_shorts.py "$RUNNER_TEMP/research"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-shorts
+          path: ${{ runner.temp }}/research
+          retention-days: 3
