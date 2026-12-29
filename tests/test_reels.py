@@ -26,3 +26,10 @@ def test_caption_rules():
     assert "416원" in text and "바뀔 수 있어요" in text
     for w in ("최저가", "오늘까지", "무조건"):
         assert w not in text
+
+
+def test_token_cleanup(monkeypatch):
+    monkeypatch.setenv("INSTAGRAM_ACCESS_TOKEN", ' "Bearer IGAAabc\n def" ')
+    assert reels._token() == "IGAAabcdef" and reels._base() == reels.IG
+    monkeypatch.setenv("INSTAGRAM_ACCESS_TOKEN", "EAAxyz")
+    assert reels._base() == reels.FB and "페이스북" in reels.token_kind()

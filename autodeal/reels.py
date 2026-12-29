@@ -242,18 +242,52 @@ def host_video(path: Path, name: str) -> str:
 
 
 # ---------- 인스타그램 게시 ----------
+FB = "https://graph.facebook.com/v21.0"
+
+
+def _token() -> str:
+    """복사·붙여넣기 때 섞인 공백·따옴표·'Bearer '·'access_token=' 같은 군더더기를 걷어낸다."""
+    t = os.environ.get("INSTAGRAM_ACCESS_TOKEN", "").strip().strip('"\'').strip()
+    for prefix in ("Bearer ", "bearer ", "access_token="):
+        if t.startswith(prefix):
+            t = t[len(prefix):]
+    return "".join(t.split())
+
+
+def token_kind() -> str:
+    """토큰 종류만 알려 준다(값은 노출하지 않음): IG=인스타 로그인, EAA=페이스북 로그인, TH=스레드 토큰."""
+    t = _token()
+    kind = ("인스타그램 로그인(IG)" if t.startswith("IG") else "페이스북 로그인(EAA)" if t.startswith("EAA")
+            else "스레드 토큰(TH) — 인스타에는 못 씀" if t.startswith("TH") else "알 수 없는 형식")
+    return f"{kind}, 길이 {len(t)}"
+
+
+def _base() -> str:
+    return FB if _token().startswith("EAA") else IG
+
+
 def _ig(method: str, path: str, **params) -> dict:
-    params["access_token"] = os.environ["INSTAGRAM_ACCESS_TOKEN"]
-    r = requests.request(method, f"{IG}/{path}", params=params if method == "GET" else None,
+    params["access_token"] = _token()
+    r = requests.request(method, f"{_base()}/{path}", params=params if method == "GET" else None,
                          data=params if method != "GET" else None, timeout=60)
     if r.status_code >= 400:
-        raise RuntimeError(f"Instagram API {r.status_code}: {r.text[:300]}")
+        raise RuntimeError(f"Instagram API {r.status_code} [{token_kind()}]: {r.text[:300]}")
     return r.json()
 
 
-def publish(video_url: str, text: str) -> str:
+def _account_id() -> str:
+    if _base() == FB:  # 페이스북 로그인 토큰: 연결된 페이지의 인스타 비즈니스 계정을 찾는다
+        pages = _ig("GET", "me/accounts", fields="instagram_business_account{id,username}").get("data", [])
+        ig = next((p["instagram_business_account"] for p in pages if p.get("instagram_business_account")), None)
+        if not ig:
+            raise RuntimeError("페이스북 페이지에 연결된 인스타 비즈니스 계정을 찾지 못했습니다.")
+        return ig["id"]
     me = _ig("GET", "me", fields="user_id,username")
-    uid = me.get("user_id") or me["id"]
+    return me.get("user_id") or me["id"]
+
+
+def publish(video_url: str, text: str) -> str:
+    uid = _account_id()
     c = _ig("POST", f"{uid}/media", media_type="REELS", video_url=video_url, caption=text, share_to_feed="true")
     for _ in range(60):
         st = _ig("GET", c["id"], fields="status_code,status")
@@ -266,8 +300,10 @@ def publish(video_url: str, text: str) -> str:
 
 
 def refresh_token() -> str:
+    if not _token().startswith("IG"):
+        return _token()  # 인스타 로그인 토큰만 이 방식으로 갱신된다(그 외는 그대로 둠)
     r = requests.get(f"{IG}/refresh_access_token", params={"grant_type": "ig_refresh_token",
-                                                           "access_token": os.environ["INSTAGRAM_ACCESS_TOKEN"]}, timeout=30)
+                                                           "access_token": _token()}, timeout=30)
     r.raise_for_status()
     return r.json()["access_token"]
 
@@ -292,6 +328,8 @@ def _status(ok: bool, message: str):
     for key in ("INSTAGRAM_ACCESS_TOKEN", "NETLIFY_AUTH_TOKEN"):
         if os.environ.get(key):
             message = message.replace(os.environ[key], "***")
+    if _token():
+        message = message.replace(_token(), "***")
     STATUS_FILE.write_text(json.dumps({"at": datetime.now(timezone.utc).isoformat(), "ok": ok,
                                        "message": message[:500]}, ensure_ascii=False, indent=1), encoding="utf-8")
 
