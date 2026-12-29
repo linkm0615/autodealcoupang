@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # site-data 브랜치(상품 데이터·사진) 갱신
   pages: write
   id-token: write
 
@@ -35,11 +35,50 @@ jobs:
           SHEET_CSV_URL: ${{ vars.SHEET_CSV_URL }}
           SITE_TITLE: ${{ vars.SITE_TITLE }}
         run: python -m autodeal.channels.deals
+      - name: 상품 데이터를 site-data 브랜치에 올리기 (실시간 사이트가 여기서 불러옴)
+        env:
+          DIR: ${{ runner.temp }}/deals
+        run: |
+          set -e
+          git config user.name "autodeal-bot"; git config user.email "autodeal-bot@users.noreply.github.com"
+          W="$RUNNER_TEMP/site-data"
+          if git fetch -q origin site-data; then git worktree add -q "$W" FETCH_HEAD; git -C "$W" checkout -q -B site-data
+          else git worktree add -q --detach "$W"; git -C "$W" checkout -q --orphan site-data; git -C "$W" rm -rqf . ; fi
+          mkdir -p "$W/img"
+          cp "$DIR/deals.json" "$W/"; cp -n "$DIR"/img/* "$W/img/" 2>/dev/null || true
+          git -C "$W" add -A
+          if git -C "$W" diff --cached --quiet; then echo "[info] 상품 데이터 변화 없음"; exit 0; fi
+          git -C "$W" commit -qm "site-data: $(date -u +%Y-%m-%dT%H:%M)"
+          for i in 1 2 3; do git -C "$W" push -q origin site-data && break; sleep 5; done
+          echo "[info] 상품 데이터 갱신 완료"
+      - name: Vercel 배포 (실시간 화면, 처음·화면 변경 때만)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          PROJECT: ${{ vars.VERCEL_PROJECT || 'oneul-teukga-moa' }}
+          DIR: ${{ runner.temp }}/deals
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then echo "[info] VERCEL_TOKEN 없음 - Vercel 배포 건너뜀"; exit 0; fi
+          url="https://$PROJECT.vercel.app/"
+          if [ "$(curl -fsS "$url" | sha256sum)" = "$(sha256sum < "$DIR/shell/index.html")" ]; then
+            echo "[info] Vercel 화면 변화 없음 - 배포 건너뜀 ($url)"; exit 0
+          fi
+          body=$(jq -n --arg name "$PROJECT" --rawfile html "$DIR/shell/index.html" \
+            '{name:$name, target:"production", projectSettings:{framework:null}, files:[{file:"index.html", data:$html}]}')
+          code=$(curl -sS -o "$RUNNER_TEMP/vercel.json" -w "%{http_code}" -X POST -H "Authorization: Bearer $VERCEL_TOKEN" \
+            -H "Content-Type: application/json" -d "$body" "https://api.vercel.com/v13/deployments")
+          if [ "$code" -ge 300 ]; then echo "::warning::Vercel 배포 거절 HTTP $code: $(head -c 400 "$RUNNER_TEMP/vercel.json")"; exit 0; fi
+          curl -sS -X PATCH -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" \
+            -d '{"ssoProtection":null}' "https://api.vercel.com/v9/projects/$PROJECT" | jq -c '{name, sso: .ssoProtection}' || true
+          for i in $(seq 1 12); do
+            if curl -fsS "$url" | grep -q "쿠팡 파트너스"; then echo "[info] Vercel 접속 확인: $url"; exit 0; fi
+            sleep 10
+          done
+          echo "::warning::Vercel 배포 후 $url 접속 확인 실패: $(jq -c '{url, alias, readyState}' "$RUNNER_TEMP/vercel.json")"
       - name: Netlify에도 배포 (링크엠·GitHub가 드러나지 않는 주소, 프로필 링크용)
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           SITE_NAME: ${{ vars.NETLIFY_SITE_NAME || 'oneul-teukga-moa' }}
-          DIR: ${{ runner.temp }}/deals
+          DIR: ${{ runner.temp }}/deals/shell   # 실시간 화면만 올린다(데이터는 site-data 브랜치) → 재배포 거의 없음
         run: |
           if [ -z "$NETLIFY_AUTH_TOKEN" ]; then echo "[info] NETLIFY_AUTH_TOKEN 없음 - Netlify 배포 건너뜀"; exit 0; fi
           api=https://api.netlify.com/api/v1

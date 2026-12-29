@@ -1,5 +1,6 @@
 """특가 모음 웹사이트(GitHub Pages)를 정적 HTML로 생성. 스레드 프로필 링크로 걸어두는 용도."""
 import html
+import json
 from datetime import datetime, timedelta, timezone
 
 from . import compliance, config
@@ -71,7 +72,7 @@ def build(history: list[dict], *, sheet_catalog: bool = False, output_dir=None):
         items.append(h)
     items = items[:config.SITE_MAX_ITEMS]
     output_dir = output_dir or config.SITE_DIR
-    cards = []
+    cards, data = [], []
     for h in items:
         p = h["product"]
         orig = (f'<span class="orig">{compliance.won(p["original_price"])}</span>'
@@ -83,6 +84,10 @@ def build(history: list[dict], *, sheet_catalog: bool = False, output_dir=None):
         image = (f'<img src="{html.escape(src)}" alt="" loading="lazy">' if src
                  else f'<div class="noimg">{html.escape(" ".join(short_name(p["name"]).split()[:2]))}</div>')
         age, cd = price_age(p), checked_date(p)
+        data.append({"name": p["name"], "url": p["url"], "image": src, "price": p["price"],
+                     "original_price": p.get("original_price"), "unit_label": parts["label"],
+                     "unit_big": parts["big"] if parts["label"] else "", "checked": p.get("checked"),
+                     "rocket": bool(p.get("rocket"))})
         if age is not None and 0 <= age <= config.SITE_PRICE_DAYS:  # 최근에 확인한 가격만 숫자로 보여 준다
             unit = (f'<div class="unit">{parts["label"]}에 {parts["big"]}꼴</div>' if parts["label"] else "")
             price = (f'<div class="price">{compliance.won(p["price"])}{orig}</div>{unit}'
@@ -110,3 +115,54 @@ def build(history: list[dict], *, sheet_catalog: bool = False, output_dir=None):
 <main>{''.join(cards) or '<p>아직 등록된 특가가 없습니다.</p>'}</main></body></html>"""
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "index.html").write_text(page, encoding="utf-8")
+    # 실시간 사이트(Vercel 등)용: 상품 데이터 + 데이터를 불러와 그리는 고정 화면. 화면은 거의 바뀌지 않아 재배포가 필요 없다
+    (output_dir / "deals.json").write_text(json.dumps({"updated": now, "items": data}, ensure_ascii=False),
+                                           encoding="utf-8")
+    (output_dir / "shell").mkdir(exist_ok=True)
+    (output_dir / "shell" / "index.html").write_text(shell_page(), encoding="utf-8")
+
+
+DATA_BASE = "https://raw.githubusercontent.com/linkm0615/autodealcoupang/site-data/"
+
+
+def shell_page() -> str:
+    """deals.json을 불러와 그리는 고정 화면. 가격 숫자는 확인 뒤 SITE_PRICE_DAYS일까지만 보여 준다(브라우저에서 계산)."""
+    return f"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(config.SITE_TITLE)}</title><style>{CSS}</style></head>
+<body><header><h1>{html.escape(config.SITE_TITLE)}</h1>
+<div class="meta" id="meta">스레드에서 소개한 특가를 모아 둔 곳이에요</div></header>
+<p class="notice">{html.escape(config.DISCLOSURE)}</p>
+<main id="list"><p>불러오는 중…</p></main>
+<script>
+const BASE = {json.dumps(DATA_BASE)}, DAYS = {config.SITE_PRICE_DAYS};
+const won = n => n.toLocaleString("ko-KR") + "원";
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]));
+const todayKst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const ageDays = d => d ? Math.round((Date.parse(todayKst()) - Date.parse(d)) / 864e5) : null;
+fetch(BASE + "deals.json?t=" + Math.floor(Date.now() / 300e3)).then(r => r.json()).then(j => {{
+  document.getElementById("meta").textContent = "스레드에서 소개한 특가를 모아 둔 곳이에요 · 마지막 업데이트 " + j.updated;
+  const html = j.items.map(p => {{
+    const img = p.image ? `<img src="${{esc(p.image.startsWith("http") ? p.image : BASE + p.image)}}" alt="" loading="lazy">`
+      : `<div class="noimg">${{esc(p.name.split(/[ ,]+/).slice(0, 2).join(" "))}}</div>`;
+    const tags = p.rocket ? "로켓배송" : "";
+    const a = ageDays(p.checked);
+    let body, go;
+    if (a !== null && a >= 0 && a <= DAYS) {{
+      const [, m, d] = p.checked.split("-").map(Number);
+      const orig = p.original_price && p.original_price > p.price ? `<span class="orig">${{won(p.original_price)}}</span>` : "";
+      const unit = p.unit_label ? `<div class="unit">${{esc(p.unit_label)}}에 ${{esc(p.unit_big)}}꼴</div>` : "";
+      body = `<div class="price">${{won(p.price)}}${{orig}}</div>${{unit}}<div class="tags">${{tags}}</div>` +
+             `<div class="when">${{m}}/${{d}} 확인 가격 · 변동될 수 있음</div>`;
+      go = "쿠팡에서 보기";
+    }} else {{
+      body = `<div class="ask">가격은 쿠팡에서 확인해 주세요</div><div class="tags">${{tags}}</div>`;
+      go = "쿠팡에서 가격 보기";
+    }}
+    return `<a class="card" href="${{esc(p.url)}}" target="_blank" rel="sponsored noopener">${{img}}` +
+           `<div><div class="name">${{esc(p.name)}}</div>${{body}}<span class="go">${{go}}</span></div></a>`;
+  }}).join("");
+  document.getElementById("list").innerHTML = html || "<p>아직 등록된 특가가 없습니다.</p>";
+}}).catch(() => {{ document.getElementById("list").innerHTML = "<p>잠시 후 다시 열어 주세요.</p>"; }});
+</script></body></html>"""
