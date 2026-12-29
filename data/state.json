@@ -31,7 +31,8 @@
   "https://link.coupang.com/a/jzjWEcjwHs": "2026-12-19T12:16:08.671987+00:00",
   "https://link.coupang.com/a/jzjXihRu5k": "2026-12-19T13:46:36.546427+00:00",
   "https://link.coupang.com/a/jzj0gzMTUi": "2026-12-20T00:02:52.903586+00:00",
-  "https://link.coupang.com/a/jR4JEZp5Ay": "2026-12-29T07:09:19.801487+00:00"
+  "https://link.coupang.com/a/jR4JEZp5Ay": "2026-12-29T07:09:19.801487+00:00",
+  "https://link.coupang.com/a/jR4KgV4HiC": "2026-12-29T10:09:50.306736+00:00"
  },
  "history": [
   {
@@ -1435,6 +1436,34 @@
    "call": "생수",
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/0858a35d8da6038b47b4151402fdfc7c33ed3245/cards/20261229-0709-22c80716.jpg",
    "post_id": "18070787735716547"
+  },
+  {
+   "at": "2026-12-29T10:09:50.306736+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jR4KgV4HiC",
+    "name": "친환경 국내산 팽이버섯, 150g, 1개",
+    "price": 680,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jR4KgV4HiC",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "qty": "",
+    "banner": "https://image4.coupangcdn.com/image/affiliate/banner/48198daccd38aa5940f9a9b6a4553375@2x.jpg",
+    "checked": "2026-12-29",
+    "source": "sheet"
+   },
+   "post": "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다.\n\n생활비 아끼자 🔥\n오늘 팽이버섯 가격 좀 봐~~ 680원 !!\n이런 거 내가 매일 찾아서 프로필 링크에 모아둬",
+   "writer": "claude(call)",
+   "hook": "3줄 특가",
+   "guide": "2b26448e",
+   "style": "deal3",
+   "call": "팽이버섯",
+   "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/b511ca13ea52b409d7442c6d84af55af434749ab/cards/20261229-1009-8b32c217.jpg",
+   "post_id": "18094123730299779"
   }
  ]
 }
