@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T22:45:43.933986+00:00",
- "ok": false,
- "message": "HTTPError: 403 Client Error: Forbidden for url: https://api.netlify.com/api/v1/sites/620ee480-e509-4d70-8f17-9ae08c131e34/deploys"
+ "at": "2026-12-29T22:53:10.753832+00:00",
+ "ok": true,
+ "message": "게시 완료 18424531150086690"
 }
