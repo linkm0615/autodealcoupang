@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T12:43:13.890201+00:00",
+ "at": "2026-12-29T12:58:33.090537+00:00",
  "ok": false,
- "message": "RuntimeError: 페이스북 페이지에 연결된 인스타 비즈니스 계정을 찾지 못했습니다."
+ "message": "RuntimeError: 인스타 비즈니스 계정을 찾지 못함 · 토큰 주인: None · 페이지 0개 () · 허용된 권한: ads_management, ads_read, instagram_basic, instagram_manage_comments, instagram_content_publish, instagram_manage_messages, public_profile"
 }
