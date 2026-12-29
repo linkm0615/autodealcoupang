@@ -49,6 +49,8 @@ jobs:
             id=$(curl -fsS -H "$auth" -H "Content-Type: application/json" -d "{\"name\":\"$SITE_NAME\"}" "$api/sites" | jq -r .id)
             echo "[info] Netlify 사이트 생성: $SITE_NAME"
           fi
+          # 새 사이트에 기본으로 걸리는 '팀 로그인 사용자만 보기' 보호를 끈다(공개 특가 사이트)
+          curl -fsS -X PATCH -H "$auth" -H "Content-Type: application/json" -d '{"sso_login":false}' "$api/sites/$id" | jq -c '{sso: .sso_login}' || echo "[warn] 방문자 보호 해제 실패"
           (cd "$DIR" && zip -qr "$RUNNER_TEMP/site.zip" .)
           curl -fsS -H "$auth" -H "Content-Type: application/zip" --data-binary "@$RUNNER_TEMP/site.zip" "$api/sites/$id/deploys" > /dev/null
           echo "[info] Netlify 배포 완료: https://$SITE_NAME.netlify.app/"
