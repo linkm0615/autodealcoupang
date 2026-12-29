@@ -160,7 +160,13 @@ def run() -> int:
                   f"(최소 간격 {min_gap}분).")
             return 0
 
-    product = pick_product(coupang.fetch_candidates(rng), state, now, rng, allow_reuse=not deal_style)
+    candidates = coupang.fetch_candidates(rng)
+    if deal_style:  # 가격 확인 날짜가 없거나 너무 오래된 상품은 가격을 단정할 수 없어 올리지 않는다
+        fresh = [p for p in candidates if (a := deal3.price_age(p)) is not None and 0 <= a <= config.DEAL3_PRICE_MAX_DAYS]
+        if len(fresh) < len(candidates):
+            print(f"[info] 가격 확인 날짜가 없거나 {config.DEAL3_PRICE_MAX_DAYS}일 넘은 상품 {len(candidates) - len(fresh)}개 제외")
+        candidates = fresh
+    product = pick_product(candidates, state, now, rng, allow_reuse=not deal_style)
     if not product:
         print("[info] 조건에 맞는 새 상품이 없어 이번 회차는 건너뜁니다.")
         return 0

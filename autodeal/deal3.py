@@ -20,6 +20,8 @@ OPENER = "생활비 아끼자 🔥"
 HOOKS = ("이 정도면 {call} 득템이지~~ {price}",
          "오늘 {call} 가격 좀 봐~~ {price}",
          "{call} 지금 이 가격이야~~ {price}")
+# 가격을 확인한 날이 오늘이 아니면 '오늘·지금'을 쓰지 않고 확인 날짜를 붙인다
+STALE_HOOKS = ("이 정도면 {call} 득템이지~~ {price}",)
 CLOSERS = ("이런 거 내가 매일 찾아서 프로필 링크에 모아둬",
            "좋은 가격 내가 대신 찾아서 프로필 링크에 모아둘게",
            "이런 거 매일 찾아서 프로필 링크에 올려둬")
@@ -100,17 +102,41 @@ def nickname(p: dict) -> tuple[str, str]:
     return _fallback_call(p), "template"
 
 
-def write(p: dict) -> dict:
+def checked_date(p: dict):
+    from datetime import date
+    try:
+        return date.fromisoformat(p.get("checked") or "")
+    except ValueError:
+        return None
+
+
+def today_kst():
+    from datetime import datetime, timedelta, timezone
+    return datetime.now(timezone(timedelta(hours=9))).date()
+
+
+def price_age(p: dict, today=None) -> int | None:
+    """가격 확인 뒤 지난 날수. 확인 날짜가 없으면 None."""
+    d = checked_date(p)
+    return None if d is None else ((today or today_kst()) - d).days
+
+
+def write(p: dict, today=None) -> dict:
+    today = today or today_kst()
     call, writer = nickname(p)
     parts = price_parts(p)
-    hook = variant(p, HOOKS).format(call=call, price=parts["line"])
+    d = checked_date(p)
+    hooks = HOOKS if d == today else STALE_HOOKS
+    if d and d != today:
+        parts = {**parts, "line": f"{parts['line']} ({d.month}/{d.day} 확인)"}
+    hook = variant(p, hooks).format(call=call, price=parts["line"])
     closer = variant({"id": f"{p.get('id')}-c"}, CLOSERS)
     post = "\n".join([AD_LINE, "", OPENER, hook, closer])
     checked = {**p, **{k: parts[k] for k in ("qty", "unit_price") if k in parts}}
     problems = compliance.check(post, checked)
     if problems:  # 호칭 때문이면 안전한 이름으로 한 번 더
         call, writer = _fallback_call(p), "template(fallback)"
-        hook = variant(p, HOOKS).format(call=call, price=parts["line"])
+        hook = variant(p, hooks).format(call=call, price=parts["line"])
         post = "\n".join([AD_LINE, "", OPENER, hook, closer])
         problems = compliance.check(post, checked)
     return {"post": post, "call": call, "writer": writer, "hook": "3줄 특가",

@@ -3,7 +3,7 @@ import html
 from datetime import datetime, timedelta, timezone
 
 from . import compliance, config
-from .deal3 import price_parts
+from .deal3 import price_age, price_parts, checked_date
 from .writer import short_name
 
 KST = timezone(timedelta(hours=9))
@@ -28,9 +28,30 @@ box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .unit{font-size:13px;color:#e22d28;font-weight:700;margin-top:2px}
 .go{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#fff;background:#1c1c1e;
 border-radius:999px;padding:4px 10px}
+.ask{font-size:15px;font-weight:700;margin-top:6px;color:#555}
 .noimg{width:92px;height:92px;border-radius:10px;background:#efe9df;flex:none;display:flex;align-items:center;
 justify-content:center;font-size:12px;color:#8a8278;text-align:center;padding:6px}
 """
+
+
+def _image(p: dict, output_dir) -> str | None:
+    """시트 이미지 주소가 있으면 그대로, 없으면 파트너스 배너에서 상품 사진만 잘라 img/에 저장."""
+    if p.get("image"):
+        return p["image"]
+    if not p.get("banner") or output_dir is None:
+        return None
+    import hashlib
+    from . import card
+    name = hashlib.sha256(p["banner"].encode()).hexdigest()[:12] + ".jpg"
+    path = output_dir / "img" / name
+    if not path.exists():
+        photo = card.product_photo(p)
+        if photo is None:
+            return None
+        path.parent.mkdir(parents=True, exist_ok=True)
+        photo.thumbnail((360, 360))
+        photo.save(path, quality=85)
+    return f"img/{name}"
 
 
 def build(history: list[dict], *, sheet_catalog: bool = False, output_dir=None):
@@ -42,6 +63,7 @@ def build(history: list[dict], *, sheet_catalog: bool = False, output_dir=None):
         seen.add(pid)
         items.append(h)
     items = items[:config.SITE_MAX_ITEMS]
+    output_dir = output_dir or config.SITE_DIR
     cards = []
     for h in items:
         p = h["product"]
@@ -49,19 +71,25 @@ def build(history: list[dict], *, sheet_catalog: bool = False, output_dir=None):
                 if p.get("original_price") and p["original_price"] > p["price"] else "")
         tags = " · ".join(t for t, ok in (("로켓배송", p.get("rocket")),
                                           ("무료배송", p.get("free_shipping"))) if ok)
-        when = datetime.fromisoformat(h["at"]).astimezone(KST).strftime("%m/%d %H:%M")
         parts = price_parts(p)
-        image = (f'<img src="{html.escape(p["image"])}" alt="" loading="lazy">' if p.get("image")
+        src = _image(p, output_dir)
+        image = (f'<img src="{html.escape(src)}" alt="" loading="lazy">' if src
                  else f'<div class="noimg">{html.escape(" ".join(short_name(p["name"]).split()[:2]))}</div>')
-        unit = (f'<div class="unit">{parts["label"]}에 {parts["big"]}꼴</div>' if parts["label"] else "")
-        price_label = "확인 가격"
+        age, cd = price_age(p), checked_date(p)
+        if age is not None and 0 <= age <= config.SITE_PRICE_DAYS:  # 최근에 확인한 가격만 숫자로 보여 준다
+            unit = (f'<div class="unit">{parts["label"]}에 {parts["big"]}꼴</div>' if parts["label"] else "")
+            price = (f'<div class="price">{compliance.won(p["price"])}{orig}</div>{unit}'
+                     f'<div class="tags">{tags}</div>'
+                     f'<div class="when">{cd.month}/{cd.day} 확인 가격 · 변동될 수 있음</div>')
+            go = "쿠팡에서 보기"
+        else:  # 확인 날짜가 없거나 오래된 가격은 지금 가격처럼 보이지 않게 숨긴다
+            price = f'<div class="ask">가격은 쿠팡에서 확인해 주세요</div><div class="tags">{tags}</div>'
+            go = "쿠팡에서 가격 보기"
         cards.append(
             f'<a class="card" href="{html.escape(p["url"])}" target="_blank" rel="sponsored noopener">'
             f'{image}'
-            f'<div><div class="name">{html.escape(p["name"])}</div>'
-            f'<div class="price">{compliance.won(p["price"])}{orig}</div>{unit}'
-            f'<div class="tags">{tags}</div><div class="when">{when} {price_label} · 변동될 수 있음</div>'
-            f'<span class="go">쿠팡에서 보기</span>'
+            f'<div><div class="name">{html.escape(p["name"])}</div>{price}'
+            f'<span class="go">{go}</span>'
             f"</div></a>"
         )
     now = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
@@ -73,6 +101,5 @@ def build(history: list[dict], *, sheet_catalog: bool = False, output_dir=None):
 <div class="meta">스레드에서 소개한 특가를 모아 둔 곳이에요 · 마지막 업데이트 {now}</div></header>
 <p class="notice">{html.escape(config.DISCLOSURE)}</p>
 <main>{''.join(cards) or '<p>아직 등록된 특가가 없습니다.</p>'}</main></body></html>"""
-    output_dir = output_dir or config.SITE_DIR
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "index.html").write_text(page, encoding="utf-8")

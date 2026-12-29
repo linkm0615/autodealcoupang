@@ -59,6 +59,8 @@ LOW_LINK_UNTIL = _env("LOW_LINK_UNTIL", "2027-01-04")
 # classic = 예전 방식(Claude 글 + 일부 링크 댓글)
 THREADS_STYLE = _env("THREADS_STYLE", "deal3")
 DEAL3_POSTS_PER_DAY = int(_env("DEAL3_POSTS_PER_DAY", "5"))     # 3줄 특가 하루 발행 수(12/29 사장님 결정)
+DEAL3_PRICE_MAX_DAYS = int(_env("DEAL3_PRICE_MAX_DAYS", "7"))  # 가격 확인 뒤 이 날수가 지나면 글로 올리지 않음
+SITE_PRICE_DAYS = int(_env("SITE_PRICE_DAYS", "3"))  # 특가 사이트는 확인 뒤 이 날수까지만 가격 숫자를 보여 줌
 DEAL3_MIN_GAP_MINUTES = int(_env("DEAL3_MIN_GAP_MINUTES", "180"))  # 7~23시에 5개를 고르게
 CARD_DIR = Path(_env("CARD_DIR", os.path.join(__import__("tempfile").gettempdir(), "autodeal-cards")))  # 저장소 밖(커밋되지 않게)
 

@@ -51,3 +51,16 @@ def test_local_products_first_and_deduped(tmp_path, monkeypatch):
     merged = sheet.merge(sheet.local_items(), remote)
     assert [p["id"] for p in merged] == ["https://link.coupang.com/a/local1", "https://link.coupang.com/a/r2"]
     assert merged[0]["qty"] == "6"
+
+
+def test_site_hides_old_or_undated_price(tmp_path):
+    from datetime import datetime, timezone
+    from autodeal import deal3, site
+    today = deal3.today_kst().isoformat()
+    fresh = {"id": "a", "name": "신라면 120g, 5개", "price": 4150, "url": "https://link.coupang.com/a/x",
+             "checked": today}
+    old = {"id": "b", "name": "옛 상품, 3개", "price": 9990, "url": "https://link.coupang.com/a/y"}
+    now = datetime.now(timezone.utc).isoformat()
+    site.build([{"at": now, "with_link": True, "product": p} for p in (old, fresh)], output_dir=tmp_path)
+    page = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "4,150원" in page and "9,990원" not in page and "쿠팡에서 가격 보기" in page

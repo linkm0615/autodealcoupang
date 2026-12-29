@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw
 
 from . import card, compliance, config
 from .card import RED, _font
-from .deal3 import price_parts
+from .deal3 import checked_date, price_parts
 
 KST = timezone(timedelta(hours=9))
 W, H = 1080, 1920
@@ -107,7 +107,7 @@ def _frame(kind: str, t: float, p: dict, call: str, photo, parts: dict) -> Image
         if photo is not None:
             _paste_photo(img, photo, W // 2, 1060, 700, scale=_ease_back(t / 0.35) * (1 + 0.03 * t / 3))
         else:
-            _text(d, (W // 2, 1000), "오늘 찾은 특가", 90, RED, scale=_ease_back(t / 0.35))
+            _text(d, (W // 2, 1000), "찾아 둔 특가", 90, RED, scale=_ease_back(t / 0.35))
         return img
     if kind == "price":
         img = Image.new("RGB", (W, H), BLACK)
@@ -128,7 +128,8 @@ def _frame(kind: str, t: float, p: dict, call: str, photo, parts: dict) -> Image
             _text(d, (W // 2, 820), parts["sub"], 80, (200, 200, 200), weight="Bold")
         if photo is not None:
             _paste_photo(img, photo, W // 2, 1300, 440, scale=_ease_back((t - 0.2) / 0.35))
-        d.text((W // 2, 1640), "가격은 바뀔 수 있어요", font=_font("Medium", 36), fill=(150, 150, 150), anchor="mm")
+        cd = checked_date(p)
+        d.text((W // 2, 1640), f"{cd.month}/{cd.day} 확인 가격 · 바뀔 수 있어요" if cd else "가격은 바뀔 수 있어요", font=_font("Medium", 36), fill=(150, 150, 150), anchor="mm")
         return img
     img = Image.new("RGB", (W, H), YELLOW)  # cta
     d = ImageDraw.Draw(img)
@@ -189,20 +190,21 @@ def render(p: dict, call: str, out: Path, now: datetime) -> Path:
 
 def caption(p: dict, call: str, now: datetime) -> str:
     parts = price_parts(p)
+    cd = checked_date(p)  # 게시한 날이 아니라 가격을 확인한 날
     price = (f"{parts['label']}에 {parts['big']} ({parts['sub']})" if parts["label"]
              else compliance.won(p["price"]))
     text = "\n".join([
         "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다.",
         "",
         f"{call} {price} 🔥",
-        f"※ {now.month}/{now.day} 확인 가격이라 바뀔 수 있어요",
+        (f"※ {cd.month}/{cd.day} 확인 가격이라 바뀔 수 있어요" if cd else "※ 가격은 바뀔 수 있어요"),
         "",
         "이런 생활비 아끼는 특가, 매일 찾아서 프로필 링크에 모아둬요 🔗",
         "",
         HASHTAGS,
     ])
     problems = compliance.check(text.replace(HASHTAGS, ""), {**p, **{k: parts[k] for k in ("qty", "unit_price") if k in parts},
-                                                             "d": f"{now.month} {now.day}"})
+                                                             "d": f"{cd.month} {cd.day}" if cd else ""})
     if problems:
         raise ValueError(f"캡션 검수 실패: {problems}")
     return text

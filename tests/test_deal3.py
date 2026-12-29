@@ -47,3 +47,24 @@ def test_card_renders_without_photo(tmp_path):
     out = card.render(P("핀즈 외풍차단 비닐 창문 방풍비닐, 1개", 14480), "방풍비닐", tmp_path / "c.jpg")
     from PIL import Image
     assert Image.open(out).size == (1080, 1350)
+
+
+def test_price_date_is_checked_date_not_post_date():
+    from datetime import date
+    from autodeal import deal3
+    p = {"id": "d1", "name": "신라면 120g, 5개", "price": 4150, "checked": "2026-12-29"}
+    same = deal3.write(p, today=date(2026, 12, 29))
+    later = deal3.write(p, today=date(2027, 1, 1))
+    assert not same["problems"] and not later["problems"]
+    assert "(12/29 확인)" in later["post"] and "(12/29 확인)" not in same["post"]
+    for w in ("오늘", "지금"):
+        assert w not in later["post"]
+    assert deal3.price_age(p, date(2027, 1, 1)) == 3 and deal3.price_age({"id": "x"}) is None
+
+
+def test_sheet_checked_column():
+    from datetime import date
+    from autodeal import sheet
+    assert sheet.checked_iso("12/29", date(2026, 12, 30)) == "2026-12-29"
+    assert sheet.checked_iso("12.31", date(2027, 1, 2)) == "2026-12-31"
+    assert sheet.checked_iso("2026-12-29") == "2026-12-29" and sheet.checked_iso("") is None

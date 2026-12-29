@@ -13,13 +13,31 @@ from . import config
 # 시트 첫 줄(제목 행)의 이름 → 내부 키. 띄어쓰기·괄호 설명은 무시하고 앞부분으로 찾는다.
 COLUMNS = {
     "링크": "url", "파트너스상품링크": "url", "상품명": "name", "가격": "price", "정가": "original_price",
-    "이미지": "image", "수량": "qty", "로켓": "rocket", "카테고리": "category", "메모": None,
+    "이미지": "image", "수량": "qty", "확인일": "checked", "로켓": "rocket", "카테고리": "category", "메모": None,
 }
 
 
 def _num(v: str) -> int:
     digits = re.sub(r"[^\d]", "", v or "")
     return int(digits) if digits else 0
+
+
+def checked_iso(v: str, today=None) -> str | None:
+    """가격을 확인한 날짜: '2026-12-29' · '12/29' · '12.29' → '2026-12-29'. 없거나 이상하면 None."""
+    from datetime import date, datetime, timedelta, timezone
+    v = (v or "").strip()
+    today = today or datetime.now(timezone(timedelta(hours=9))).date()
+    m = re.match(r"^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$", v)
+    try:
+        if m:
+            return date(int(m[1]), int(m[2]), int(m[3])).isoformat()
+        m = re.match(r"^(\d{1,2})[-./](\d{1,2})$", v)
+        if m:
+            d = date(today.year, int(m[1]), int(m[2]))
+            return (d if d <= today + timedelta(days=1) else d.replace(year=d.year - 1)).isoformat()
+    except ValueError:
+        return None
+    return None
 
 
 def _key(header: str):
@@ -79,6 +97,7 @@ def parse(text: str) -> list[dict]:
             "category": r.get("category", ""),
             "qty": r.get("qty", ""),  # 묶음 낱개 수(예: 6). 비우면 상품명 끝에서 찾고, 없으면 총액만 쓴다
             "banner": r.get("banner"),
+            "checked": checked_iso(r.get("checked", "")),  # 가격을 확인한 날(없으면 날짜를 쓰지 않음)
             "source": "sheet",
         })
     return items

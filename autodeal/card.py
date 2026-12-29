@@ -115,11 +115,13 @@ def render(p: dict, call: str, out_path: Path, now: datetime | None = None) -> P
 
     # 상단: 라벨 + 확인 날짜
     pill = _font("Bold", 34)
-    label = "오늘 찾은 특가"
+    from .deal3 import checked_date
+    cd = checked_date(p)  # 게시한 날이 아니라 가격을 확인한 날
+    label = "오늘 찾은 특가" if cd == now.date() else "찾아 둔 특가"
     lw = d.textlength(label, font=pill)
     d.rounded_rectangle((70, 70, 70 + lw + 56, 136), radius=33, fill=INK)
     d.text((98, 80), label, font=pill, fill=(255, 255, 255))
-    date = f"{now.month}.{now.day} ({WEEK[now.weekday()]}) 확인 가격"
+    date = f"{cd.month}.{cd.day} ({WEEK[cd.weekday()]}) 확인 가격" if cd else "가격은 쿠팡에서 확인"
     df = _font("Medium", 30)
     d.text((W - 70 - d.textlength(date, font=df), 88), date, font=df, fill=GRAY)
 
