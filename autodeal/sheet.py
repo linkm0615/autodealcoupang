@@ -13,7 +13,7 @@ from . import config
 # 시트 첫 줄(제목 행)의 이름 → 내부 키. 띄어쓰기·괄호 설명은 무시하고 앞부분으로 찾는다.
 COLUMNS = {
     "링크": "url", "파트너스상품링크": "url", "상품명": "name", "가격": "price", "정가": "original_price",
-    "이미지": "image", "로켓": "rocket", "카테고리": "category", "메모": None,
+    "이미지": "image", "수량": "qty", "로켓": "rocket", "카테고리": "category", "메모": None,
 }
 
 
@@ -73,6 +73,7 @@ def parse(text: str) -> list[dict]:
             "rocket": (r.get("rocket") or "").upper() in ("O", "Y", "YES", "TRUE", "1", "ㅇ"),
             "free_shipping": False,
             "category": r.get("category", ""),
+            "qty": r.get("qty", ""),  # 묶음 낱개 수(예: 6). 비우면 상품명 끝에서 찾고, 없으면 총액만 쓴다
             "source": "sheet",
         })
     return items

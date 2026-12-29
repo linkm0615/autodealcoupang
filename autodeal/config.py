@@ -53,6 +53,11 @@ PAUSE_UNTIL = _env("PAUSE_UNTIL", "9999-12-31T00:00")  # KST. 쿠팡 파트너�
 LOW_LINK_RATIO = float(_env("LOW_LINK_RATIO", "0.3"))
 LOW_LINK_UNTIL = _env("LOW_LINK_UNTIL", "2027-01-04")
 
+# 스레드 글 형식 (12/29 사장님 결정): deal3 = 링크 없는 '3줄 특가' 글 + 상품 카드 이미지, 구매는 프로필 링크(특가 사이트)
+# classic = 예전 방식(Claude 글 + 일부 링크 댓글)
+THREADS_STYLE = _env("THREADS_STYLE", "deal3")
+CARD_DIR = Path(_env("CARD_DIR", os.path.join(__import__("tempfile").gettempdir(), "autodeal-cards")))  # 저장소 밖(커밋되지 않게)
+
 # --- Claude ---
 # subscription: Claude Pro/Max 구독으로 글쓰기 (CLAUDE_CODE_OAUTH_TOKEN 필요, 추가 비용 없음)
 # api: Claude API 사용량 과금 (ANTHROPIC_API_KEY 필요)

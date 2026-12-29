@@ -2,12 +2,13 @@
 
 GitHub Actions가 이 파일을 정해진 시간마다 실행한다.
 """
+import hashlib
 import json
 import random
 import sys
 from datetime import datetime, timedelta, timezone
 
-from . import compliance, config, coupang, insights, site, threads_api, writer
+from . import compliance, config, coupang, deal3, hosting, insights, site, threads_api, writer
 
 
 def load_state() -> dict:
@@ -80,6 +81,39 @@ def pick_product(candidates: list[dict], state: dict, now: datetime, rng, allow_
     return rng.choice(ok[:5])
 
 
+def publish_deal3(product: dict, state: dict, now: datetime) -> int:
+    """3줄 특가 글: 본문(링크 없음) + 상품 카드 이미지. 링크 댓글은 달지 않는다."""
+    from . import card
+
+    copy = deal3.write(product)
+    if copy["problems"]:
+        print(f"[warn] 검수 통과 실패로 이번 상품은 건너뜁니다: {copy['problems']}")
+        state["posted"][product["id"]] = now.isoformat()  # 같은 상품에서 계속 막히지 않게 표시
+        save_state(state)
+        return 0
+    name = f"{now.strftime('%Y%m%d-%H%M')}-{hashlib.sha256(product['id'].encode()).hexdigest()[:8]}.jpg"
+    path = card.render(product, copy["call"], config.CARD_DIR / name, now)
+    print("----- 본문 -----\n" + copy["post"])
+    print(f"[info] 카드: {path} · 호칭: {copy['writer']}")
+    record = {"at": now.isoformat(), "with_link": False, "product": product, "post": copy["post"],
+              "writer": copy["writer"], "hook": copy["hook"], "guide": insights.guide_version(),
+              "style": "deal3"}
+    if config.DRY_RUN:
+        print("[info] DRY_RUN: 스레드에 올리지 않았고, 기록도 저장하지 않았습니다.")
+        return 0
+    image_url = hosting.upload(path, name)
+    record["image_url"] = image_url
+    record["post_id"] = threads_api.publish(copy["post"], image_url=image_url)
+    print(f"[info] 발행 완료: {record['post_id']}")
+    path.unlink(missing_ok=True)  # 카드 원본은 cards 브랜치에 있다
+    if not state["start_date"]:
+        state["start_date"] = now.isoformat()
+    state["posted"][product["id"]] = now.isoformat()
+    state["history"].append(record)
+    save_state(state)
+    return 0
+
+
 def run() -> int:
     now = datetime.now(timezone.utc)
     rng = random.Random()
@@ -96,9 +130,10 @@ def run() -> int:
     warmup = days < config.WARMUP_DAYS
     low_link = now.astimezone(timezone(timedelta(hours=9))).date().isoformat() < config.LOW_LINK_UNTIL
     ratio = min(config.LINK_RATIO, config.LOW_LINK_RATIO) if low_link else config.LINK_RATIO
-    with_link = (not warmup) and rng.random() < ratio
-    print(f"[info] 운영 {days + 1}일차 · {'예열 기간' if warmup else '수익화 기간'} · 이번 글: "
-          f"{'링크 글' if with_link else '링크 없는 정보 글'}")
+    deal_style = config.THREADS_STYLE == "deal3"
+    with_link = (not deal_style) and (not warmup) and rng.random() < ratio
+    print(f"[info] 운영 {days + 1}일차 · " + ("3줄 특가 글(링크 없음, 구매는 프로필 링크)" if deal_style else
+          f"{'예열 기간' if warmup else '수익화 기간'} · 이번 글: {'링크 글' if with_link else '링크 없는 정보 글'}"))
 
     # 하루 발행 수 제한 (한국시간 기준). 시트 모드는 상품이 금방 바닥나지 않게 적게 올린다.
     kst = timezone(timedelta(hours=9))
@@ -122,12 +157,15 @@ def run() -> int:
                   f"(최소 간격 {config.MIN_GAP_MINUTES}분).")
             return 0
 
-    product = pick_product(coupang.fetch_candidates(rng), state, now, rng, allow_reuse=True)
+    product = pick_product(coupang.fetch_candidates(rng), state, now, rng, allow_reuse=not deal_style)
     if not product:
         print("[info] 조건에 맞는 새 상품이 없어 이번 회차는 건너뜁니다.")
         return 0
     print(f"[info] 선정 상품: {product['name']} / {compliance.won(product['price'])}"
           + (f" (재활용 {product['reuse']['count']}회차)" if product.get("reuse") else ""))
+
+    if deal_style:
+        return publish_deal3(product, state, now)
 
     hook = insights.choose_hook(state, product, rng)
     print(f"[info] 훅 유형: {hook}")

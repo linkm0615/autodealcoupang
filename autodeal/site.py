@@ -3,6 +3,8 @@ import html
 from datetime import datetime, timedelta, timezone
 
 from . import compliance, config
+from .deal3 import price_parts
+from .writer import short_name
 
 KST = timezone(timedelta(hours=9))
 
@@ -23,6 +25,11 @@ box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .orig{font-size:12px;color:#9a9a9a;text-decoration:line-through;margin-left:6px;font-weight:400}
 .tags{font-size:11px;color:#0a7a50;margin-top:4px}
 .when{font-size:11px;color:#9a9a9a;margin-top:2px}
+.unit{font-size:13px;color:#e22d28;font-weight:700;margin-top:2px}
+.go{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#fff;background:#1c1c1e;
+border-radius:999px;padding:4px 10px}
+.noimg{width:92px;height:92px;border-radius:10px;background:#efe9df;flex:none;display:flex;align-items:center;
+justify-content:center;font-size:12px;color:#8a8278;text-align:center;padding:6px}
 """
 
 
@@ -43,15 +50,18 @@ def build(history: list[dict], *, sheet_catalog: bool = False, output_dir=None):
         tags = " · ".join(t for t, ok in (("로켓배송", p.get("rocket")),
                                           ("무료배송", p.get("free_shipping"))) if ok)
         when = datetime.fromisoformat(h["at"]).astimezone(KST).strftime("%m/%d %H:%M")
-        image = ("" if sheet_catalog else
-                 f'<img src="{html.escape(p.get("image") or "")}" alt="" loading="lazy">')
-        price_label = "시트 입력 가격" if sheet_catalog else "기준 가격"
+        parts = price_parts(p)
+        image = (f'<img src="{html.escape(p["image"])}" alt="" loading="lazy">' if p.get("image")
+                 else f'<div class="noimg">{html.escape(short_name(p["name"])[:12])}</div>')
+        unit = (f'<div class="unit">{parts["label"]}에 {parts["big"]}꼴</div>' if parts["label"] else "")
+        price_label = "확인 가격"
         cards.append(
             f'<a class="card" href="{html.escape(p["url"])}" target="_blank" rel="sponsored noopener">'
             f'{image}'
             f'<div><div class="name">{html.escape(p["name"])}</div>'
-            f'<div class="price">{compliance.won(p["price"])}{orig}</div>'
+            f'<div class="price">{compliance.won(p["price"])}{orig}</div>{unit}'
             f'<div class="tags">{tags}</div><div class="when">{when} {price_label} · 변동될 수 있음</div>'
+            f'<span class="go">쿠팡에서 보기</span>'
             f"</div></a>"
         )
     now = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
@@ -60,7 +70,7 @@ def build(history: list[dict], *, sheet_catalog: bool = False, output_dir=None):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(config.SITE_TITLE)}</title><style>{CSS}</style></head>
 <body><header><h1>{html.escape(config.SITE_TITLE)}</h1>
-<div class="meta">마지막 업데이트 {now} · 매시간 자동 갱신</div></header>
+<div class="meta">스레드에서 소개한 특가를 모아 둔 곳이에요 · 마지막 업데이트 {now}</div></header>
 <p class="notice">{html.escape(config.DISCLOSURE)}</p>
 <main>{''.join(cards) or '<p>아직 등록된 특가가 없습니다.</p>'}</main></body></html>"""
     output_dir = output_dir or config.SITE_DIR

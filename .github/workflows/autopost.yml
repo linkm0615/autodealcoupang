@@ -49,6 +49,10 @@ jobs:
           LINK_RATIO: ${{ vars.LINK_RATIO }}
           WARMUP_DAYS: ${{ vars.WARMUP_DAYS }}
           SITE_TITLE: ${{ vars.SITE_TITLE }}
+          THREADS_STYLE: ${{ vars.THREADS_STYLE || 'deal3' }}
+          PAUSE_UNTIL: ${{ vars.PAUSE_UNTIL }}   # 비어 있으면 코드 기본값(무기한 중지). 재개 시각(KST)을 넣으면 그때부터 발행
+          CARD_DIR: ${{ runner.temp }}/cards
+          GH_TOKEN: ${{ github.token }}   # 카드 이미지를 cards 브랜치에 올릴 때 사용
           LOOP_MINUTES: '330'
         run: |
           git config user.name "autodeal-bot"
@@ -66,10 +70,20 @@ jobs:
             if ! git diff --cached --quiet; then
               git commit -q -m "autodeal: $(date -u +%Y-%m-%dT%H:%M)"
               for i in 1 2 3; do sync && git push -q origin HEAD:main && break; sleep 5; done
+              # 새 글이 올라가면 특가 사이트(프로필 링크)도 바로 갱신
+              gh workflow run autopost-deals.yml --ref main -R "$GITHUB_REPOSITORY" || echo "[warn] 특가 사이트 갱신 예약 실패"
             fi
             [ "$(date +%s)" -ge "$end" ] && break
             sleep 900
           done
+      - name: 카드 미리보기 보관 (테스트 모드 확인용)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: card-preview
+          path: ${{ runner.temp }}/cards
+          if-no-files-found: ignore
+          retention-days: 7
       - name: 다음 실행 예약 (이어 돌기)
         if: ${{ !cancelled() }}
         env:
