@@ -369,7 +369,13 @@ def _status(ok: bool, message: str):
                                        "message": message[:500]}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+PAUSE_FILE = config.ROOT / "data" / "reels_paused"  # 이 파일이 있으면 릴스를 올리지 않는다(사장님 지시로 일시 중지)
+
+
 def run() -> int:
+    if PAUSE_FILE.exists():
+        print("[info] 릴스 일시 중지 중(data/reels_paused)")
+        return 0
     now = datetime.now(timezone.utc)
     kst = now.astimezone(KST)
     if config.paused(now) or not START_HOUR <= kst.hour <= END_HOUR:
