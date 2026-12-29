@@ -284,16 +284,37 @@ def pick(state: dict, now: datetime) -> dict | None:
     return recent[0] if recent else None
 
 
-def run() -> int:
-    from .main import load_state, save_state
+STATUS_FILE = config.ROOT / "data" / "reels_status.json"
 
+
+def _status(ok: bool, message: str):
+    """마지막 릴스 시도 결과를 저장소에 남긴다(실행 기록을 못 열 때도 확인 가능). 토큰 값은 지운다."""
+    for key in ("INSTAGRAM_ACCESS_TOKEN", "NETLIFY_AUTH_TOKEN"):
+        if os.environ.get(key):
+            message = message.replace(os.environ[key], "***")
+    STATUS_FILE.write_text(json.dumps({"at": datetime.now(timezone.utc).isoformat(), "ok": ok,
+                                       "message": message[:500]}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def run() -> int:
     now = datetime.now(timezone.utc)
     kst = now.astimezone(KST)
-    if not os.environ.get("INSTAGRAM_ACCESS_TOKEN"):
-        print("[info] 릴스: INSTAGRAM_ACCESS_TOKEN이 없어 건너뜁니다.")
-        return 0
     if config.paused(now) or not START_HOUR <= kst.hour <= END_HOUR:
         return 0
+    if not os.environ.get("INSTAGRAM_ACCESS_TOKEN"):
+        print("[info] 릴스: INSTAGRAM_ACCESS_TOKEN이 없어 건너뜁니다.")
+        _status(False, "INSTAGRAM_ACCESS_TOKEN 없음(실행 시작 시점 기준)")
+        return 0
+    try:
+        return _run(now, kst)
+    except Exception as e:
+        _status(False, f"{type(e).__name__}: {e}")
+        raise
+
+
+def _run(now, kst) -> int:
+    from .main import load_state, save_state
+
     state = load_state()
     if any(datetime.fromisoformat(r["at"]).astimezone(KST).date() == kst.date() for r in state.get("reels", [])):
         return 0  # 하루 1편
@@ -317,6 +338,7 @@ def run() -> int:
     state.setdefault("reels", []).append({"at": now.isoformat(), "product_id": p["id"], "media_id": media_id,
                                           "video_url": url, "caption": text})
     save_state(state)
+    _status(True, f"게시 완료 {media_id}")
     print(f"[info] 릴스 게시 완료: {media_id}")
     return 0
 
