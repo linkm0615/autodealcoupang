@@ -146,15 +146,18 @@ def run() -> int:
                        if datetime.fromisoformat(h["at"]).astimezone(kst).date() == today)
     api_mode = bool(config.COUPANG_ACCESS_KEY and config.COUPANG_SECRET_KEY) or config.USE_FIXTURES
     limit = config.API_POSTS_PER_DAY if api_mode else config.SHEET_POSTS_PER_DAY
+    min_gap = config.MIN_GAP_MINUTES
+    if deal_style:
+        limit, min_gap = config.DEAL3_POSTS_PER_DAY, config.DEAL3_MIN_GAP_MINUTES
     if posted_today >= limit:
         print(f"[info] 오늘 발행 한도({limit}개)를 채워 이번 회차는 건너뜁니다.")
         return 0
     # GitHub 예약 실행은 자주 누락되므로 15분마다 깨우고, 대신 글 사이 최소 간격을 지킨다
     if state["history"]:
         gap = now - datetime.fromisoformat(state["history"][-1]["at"])
-        if gap < timedelta(minutes=config.MIN_GAP_MINUTES):
+        if gap < timedelta(minutes=min_gap):
             print(f"[info] 직전 글과 {int(gap.total_seconds() // 60)}분 차이라 이번 회차는 건너뜁니다 "
-                  f"(최소 간격 {config.MIN_GAP_MINUTES}분).")
+                  f"(최소 간격 {min_gap}분).")
             return 0
 
     product = pick_product(coupang.fetch_candidates(rng), state, now, rng, allow_reuse=not deal_style)

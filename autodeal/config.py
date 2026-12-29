@@ -49,13 +49,15 @@ WARMUP_DAYS = int(_env("WARMUP_DAYS", "3"))      # 첫 N일은 링크 없는 글
 LINK_RATIO = float(_env("LINK_RATIO", "0.7"))    # 예열 이후 링크 글 비율(나머지는 링크 없는 정보 글)
 # 계정 노출 확보 기간(주간 보고 12/21 결정): 이 날짜(KST) 전까지 스레드 링크 비율을 낮춘다
 # 일시 중지: 이 날짜(KST) 전까지 스레드·워드프레스 발행을 쉬고, 이 날짜부터 자동 재개 (사장님 요청 12/21)
-PAUSE_UNTIL = _env("PAUSE_UNTIL", "9999-12-31T00:00")  # KST. 쿠팡 파트너스 종료(12/21 사장님 결정): 무기한 중지. 재개하려면 날짜를 바꾼다
+PAUSE_UNTIL = _env("PAUSE_UNTIL", "2026-12-29T00:00")  # KST. 12/29 사장님 결정으로 3줄 특가 형식 재개(그 전 12/21~ 무기한 중지)
 LOW_LINK_RATIO = float(_env("LOW_LINK_RATIO", "0.3"))
 LOW_LINK_UNTIL = _env("LOW_LINK_UNTIL", "2027-01-04")
 
 # 스레드 글 형식 (12/29 사장님 결정): deal3 = 링크 없는 '3줄 특가' 글 + 상품 카드 이미지, 구매는 프로필 링크(특가 사이트)
 # classic = 예전 방식(Claude 글 + 일부 링크 댓글)
 THREADS_STYLE = _env("THREADS_STYLE", "deal3")
+DEAL3_POSTS_PER_DAY = int(_env("DEAL3_POSTS_PER_DAY", "5"))     # 3줄 특가 하루 발행 수(12/29 사장님 결정)
+DEAL3_MIN_GAP_MINUTES = int(_env("DEAL3_MIN_GAP_MINUTES", "180"))  # 7~23시에 5개를 고르게
 CARD_DIR = Path(_env("CARD_DIR", os.path.join(__import__("tempfile").gettempdir(), "autodeal-cards")))  # 저장소 밖(커밋되지 않게)
 
 # --- Claude ---
