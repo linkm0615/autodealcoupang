@@ -32,7 +32,8 @@
   "https://link.coupang.com/a/jzjXihRu5k": "2026-12-19T13:46:36.546427+00:00",
   "https://link.coupang.com/a/jzj0gzMTUi": "2026-12-20T00:02:52.903586+00:00",
   "https://link.coupang.com/a/jR4JEZp5Ay": "2026-12-29T07:09:19.801487+00:00",
-  "https://link.coupang.com/a/jR4KgV4HiC": "2026-12-29T10:09:50.306736+00:00"
+  "https://link.coupang.com/a/jR4KgV4HiC": "2026-12-29T10:09:50.306736+00:00",
+  "https://link.coupang.com/a/jR4KPplwDQ": "2026-12-29T13:13:36.326551+00:00"
  },
  "history": [
   {
@@ -1464,6 +1465,34 @@
    "call": "팽이버섯",
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/b511ca13ea52b409d7442c6d84af55af434749ab/cards/20261229-1009-8b32c217.jpg",
    "post_id": "18094123730299779"
+  },
+  {
+   "at": "2026-12-29T13:13:36.326551+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jR4KPplwDQ",
+    "name": "동원샘물 무라벨, 2L, 12개",
+    "price": 6330,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jR4KPplwDQ",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "qty": "",
+    "banner": "https://image13.coupangcdn.com/image/affiliate/banner/908ba2deef6ae0e4543fdf5a01ae8c78@2x.jpg",
+    "checked": "2026-12-29",
+    "source": "sheet"
+   },
+   "post": "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다.\n\n생활비 아끼자 🔥\n생수 지금 이 가격이야~~ 1개에 528원 !! (12개 6,330원)\n이런 거 매일 찾아서 프로필 링크에 올려둬",
+   "writer": "claude(call)",
+   "hook": "3줄 특가",
+   "guide": "2b26448e",
+   "style": "deal3",
+   "call": "생수",
+   "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/ffcdc1428e8e371e8fc91d9e61a5b70dcd882a05/cards/20261229-1313-4e074dc5.jpg",
+   "post_id": "18124871462057252"
   }
  ]
 }
