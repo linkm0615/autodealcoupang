@@ -33,7 +33,8 @@
   "https://link.coupang.com/a/jzj0gzMTUi": "2026-12-20T00:02:52.903586+00:00",
   "https://link.coupang.com/a/jR4JEZp5Ay": "2026-12-29T07:09:19.801487+00:00",
   "https://link.coupang.com/a/jR4KgV4HiC": "2026-12-29T10:09:50.306736+00:00",
-  "https://link.coupang.com/a/jR4KPplwDQ": "2026-12-29T13:13:36.326551+00:00"
+  "https://link.coupang.com/a/jR4KPplwDQ": "2026-12-29T13:13:36.326551+00:00",
+  "https://link.coupang.com/a/jR4LlcnL08": "2026-12-29T22:04:15.615644+00:00"
  },
  "history": [
   {
@@ -1493,6 +1494,34 @@
    "call": "생수",
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/ffcdc1428e8e371e8fc91d9e61a5b70dcd882a05/cards/20261229-1313-4e074dc5.jpg",
    "post_id": "18124871462057252"
+  },
+  {
+   "at": "2026-12-29T22:04:15.615644+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jR4LlcnL08",
+    "name": "국내산 무, 1개입, 1개",
+    "price": 1580,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jR4LlcnL08",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "qty": "",
+    "banner": "https://image10.coupangcdn.com/image/affiliate/banner/b9ed87a703bf89f5c0b3b21470124b2a@2x.jpg",
+    "checked": "2026-12-29",
+    "source": "sheet"
+   },
+   "post": "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다.\n\n생활비 아끼자 🔥\n이 정도면 국내산 무 득템이지~~ 1,580원 !! (12/29 확인)\n이런 거 매일 찾아서 프로필 링크에 올려둬",
+   "writer": "claude(call)",
+   "hook": "3줄 특가",
+   "guide": "2b26448e",
+   "style": "deal3",
+   "call": "국내산 무",
+   "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/7ee242aeabbae319822fe2e55069ea19c9317eab/cards/20261229-2204-9e557ec9.jpg",
+   "post_id": "18140146615753540"
   }
  ]
 }
