@@ -73,10 +73,11 @@ jobs:
             python -m autodeal.reels || echo "[warn] 릴스 실패, 다음 회차에 다시 시도"   # 하루 1편, 19~22시
             git add data docs
             if ! git diff --cached --quiet; then
+              site_changed=$(git diff --cached --quiet -- data/state.json && echo no || echo yes)
               git commit -q -m "autodeal: $(date -u +%Y-%m-%dT%H:%M)"
               for i in 1 2 3; do sync && git push -q origin HEAD:main && break; sleep 5; done
               # 새 글이 올라가면 특가 사이트(프로필 링크)도 바로 갱신
-              gh workflow run autopost-deals.yml --ref main -R "$GITHUB_REPOSITORY" || echo "[warn] 특가 사이트 갱신 예약 실패"
+              [ "$site_changed" = yes ] && { gh workflow run autopost-deals.yml --ref main -R "$GITHUB_REPOSITORY" || echo "[warn] 특가 사이트 갱신 예약 실패"; }
             fi
             [ "$(date +%s)" -ge "$end" ] && break
             sleep 900

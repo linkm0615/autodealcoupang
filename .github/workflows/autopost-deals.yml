@@ -51,8 +51,17 @@ jobs:
           fi
           # 새 사이트에 기본으로 걸리는 '팀 로그인 사용자만 보기' 보호를 끈다(공개 특가 사이트)
           curl -fsS -X PATCH -H "$auth" -H "Content-Type: application/json" -d '{"sso_login":false}' "$api/sites/$id" | jq -c '{sso: .sso_login}' || echo "[warn] 방문자 보호 해제 실패"
+          # 내용(상품·가격)이 그대로면 배포하지 않는다 — Netlify 무료 배포 횟수를 아끼기 위해. 업데이트 시각 줄은 비교에서 뺀다
+          norm() { sed -E 's/마지막 업데이트 [0-9: -]+//'; }
+          if [ "$(curl -fsS "https://$SITE_NAME.netlify.app/" | norm | sha256sum)" = "$(norm < "$DIR/index.html" | sha256sum)" ]; then
+            echo "[info] 특가 사이트 내용 변화 없음 - Netlify 배포 건너뜀"; exit 0
+          fi
           (cd "$DIR" && zip -qr "$RUNNER_TEMP/site.zip" .)
-          curl -fsS -H "$auth" -H "Content-Type: application/zip" --data-binary "@$RUNNER_TEMP/site.zip" "$api/sites/$id/deploys" > /dev/null
+          code=$(curl -sS -o "$RUNNER_TEMP/deploy.json" -w "%{http_code}" -H "$auth" -H "Content-Type: application/zip" --data-binary "@$RUNNER_TEMP/site.zip" "$api/sites/$id/deploys")
+          if [ "$code" -ge 300 ]; then
+            echo "::warning::Netlify 배포 거절 HTTP $code: $(head -c 400 "$RUNNER_TEMP/deploy.json")"
+            exit 0   # 기존 사이트는 그대로 열려 있다. GitHub Pages 배포는 계속 진행
+          fi
           echo "[info] Netlify 배포 완료: https://$SITE_NAME.netlify.app/"
           for i in 1 2 3 4 5 6; do
             if curl -fsS "https://$SITE_NAME.netlify.app/" | grep -q "쿠팡 파트너스"; then echo "[info] 새 주소 접속 확인(고지 문구 포함)"; break; fi
