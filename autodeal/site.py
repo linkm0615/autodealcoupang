@@ -52,7 +52,7 @@ def build(history: list[dict], *, sheet_catalog: bool = False, output_dir=None):
         when = datetime.fromisoformat(h["at"]).astimezone(KST).strftime("%m/%d %H:%M")
         parts = price_parts(p)
         image = (f'<img src="{html.escape(p["image"])}" alt="" loading="lazy">' if p.get("image")
-                 else f'<div class="noimg">{html.escape(short_name(p["name"])[:12])}</div>')
+                 else f'<div class="noimg">{html.escape(" ".join(short_name(p["name"]).split()[:2]))}</div>')
         unit = (f'<div class="unit">{parts["label"]}에 {parts["big"]}꼴</div>' if parts["label"] else "")
         price_label = "확인 가격"
         cards.append(
