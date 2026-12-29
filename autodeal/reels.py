@@ -416,5 +416,19 @@ def _run(now, kst) -> int:
     return 0
 
 
+def check() -> int:
+    """마지막 릴스가 인스타에 실제로 있는지 조회해 data/reels_status.json에 남긴다(게시하지 않음)."""
+    from .main import load_state
+    reels = load_state().get("reels", [])
+    if not reels:
+        _status(False, "확인할 릴스 기록 없음")
+        return 0
+    m = _ig("GET", reels[-1]["media_id"], fields="permalink,media_type,media_product_type,timestamp")
+    _status(True, f"인스타 확인: {m.get('media_product_type')} {m.get('timestamp')} {m.get('permalink')}")
+    print(f"[info] 인스타 확인: {m}")
+    return 0
+
+
 if __name__ == "__main__":
-    raise SystemExit(run())
+    import sys
+    raise SystemExit(check() if sys.argv[1:] == ["check"] else run())

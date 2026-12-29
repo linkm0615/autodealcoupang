@@ -1,6 +1,11 @@
 name: reels-now
 # 사장님 요청 시 릴스를 시간대(19~22시)와 상관없이 지금 한 편 만들어 올린다. 하루 1편 제한은 그대로.
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "post(지금 한 편 게시) 또는 check(마지막 릴스 확인만)"
+        default: post
 permissions:
   contents: write
 concurrency:
@@ -28,7 +33,7 @@ jobs:
           DRY_RUN: ${{ vars.DRY_RUN }}
           REELS_START_HOUR: '0'
           REELS_END_HOUR: '23'
-        run: python -m autodeal.reels || echo "[warn] 릴스 실패 - data/reels_status.json 참고"
+        run: python -m autodeal.reels $([ "${{ inputs.mode }}" = check ] && echo check) || echo "[warn] 릴스 실패 - data/reels_status.json 참고"
       - name: 결과 기록
         run: |
           git config user.name "autodeal-bot"; git config user.email "autodeal-bot@users.noreply.github.com"
