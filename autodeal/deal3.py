@@ -27,7 +27,7 @@ CLOSERS = ("이런 거 내가 매일 찾아서 프로필 링크에 모아둬",
 # 상품명 끝의 수량 표기: "104g, 6개" / "30롤" / "x 12캔"
 _QTY_END = re.compile(r"(?:[,x×*]\s*)?(\d{1,3})\s*(개입|개|입|캔|병|팩|봉|롤|구|매|포)\s*$")
 _QTY_CELL = re.compile(r"^\s*(\d{1,3})\s*(개입|개|입|캔|병|팩|봉|롤|구|매|포)?\s*$")
-_UNIT_WORD = {"개입": "개", "입": "개", "구": "개"}
+_UNIT_WORD = {"개입": "개", "입": "개", "구": "알"}
 
 
 def unit(p: dict) -> tuple[int, str] | None:
@@ -36,7 +36,10 @@ def unit(p: dict) -> tuple[int, str] | None:
     if not m:
         if "+" in p["name"]:  # 1+1 같은 묶음 구성은 낱개 수가 모호하다
             return None
-        m = _QTY_END.search(re.split(r"[(\[]", p["name"])[0].strip())
+        head = re.split(r"[(\[]", p["name"])[0].strip()
+        m = _QTY_END.search(head)
+        if m and m.group(1) == "1":  # "특란, 15구, 1개"처럼 끝이 1개면 앞 칸의 묶음 수를 본다
+            m = _QTY_END.search(re.sub(r",\s*1\s*(개입|개)\s*$", "", head)) or m
     if not m:
         return None
     n = int(m.group(1))

@@ -15,7 +15,9 @@ def test_unit_from_name_and_sheet():
     assert deal3.unit(P("핀즈 방풍비닐, 1개", 14480)) is None          # 1개는 총액만
     assert deal3.unit(P("세트 1+1, 2개", 9000)) is None                # 묶음 구성 모호
     assert deal3.unit(P("콜라 355ml", 9000, qty="24캔")) == (24, "캔")  # 시트 수량 우선
-    assert deal3.unit(P("곰곰 계란 30구", 8990)) == (30, "개")
+    assert deal3.unit(P("곰곰 계란 30구", 8990)) == (30, "알")
+    assert deal3.unit(P("곰곰 특란, 15구, 1개", 6530)) == (15, "알")
+    assert deal3.unit(P("국내산 무, 1개입, 1개", 1580)) is None
 
 
 def test_price_line():
