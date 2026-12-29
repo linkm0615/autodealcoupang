@@ -277,11 +277,25 @@ def _ig(method: str, path: str, **params) -> dict:
 
 def _account_id() -> str:
     if _base() == FB:  # 페이스북 로그인 토큰: 연결된 페이지의 인스타 비즈니스 계정을 찾는다
-        pages = _ig("GET", "me/accounts", fields="instagram_business_account{id,username}").get("data", [])
+        if os.environ.get("INSTAGRAM_USER_ID"):
+            return os.environ["INSTAGRAM_USER_ID"]
+        pages = _ig("GET", "me/accounts", fields="name,instagram_business_account{id,username}").get("data", [])
         ig = next((p["instagram_business_account"] for p in pages if p.get("instagram_business_account")), None)
-        if not ig:
-            raise RuntimeError("페이스북 페이지에 연결된 인스타 비즈니스 계정을 찾지 못했습니다.")
-        return ig["id"]
+        if ig:
+            return ig["id"]
+        me = _ig("GET", "me", fields="id,name")  # 페이지 토큰이면 me가 곧 페이지
+        try:
+            ig = _ig("GET", "me", fields="instagram_business_account{id,username}").get("instagram_business_account")
+        except RuntimeError:
+            ig = None
+        if ig:
+            return ig["id"]
+        try:
+            perms = [p["permission"] for p in _ig("GET", "me/permissions").get("data", []) if p.get("status") == "granted"]
+        except RuntimeError as e:
+            perms = [f"(권한 조회 실패: {str(e)[:120]})"]
+        raise RuntimeError(f"인스타 비즈니스 계정을 찾지 못함 · 토큰 주인: {me.get('name')} · 페이지 {len(pages)}개 "
+                           f"({', '.join(p.get('name', '?') for p in pages)}) · 허용된 권한: {', '.join(perms)}")
     me = _ig("GET", "me", fields="user_id,username")
     return me.get("user_id") or me["id"]
 
