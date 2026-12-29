@@ -23,6 +23,7 @@ jobs:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID || secrets.INSTAGRAM_USER_ID }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}   # 영상을 cards 브랜치에 올릴 때
           PAUSE_UNTIL: ${{ vars.PAUSE_UNTIL }}
           DRY_RUN: ${{ vars.DRY_RUN }}
           REELS_START_HOUR: '0'

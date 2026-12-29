@@ -212,6 +212,27 @@ def caption(p: dict, call: str, now: datetime) -> str:
 
 # ---------- 공개 주소(Netlify 미디어 사이트) ----------
 def host_video(path: Path, name: str) -> str:
+    """영상 공개 주소. 1순위: GitHub cards 브랜치 + jsDelivr(무료, video/mp4로 제공). 2순위: Netlify."""
+    from . import hosting
+    raw = hosting.upload(path, f"reels/{name}")
+    if raw:
+        # raw.githubusercontent.com/{repo}/{sha}/{path} → cdn.jsdelivr.net/gh/{repo}@{sha}/{path}
+        owner, repo, sha, rest = raw.split("/", 6)[3:7]
+        url = f"https://cdn.jsdelivr.net/gh/{owner}/{repo}@{sha}/{rest}"
+        for _ in range(12):
+            try:
+                h = requests.head(url, timeout=30, allow_redirects=True)
+                if h.status_code == 200 and "video" in h.headers.get("content-type", ""):
+                    return url
+            except requests.RequestException:
+                pass
+            time.sleep(5)
+        print(f"[warn] jsDelivr 주소 확인 실패, raw 주소로 시도: {url}")
+        return raw
+    return _host_netlify(path, name)
+
+
+def _host_netlify(path: Path, name: str) -> str:
     token = os.environ.get("NETLIFY_AUTH_TOKEN")
     if not token:
         raise RuntimeError("NETLIFY_AUTH_TOKEN이 없어 영상을 올릴 수 없습니다.")
