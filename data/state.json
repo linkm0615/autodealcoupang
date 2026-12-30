@@ -34,7 +34,8 @@
   "https://link.coupang.com/a/jR4JEZp5Ay": "2026-12-29T07:09:19.801487+00:00",
   "https://link.coupang.com/a/jR4KgV4HiC": "2026-12-29T10:09:50.306736+00:00",
   "https://link.coupang.com/a/jR4KPplwDQ": "2026-12-29T13:13:36.326551+00:00",
-  "https://link.coupang.com/a/jR4LlcnL08": "2026-12-29T22:04:15.615644+00:00"
+  "https://link.coupang.com/a/jR4LlcnL08": "2026-12-29T22:04:15.615644+00:00",
+  "https://link.coupang.com/a/jR4LZ33i20": "2026-12-30T01:05:28.426354+00:00"
  },
  "history": [
   {
@@ -1522,6 +1523,34 @@
    "call": "국내산 무",
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/7ee242aeabbae319822fe2e55069ea19c9317eab/cards/20261229-2204-9e557ec9.jpg",
    "post_id": "18140146615753540"
+  },
+  {
+   "at": "2026-12-30T01:05:28.426354+00:00",
+   "with_link": false,
+   "product": {
+    "id": "https://link.coupang.com/a/jR4LZ33i20",
+    "name": "오리온 비쵸비 비스켓, 125g, 2개",
+    "price": 5720,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jR4LZ33i20",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "qty": "",
+    "banner": "https://static.coupangcdn.com/image/affiliate/banner/a6f2d6b86cd67aa9f182e1c3c513cfa8@2x.jpg",
+    "checked": "2026-12-29",
+    "source": "sheet"
+   },
+   "post": "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다.\n\n생활비 아끼자 🔥\n이 정도면 비쵸비 득템이지~~ 1개에 2,860원 !! (2개 5,720원) (12/29 확인)\n이런 거 내가 매일 찾아서 프로필 링크에 모아둬",
+   "writer": "claude(call)",
+   "hook": "3줄 특가",
+   "guide": "2b26448e",
+   "style": "deal3",
+   "call": "비쵸비",
+   "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/c4c7b92bdccdf4e19543edcbd085dc5793e1ffc3/cards/20261230-0105-f76257f4.jpg",
+   "post_id": "18106304219560189"
   }
  ],
  "reels": [
