@@ -20,6 +20,8 @@ from .. import compliance, config, coupang, sheet, writer
 NAME = "wordpress"
 POSTS_PER_DAY = 10
 KST = timezone(timedelta(hours=9))
+# 12/30: 네이버 쇼핑커넥트·컬리 큐레이터 링크도 특가 사이트에 싣는다
+PARTNER_HOSTS = ("naver.me", "naver.com", "kurly.com")
 LINK_HOSTS = {"link.coupang.com", "www.coupang.com", "m.coupang.com", "coupang.com"}
 TOPICS = {
     "options": ("구매 전 체크리스트", "선택 전에 볼 항목", "옵션별 구성품과 추가금이 같은지 확인하세요."),
@@ -70,7 +72,8 @@ def allowed_product(product: dict) -> bool:
     url = https_url(product.get("url"))
     name = product["name"]
     return bool(
-        url and url.hostname in LINK_HOSTS
+        url and (url.hostname in LINK_HOSTS
+                 or any(url.hostname == h or url.hostname.endswith("." + h) for h in PARTNER_HOSTS))
         and product["price"] > 0
         and name and not compliance.risky_name(name) and not any(word in name for word in EXTRA_BANNED)
         and not re.search(r"https?://|[<>]", name, re.IGNORECASE)
