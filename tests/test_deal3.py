@@ -83,3 +83,10 @@ def test_sheet_pick_prefers_20000_won_items():
     assert pick_product(cands, state, datetime.now(timezone.utc), random.Random(1))["id"] == "4"
     state["posted"]["4"] = "x"
     assert pick_product(cands, state, datetime.now(timezone.utc), random.Random(1))["id"] == "2"
+
+
+def test_deal3_link_reply_has_disclosure_and_url():
+    from autodeal import config
+    from autodeal.main import link_reply_text
+    t = link_reply_text({"url": "https://link.coupang.com/a/abc"})
+    assert config.DISCLOSURE in t and t.endswith("https://link.coupang.com/a/abc")

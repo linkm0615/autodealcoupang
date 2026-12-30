@@ -87,8 +87,43 @@ def pick_product(candidates: list[dict], state: dict, now: datetime, rng, allow_
     return rng.choice(ok[:5])
 
 
+def link_reply_text(product: dict) -> str:
+    return f"{config.DISCLOSURE}\n\n구매 링크 👉\n{product['url']}"
+
+
+def add_link_reply(record: dict) -> bool:
+    """본문 아래 첫 댓글로 쿠팡 링크. 실패해도 본문 기록은 남긴다."""
+    if not config.DEAL3_LINK_REPLY or record.get("reply_id") or not record.get("post_id"):
+        return False
+    try:
+        record["reply_id"] = threads_api.publish(link_reply_text(record["product"]), reply_to=record["post_id"])
+        record["with_link"] = True
+        print(f"[info] 링크 댓글 완료: {record['reply_id']}")
+        return True
+    except Exception as e:
+        print(f"[warn] 링크 댓글 실패(본문은 게시됨): {e}")
+        return False
+
+
+def backfill_link_replies(state: dict, now: datetime, limit: int = 2) -> bool:
+    """링크 댓글 없이 올라간 최근 3일 특가 글에 링크 댓글을 단다(회차마다 최대 2개)."""
+    if config.DRY_RUN or not config.DEAL3_LINK_REPLY:
+        return False
+    changed = False
+    for h in reversed(state["history"]):
+        if limit <= 0:
+            break
+        if h.get("style") != "deal3" or h.get("reply_id") or not h.get("post_id"):
+            continue
+        if now - datetime.fromisoformat(h["at"]) > timedelta(days=3):
+            break
+        limit -= 1
+        changed |= add_link_reply(h)
+    return changed
+
+
 def publish_deal3(product: dict, state: dict, now: datetime) -> int:
-    """3줄 특가 글: 본문(링크 없음) + 상품 카드 이미지. 링크 댓글은 달지 않는다."""
+    """3줄 특가 글: 본문(링크 없음) + 상품 카드 이미지 + 첫 댓글에 쿠팡 링크(12/30 사장님 결정)."""
     from . import card
 
     copy = deal3.write(product)
@@ -111,6 +146,7 @@ def publish_deal3(product: dict, state: dict, now: datetime) -> int:
     record["image_url"] = image_url
     record["post_id"] = threads_api.publish(copy["post"], image_url=image_url)
     print(f"[info] 발행 완료: {record['post_id']}")
+    add_link_reply(record)
     path.unlink(missing_ok=True)  # 카드 원본은 cards 브랜치에 있다
     if not state["start_date"]:
         state["start_date"] = now.isoformat()
@@ -126,6 +162,8 @@ def run() -> int:
     state = load_state()
     # 지난 글의 성과(인사이트)를 먼저 모은다 — 발행을 건너뛰는 회차에도 수집
     if insights.collect(state, now):
+        save_state(state)
+    if backfill_link_replies(state, now):
         save_state(state)
     if config.paused(now):
         print(f"[info] 일시 중지 중 — {config.PAUSE_UNTIL}(KST)부터 자동 재개합니다.")

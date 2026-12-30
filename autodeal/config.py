@@ -62,6 +62,7 @@ DEAL3_POSTS_PER_DAY = int(_env("DEAL3_POSTS_PER_DAY", "5"))     # 3줄 특가 �
 DEAL3_PRICE_MAX_DAYS = int(_env("DEAL3_PRICE_MAX_DAYS", "7"))  # 가격 확인 뒤 이 날수가 지나면 글로 올리지 않음
 PRIORITY_PRICE = int(_env("PRIORITY_PRICE", "20000"))  # 이 가격 이상 상품을 스레드·사이트에서 먼저(12/30)
 SITE_PRICE_DAYS = int(_env("SITE_PRICE_DAYS", "3"))  # 특가 사이트는 확인 뒤 이 날수까지만 가격 숫자를 보여 줌
+DEAL3_LINK_REPLY = _env("DEAL3_LINK_REPLY", "1") == "1"  # 특가 글 첫 댓글에 쿠팡 링크(12/30)
 DEAL3_MIN_GAP_MINUTES = int(_env("DEAL3_MIN_GAP_MINUTES", "180"))  # 7~23시에 5개를 고르게
 CARD_DIR = Path(_env("CARD_DIR", os.path.join(__import__("tempfile").gettempdir(), "autodeal-cards")))  # 저장소 밖(커밋되지 않게)
 
