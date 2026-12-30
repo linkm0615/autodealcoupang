@@ -37,7 +37,8 @@
   "https://link.coupang.com/a/jR4LlcnL08": "2026-12-29T22:04:15.615644+00:00",
   "https://link.coupang.com/a/jR4LZ33i20": "2026-12-30T01:05:28.426354+00:00",
   "https://link.coupang.com/a/jR8kjXd2dw": "2026-12-30T04:06:00.063705+00:00",
-  "https://link.coupang.com/a/jTFP7pOy4a": "2026-12-30T07:08:30.139856+00:00"
+  "https://link.coupang.com/a/jTFP7pOy4a": "2026-12-30T07:08:30.139856+00:00",
+  "https://naver.me/xqbtqfjT": "2026-12-30T10:09:23.583109+00:00"
  },
  "history": [
   {
@@ -1624,6 +1625,34 @@
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/ec6182f1d30944233496a236a6100b719d04e6cb/cards/20261230-0708-24254813.jpg",
    "post_id": "18014363390989495",
    "reply_id": "17891672961502234"
+  },
+  {
+   "at": "2026-12-30T10:09:23.583109+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://naver.me/xqbtqfjT",
+    "name": "[Z폴더블데이]삼성 공식 갤럭시 Z폴드8 512GB 자급제 SM-F971N",
+    "price": 2529760,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://naver.me/xqbtqfjT",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "qty": "",
+    "banner": null,
+    "checked": "2026-12-30",
+    "source": "sheet"
+   },
+   "post": "[광고] 네이버 쇼핑커넥트 활동으로 일정액의 수수료를 받습니다.\n\n폰 바꿀 타이밍 보는 중이면 📱\n이 정도면 갤럭시 Z폴드 득템이지~~ 2,529,760원 !!\n좋은 가격 내가 대신 찾아서 프로필 링크에 모아둘게",
+   "writer": "claude(call)",
+   "hook": "3줄 특가",
+   "guide": "2b26448e",
+   "style": "deal3",
+   "call": "갤럭시 Z폴드",
+   "post_id": "17963312253339184",
+   "reply_id": "17880660033593756"
   }
  ],
  "reels": [
@@ -1634,5 +1663,18 @@
    "video_url": "https://cdn.jsdelivr.net/gh/linkm0615/autodealcoupang@49ead39e61a8a0b1bf0d3e4e21d96c2c612ec0c5/cards/reels/20261230.mp4",
    "caption": "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다.\n\n국내산 무 1,580원 🔥\n※ 12/29 확인 가격이라 바뀔 수 있어요\n\n이런 생활비 아끼는 특가, 매일 찾아서 프로필 링크에 모아둬요 🔗\n\n#쿠팡추천템 #쿠팡템 #살림템 #자취템 #가성비템 #생활비절약 #장보기"
   }
- ]
+ ],
+ "first_seen": {
+  "https://link.coupang.com/a/juWeXw4OCy": "2026-12-30",
+  "https://naver.me/FM9N2Ani": "2026-12-30",
+  "https://naver.me/FYrSbuP8": "2026-12-30",
+  "https://naver.me/5t7nAjeQ": "2026-12-30",
+  "https://naver.me/xiLaTv6G": "2026-12-30",
+  "https://naver.me/xTyNKeYk": "2026-12-30",
+  "https://naver.me/5SKhzWbP": "2026-12-30",
+  "https://naver.me/xqbtqfjT": "2026-12-30",
+  "https://naver.me/xoG6lr1o": "2026-12-30",
+  "https://naver.me/xtN6AbdY": "2026-12-30",
+  "https://naver.me/xZKSfxHm": "2026-12-30"
+ }
 }
