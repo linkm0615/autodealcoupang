@@ -42,7 +42,53 @@ def product_photo(p: dict) -> Image.Image | None:
     # 실측(240×480, 12/29 배너 14장 동일): 위 로고, 사진 x 10~230 · y 74~294, 아래 상품명·로켓·버튼(가격 없음)
     w, h = banner.size
     sq = banner.crop((round(w * 10 / 240), round(h * 74 / 480), round(w * 230 / 240), round(h * 294 / 480)))
-    return sq.resize((sq.width * 3, sq.height * 3), Image.LANCZOS)
+    return upscale(sq.convert("RGB"))
+
+
+EDSR_URL = "https://raw.githubusercontent.com/Saafke/EDSR_Tensorflow/master/models/EDSR_x4.pb"
+_SR = None
+_CACHE: dict[int, Image.Image] = {}
+
+
+def upscale(img: Image.Image) -> Image.Image:
+    """배너 사진(220px)을 4배로 키운다. AI 초해상도(EDSR)가 되면 그걸로, 안 되면 일반 확대 + 선명하게.
+    EDSR 모델(38MB)은 처음 한 번 받아 ~/.cache/autodeal 에 둔다."""
+    key = hash(img.tobytes())
+    if key in _CACHE:
+        return _CACHE[key].copy()
+    out = None
+    try:
+        out = _edsr(img)
+    except Exception as e:
+        print(f"[warn] AI 확대를 못 해 일반 확대로 대신합니다: {e}")
+    if out is None:
+        out = img.resize((img.width * 4, img.height * 4), Image.LANCZOS)
+    from PIL import ImageFilter
+    out = out.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
+    _CACHE[key] = out
+    return out.copy()
+
+
+def _edsr(img: Image.Image) -> Image.Image | None:
+    global _SR
+    import numpy as np
+    try:
+        import cv2
+    except ImportError:
+        return None
+    if _SR is None:
+        model = Path.home() / ".cache" / "autodeal" / "EDSR_x4.pb"
+        if not model.exists() or model.stat().st_size < 30_000_000:
+            model.parent.mkdir(parents=True, exist_ok=True)
+            r = requests.get(EDSR_URL, timeout=120)
+            r.raise_for_status()
+            model.write_bytes(r.content)
+        sr = cv2.dnn_superres.DnnSuperResImpl_create()
+        sr.readModel(str(model))
+        sr.setModel("edsr", 4)
+        _SR = sr
+    up = _SR.upsample(cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR))
+    return Image.fromarray(cv2.cvtColor(up, cv2.COLOR_BGR2RGB))
 
 
 def _photo(url: str | None, min_side: int = 200) -> Image.Image | None:
