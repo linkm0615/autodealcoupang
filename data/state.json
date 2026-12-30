@@ -1471,7 +1471,7 @@
   },
   {
    "at": "2026-12-29T13:13:36.326551+00:00",
-   "with_link": false,
+   "with_link": true,
    "product": {
     "id": "https://link.coupang.com/a/jR4KPplwDQ",
     "name": "동원샘물 무라벨, 2L, 12개",
@@ -1495,11 +1495,12 @@
    "style": "deal3",
    "call": "생수",
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/ffcdc1428e8e371e8fc91d9e61a5b70dcd882a05/cards/20261229-1313-4e074dc5.jpg",
-   "post_id": "18124871462057252"
+   "post_id": "18124871462057252",
+   "reply_id": "17922108330492202"
   },
   {
    "at": "2026-12-29T22:04:15.615644+00:00",
-   "with_link": false,
+   "with_link": true,
    "product": {
     "id": "https://link.coupang.com/a/jR4LlcnL08",
     "name": "국내산 무, 1개입, 1개",
@@ -1523,7 +1524,8 @@
    "style": "deal3",
    "call": "국내산 무",
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/7ee242aeabbae319822fe2e55069ea19c9317eab/cards/20261229-2204-9e557ec9.jpg",
-   "post_id": "18140146615753540"
+   "post_id": "18140146615753540",
+   "reply_id": "18461504791131782"
   },
   {
    "at": "2026-12-30T01:05:28.426354+00:00",
