@@ -50,6 +50,11 @@ def reuse_candidate(candidates: list[dict], state: dict, now: datetime) -> dict 
                            "used_hooks": [h.get("hook") for h in hs if h.get("hook")]}}
 
 
+def sales_priority(p: dict):
+    price = p.get("price") or 0
+    return (price < config.PRIORITY_PRICE, -price)
+
+
 def pick_product(candidates: list[dict], state: dict, now: datetime, rng, allow_reuse: bool = False) -> dict | None:
     cutoff = now - timedelta(days=config.REPOST_AFTER_DAYS)
     ok = []
@@ -75,7 +80,8 @@ def pick_product(candidates: list[dict], state: dict, now: datetime, rng, allow_
     if not ok:
         return reuse_candidate(candidates, state, now) if allow_reuse else None
     if ok[0]["source"] == "sheet":
-        return ok[0]  # 시트는 위에서부터 순서대로
+        # 12/30 사장님 결정(최종 승인 15만 원 목표): 2만 원 이상 생필품 먼저, 그다음 비싼 순. 같은 가격은 시트 순서
+        return sorted(ok, key=sales_priority)[0]
     # 할인 정보가 있는 상품 우선 (영상 교훈: 가격 메리트가 핵심)
     ok.sort(key=lambda p: (p.get("discount_rate") or 0, p["source"] == "goldbox"), reverse=True)
     return rng.choice(ok[:5])

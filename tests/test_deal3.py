@@ -68,3 +68,18 @@ def test_sheet_checked_column():
     assert sheet.checked_iso("12/29", date(2026, 12, 30)) == "2026-12-29"
     assert sheet.checked_iso("12.31", date(2027, 1, 2)) == "2026-12-31"
     assert sheet.checked_iso("2026-12-29") == "2026-12-29" and sheet.checked_iso("") is None
+
+
+def test_sheet_pick_prefers_20000_won_items():
+    from datetime import datetime, timezone
+    import random
+    from autodeal.main import pick_product
+    mk = lambda i, price: {"id": str(i), "url": "u", "name": f"상품{i}", "price": price, "source": "sheet"}
+    cands = [mk(1, 680), mk(2, 12940), mk(3, 29550), mk(4, 21000)]
+    state = {"posted": {}}
+    p = pick_product(cands, state, datetime.now(timezone.utc), random.Random(1))
+    assert p["id"] == "3"
+    state["posted"]["3"] = "x"
+    assert pick_product(cands, state, datetime.now(timezone.utc), random.Random(1))["id"] == "4"
+    state["posted"]["4"] = "x"
+    assert pick_product(cands, state, datetime.now(timezone.utc), random.Random(1))["id"] == "2"

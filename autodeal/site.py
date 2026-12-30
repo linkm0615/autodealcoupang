@@ -71,6 +71,8 @@ def build(history: list[dict], *, sheet_catalog: bool = False, output_dir=None):
         seen.add(pid)
         items.append(h)
     items = items[:config.SITE_MAX_ITEMS]
+    # 스레드와 같은 순서: 2만 원 이상 먼저, 그다음 비싼 순(같으면 최신 순)
+    items.sort(key=lambda h: ((h.get("product") or {}).get("price") or 0) < config.PRIORITY_PRICE)
     output_dir = output_dir or config.SITE_DIR
     cards, data = [], []
     for h in items:
