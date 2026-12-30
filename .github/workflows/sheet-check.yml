@@ -1,0 +1,31 @@
+name: sheet-check
+# 구글시트에서 읽히는 상품 목록 확인(수동). 게시는 하지 않는다.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - env:
+          SHEET_CSV_URL: ${{ vars.SHEET_CSV_URL }}
+          MOCK_LLM: '1'
+        run: |
+          python - <<'PY'
+          import json
+          from autodeal import sheet, store, compliance
+          from autodeal.deal3 import price_age
+          posted = json.load(open("data/state.json")).get("posted", {})
+          local = {p["id"] for p in sheet.local_items()}
+          for p in sheet.fetch():
+              if p["id"] in local:
+                  continue
+              print("SHEET", store.of(p)["key"], p["price"], p.get("checked"), "age", price_age(p),
+                    "img" if p.get("image") else "noimg", "posted" if p["id"] in posted else "new",
+                    "risky" if compliance.risky_name(p["name"]) else "", compliance.check(p["name"], p) or "", p["name"][:40])
+          PY
