@@ -1416,7 +1416,7 @@
   },
   {
    "at": "2026-12-29T07:09:19.801487+00:00",
-   "with_link": false,
+   "with_link": true,
    "product": {
     "id": "https://link.coupang.com/a/jR4JEZp5Ay",
     "name": "탐사 샘물, 1L, 12개",
@@ -1439,11 +1439,12 @@
    "style": "deal3",
    "call": "생수",
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/0858a35d8da6038b47b4151402fdfc7c33ed3245/cards/20261229-0709-22c80716.jpg",
-   "post_id": "18070787735716547"
+   "post_id": "18070787735716547",
+   "reply_id": "18124163276094097"
   },
   {
    "at": "2026-12-29T10:09:50.306736+00:00",
-   "with_link": false,
+   "with_link": true,
    "product": {
     "id": "https://link.coupang.com/a/jR4KgV4HiC",
     "name": "친환경 국내산 팽이버섯, 150g, 1개",
@@ -1467,7 +1468,8 @@
    "style": "deal3",
    "call": "팽이버섯",
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/b511ca13ea52b409d7442c6d84af55af434749ab/cards/20261229-1009-8b32c217.jpg",
-   "post_id": "18094123730299779"
+   "post_id": "18094123730299779",
+   "reply_id": "18142826923738515"
   },
   {
    "at": "2026-12-29T13:13:36.326551+00:00",
