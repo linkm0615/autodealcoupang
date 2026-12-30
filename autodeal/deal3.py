@@ -12,10 +12,10 @@
 """
 import re
 
-from . import compliance, config
+from . import compliance, config, store
 from .writer import request_copy, short_name, variant
 
-AD_LINE = "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다."
+AD_LINE = "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다."  # 쿠팡 기본값. 실제 글은 store.of(p)["ad"]
 OPENER = "생활비 아끼자 🔥"
 HOOKS = ("이 정도면 {call} 득템이지~~ {price}",
          "오늘 {call} 가격 좀 봐~~ {price}",
@@ -131,13 +131,13 @@ def write(p: dict, today=None) -> dict:
         parts = {**parts, "line": f"{parts['line']} ({d.month}/{d.day} 확인)"}
     hook = variant(p, hooks).format(call=call, price=parts["line"])
     closer = variant({"id": f"{p.get('id')}-c"}, CLOSERS)
-    post = "\n".join([AD_LINE, "", OPENER, hook, closer])
+    post = "\n".join([store.of(p)["ad"], "", OPENER, hook, closer])
     checked = {**p, **{k: parts[k] for k in ("qty", "unit_price") if k in parts}}
     problems = compliance.check(post, checked)
     if problems:  # 호칭 때문이면 안전한 이름으로 한 번 더
         call, writer = _fallback_call(p), "template(fallback)"
         hook = variant(p, hooks).format(call=call, price=parts["line"])
-        post = "\n".join([AD_LINE, "", OPENER, hook, closer])
+        post = "\n".join([store.of(p)["ad"], "", OPENER, hook, closer])
         problems = compliance.check(post, checked)
     return {"post": post, "call": call, "writer": writer, "hook": "3줄 특가",
             "parts": parts, "problems": problems}

@@ -56,7 +56,7 @@ def build(day: str | None = None) -> str:
     left = [p for p in items if p["id"] not in posted]
     big_left = [p for p in left if (p.get("price") or 0) >= config.PRIORITY_PRICE]
     days_left = len(left) / max(1, config.DEAL3_POSTS_PER_DAY)
-    out = [f"# {today:%m/%d} 쿠팡 스레드·사이트 보고", "",
+    out = [f"# {today:%m/%d} 스레드·특가 사이트 보고(쿠팡·네이버·컬리)", "",
            "## 실행한 전략",
            f"- 하루 {config.DEAL3_POSTS_PER_DAY}개 게시, 2만 원 이상 상품 우선(스레드·특가 사이트 같은 순서)",
            f"- 오늘 올린 글 {len(rows)}개" + (f", 조회수 합계(집계된 것) {views_total:,}회" if views_total else ""),

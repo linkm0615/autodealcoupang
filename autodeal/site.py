@@ -3,7 +3,7 @@ import html
 import json
 from datetime import datetime, timedelta, timezone
 
-from . import compliance, config
+from . import compliance, config, store
 from .deal3 import price_age, price_parts, checked_date
 from .writer import short_name
 
@@ -89,16 +89,16 @@ def build(history: list[dict], *, sheet_catalog: bool = False, output_dir=None):
         data.append({"name": p["name"], "url": p["url"], "image": src, "price": p["price"],
                      "original_price": p.get("original_price"), "unit_label": parts["label"],
                      "unit_big": parts["big"] if parts["label"] else "", "checked": p.get("checked"),
-                     "rocket": bool(p.get("rocket"))})
+                     "rocket": bool(p.get("rocket")), "store": store.of(p)["name"]})
         if age is not None and 0 <= age <= config.SITE_PRICE_DAYS:  # 최근에 확인한 가격만 숫자로 보여 준다
             unit = (f'<div class="unit">{parts["label"]}에 {parts["big"]}꼴</div>' if parts["label"] else "")
             price = (f'<div class="price">{compliance.won(p["price"])}{orig}</div>{unit}'
                      f'<div class="tags">{tags}</div>'
                      f'<div class="when">{cd.month}/{cd.day} 확인 가격 · 변동될 수 있음</div>')
-            go = "쿠팡에서 보기"
+            go = f"{store.of(p)['name']}에서 보기"
         else:  # 확인 날짜가 없거나 오래된 가격은 지금 가격처럼 보이지 않게 숨긴다
-            price = f'<div class="ask">가격은 쿠팡에서 확인해 주세요</div><div class="tags">{tags}</div>'
-            go = "쿠팡에서 가격 보기"
+            price = f'<div class="ask">가격은 {store.of(p)["name"]}에서 확인해 주세요</div><div class="tags">{tags}</div>'
+            go = f"{store.of(p)['name']}에서 가격 보기"
         cards.append(
             f'<a class="card" href="{html.escape(p["url"])}" target="_blank" rel="sponsored noopener">'
             f'{image}'
@@ -113,7 +113,7 @@ def build(history: list[dict], *, sheet_catalog: bool = False, output_dir=None):
 <title>{html.escape(config.SITE_TITLE)}</title><style>{CSS}</style></head>
 <body><header><h1>{html.escape(config.SITE_TITLE)}</h1>
 <div class="meta">스레드에서 소개한 특가를 모아 둔 곳이에요 · 마지막 업데이트 {now}</div></header>
-<p class="notice">{html.escape(config.DISCLOSURE)}</p>
+<p class="notice">{html.escape(config.SITE_DISCLOSURE)}</p>
 <main>{''.join(cards) or '<p>아직 등록된 특가가 없습니다.</p>'}</main></body></html>"""
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "index.html").write_text(page, encoding="utf-8")
@@ -135,7 +135,7 @@ def shell_page() -> str:
 <title>{html.escape(config.SITE_TITLE)}</title><style>{CSS}</style></head>
 <body><header><h1>{html.escape(config.SITE_TITLE)}</h1>
 <div class="meta" id="meta">스레드에서 소개한 특가를 모아 둔 곳이에요</div></header>
-<p class="notice">{html.escape(config.DISCLOSURE)}</p>
+<p class="notice">{html.escape(config.SITE_DISCLOSURE)}</p>
 <main id="list"><p>불러오는 중…</p></main>
 <script>
 const BASE = {json.dumps(DATA_BASE)}, DAYS = {config.SITE_PRICE_DAYS};
@@ -150,6 +150,7 @@ fetch(BASE + "deals.json?t=" + Math.floor(Date.now() / 300e3)).then(r => r.json(
       : `<div class="noimg">${{esc(p.name.split(/[ ,]+/).slice(0, 2).join(" "))}}</div>`;
     const tags = p.rocket ? "로켓배송" : "";
     const a = ageDays(p.checked);
+    const st = esc(p.store || "쿠팡");
     let body, go;
     if (a !== null && a >= 0 && a <= DAYS) {{
       const [, m, d] = p.checked.split("-").map(Number);
@@ -157,10 +158,10 @@ fetch(BASE + "deals.json?t=" + Math.floor(Date.now() / 300e3)).then(r => r.json(
       const unit = p.unit_label ? `<div class="unit">${{esc(p.unit_label)}}에 ${{esc(p.unit_big)}}꼴</div>` : "";
       body = `<div class="price">${{won(p.price)}}${{orig}}</div>${{unit}}<div class="tags">${{tags}}</div>` +
              `<div class="when">${{m}}/${{d}} 확인 가격 · 변동될 수 있음</div>`;
-      go = "쿠팡에서 보기";
+      go = `${{st}}에서 보기`;
     }} else {{
-      body = `<div class="ask">가격은 쿠팡에서 확인해 주세요</div><div class="tags">${{tags}}</div>`;
-      go = "쿠팡에서 가격 보기";
+      body = `<div class="ask">가격은 ${{st}}에서 확인해 주세요</div><div class="tags">${{tags}}</div>`;
+      go = `${{st}}에서 가격 보기`;
     }}
     return `<a class="card" href="${{esc(p.url)}}" target="_blank" rel="sponsored noopener">${{img}}` +
            `<div><div class="name">${{esc(p.name)}}</div>${{body}}<span class="go">${{go}}</span></div></a>`;

@@ -15,6 +15,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFont
 
 from .deal3 import price_parts
+from . import store
 
 FONTS = Path(__file__).resolve().parent.parent / "assets" / "fonts"
 W, H = 1080, 1350
@@ -167,7 +168,7 @@ def render(p: dict, call: str, out_path: Path, now: datetime | None = None) -> P
     lw = d.textlength(label, font=pill)
     d.rounded_rectangle((70, 70, 70 + lw + 56, 136), radius=33, fill=INK)
     d.text((98, 80), label, font=pill, fill=(255, 255, 255))
-    date = f"{cd.month}.{cd.day} ({WEEK[cd.weekday()]}) 확인 가격" if cd else "가격은 쿠팡에서 확인"
+    date = f"{cd.month}.{cd.day} ({WEEK[cd.weekday()]}) 확인 가격" if cd else f"가격은 {store.of(p)['name']}에서 확인"
     df = _font("Medium", 30)
     d.text((W - 70 - d.textlength(date, font=df), 88), date, font=df, fill=GRAY)
 
@@ -221,7 +222,7 @@ def render(p: dict, call: str, out_path: Path, now: datetime | None = None) -> P
         d.text(((W - d.textlength(parts["sub"], font=bf)) / 2, y), parts["sub"], font=bf, fill=GRAY)
 
     # 하단 고지
-    foot = "가격은 바뀔 수 있어요 · 쿠팡 파트너스 광고"
+    foot = f"가격은 바뀔 수 있어요 · {store.of(p)['program']} 광고"
     ff = _font("Medium", 28)
     d.line((70, H - 120, W - 70, H - 120), fill=(220, 214, 204), width=2)
     d.text(((W - d.textlength(foot, font=ff)) / 2, H - 92), foot, font=ff, fill=GRAY)

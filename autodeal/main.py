@@ -8,7 +8,7 @@ import random
 import sys
 from datetime import datetime, timedelta, timezone
 
-from . import compliance, config, coupang, deal3, hosting, insights, site, threads_api, writer
+from . import compliance, config, coupang, deal3, hosting, insights, site, store, threads_api, writer
 
 
 def load_state() -> dict:
@@ -88,7 +88,7 @@ def pick_product(candidates: list[dict], state: dict, now: datetime, rng, allow_
 
 
 def link_reply_text(product: dict) -> str:
-    return f"{config.DISCLOSURE}\n\n구매 링크 👉\n{product['url']}"
+    return f"{store.of(product)['disclosure']}\n\n구매 링크 👉\n{product['url']}"
 
 
 def add_link_reply(record: dict) -> bool:

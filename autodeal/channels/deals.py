@@ -18,7 +18,7 @@ def run() -> int:
         return 0
     if os.getenv("DEALS_PUBLISH") != "1":
         return 0
-    if not all(word in config.DISCLOSURE for word in ("쿠팡", "파트너스", "수수료")):
+    if not all(word in config.SITE_DISCLOSURE for word in ("쿠팡", "파트너스", "수수료")):
         raise ValueError("특가 사이트 대가성 고지 문구를 확인하세요.")
     # 스레드에 소개한 상품만, 소개한 시각 순으로 싣는다(가격이 오래된 상품은 SITE_DAYS일 뒤 내림)
     posted = {}

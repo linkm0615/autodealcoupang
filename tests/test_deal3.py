@@ -90,3 +90,16 @@ def test_deal3_link_reply_has_disclosure_and_url():
     from autodeal.main import link_reply_text
     t = link_reply_text({"url": "https://link.coupang.com/a/abc"})
     assert config.DISCLOSURE in t and t.endswith("https://link.coupang.com/a/abc")
+
+
+def test_store_disclosure_follows_link():
+    from autodeal import deal3, store
+    from autodeal.main import link_reply_text
+    base = {"name": "테스트 섬유유연제, 4L, 1개", "price": 12900, "checked": None, "source": "sheet"}
+    for url, word in (("https://link.coupang.com/a/x", "쿠팡 파트너스"),
+                      ("https://naver.me/abc", "네이버 쇼핑커넥트"),
+                      ("https://www.kurly.com/goods/1?x", "컬리 큐레이터")):
+        p = dict(base, url=url, id=url)
+        assert word in deal3.write(p)["post"].splitlines()[0]
+        assert word in link_reply_text(p)
+        assert store.of(p)["program"] == word

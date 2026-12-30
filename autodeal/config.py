@@ -91,6 +91,12 @@ DISCLOSURE = _env(
     "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
 )
 
+# 특가 사이트는 세 곳 상품이 섞이므로 모두 밝힌다(12/30)
+SITE_DISCLOSURE = _env(
+    "SITE_DISCLOSURE",
+    "이 사이트는 쿠팡 파트너스·네이버 쇼핑커넥트·컬리 큐레이터 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.",
+)
+
 
 def paused(now) -> bool:
     from datetime import timedelta, timezone
