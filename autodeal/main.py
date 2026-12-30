@@ -132,22 +132,25 @@ def publish_deal3(product: dict, state: dict, now: datetime) -> int:
         state["posted"][product["id"]] = now.isoformat()  # 같은 상품에서 계속 막히지 않게 표시
         save_state(state)
         return 0
+    text_only = store.of(product)["key"] == "naver"  # 12/30 사장님 결정: 네이버는 글 + 링크 댓글만(카드 없음)
     name = f"{now.strftime('%Y%m%d-%H%M')}-{hashlib.sha256(product['id'].encode()).hexdigest()[:8]}.jpg"
-    path = card.render(product, copy["call"], config.CARD_DIR / name, now)
+    path = None if text_only else card.render(product, copy["call"], config.CARD_DIR / name, now)
     print("----- 본문 -----\n" + copy["post"])
-    print(f"[info] 카드: {path} · 호칭: {copy['writer']}")
+    print(f"[info] 카드: {path or '없음(글만)'} · 호칭: {copy['writer']}")
     record = {"at": now.isoformat(), "with_link": False, "product": product, "post": copy["post"],
               "writer": copy["writer"], "hook": copy["hook"], "guide": insights.guide_version(),
               "style": "deal3", "call": copy["call"]}
     if config.DRY_RUN:
         print("[info] DRY_RUN: 스레드에 올리지 않았고, 기록도 저장하지 않았습니다.")
         return 0
-    image_url = hosting.upload(path, name)
-    record["image_url"] = image_url
+    image_url = hosting.upload(path, name) if path else None
+    if image_url:
+        record["image_url"] = image_url
     record["post_id"] = threads_api.publish(copy["post"], image_url=image_url)
     print(f"[info] 발행 완료: {record['post_id']}")
     add_link_reply(record)
-    path.unlink(missing_ok=True)  # 카드 원본은 cards 브랜치에 있다
+    if path:
+        path.unlink(missing_ok=True)  # 카드 원본은 cards 브랜치에 있다
     if not state["start_date"]:
         state["start_date"] = now.isoformat()
     state["posted"][product["id"]] = now.isoformat()
