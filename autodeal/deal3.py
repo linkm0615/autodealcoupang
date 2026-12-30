@@ -16,7 +16,28 @@ from . import compliance, config, store
 from .writer import request_copy, short_name, variant
 
 AD_LINE = "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다."  # 쿠팡 기본값. 실제 글은 store.of(p)["ad"]
-OPENER = "생활비 아끼자 🔥"
+OPENER = "생활비 아끼자 🔥"  # 생필품·식품 기본값
+# 12/30 사장님 지적: 폰·가전까지 '생활비 아끼자'는 어색하다 → 상품 종류별 첫 줄(앞에서부터 처음 맞는 것)
+OPENERS = (
+    (r"갤럭시|아이폰|iphone|폴드|플립|스마트폰|자급제", ("폰 바꿀 타이밍 보는 중이면 📱", "기변 고민 중이면 이거 봐 📱")),
+    (r"에어팟|버즈|이어폰|헤드폰|충전기|어댑터|케이블|노트북|태블릿|아이패드|워치|모니터|키보드|마우스",
+     ("전자기기 살 거면 이 가격일 때 💻", "눈여겨보던 사람 여기 👀")),
+    (r"캐리어|여행|입장권|호텔|리조트|숙박", ("여행 준비 중이면 ✈️",)),
+    (r"패딩|조끼|발열|데님|청바지|니트|코트|운동화|신발|양말|깔창|바라클라바|백팩|가방",
+     ("겨울 준비 아직이면 🧥", "이건 쟁여둘 만해 👀")),
+    (r"다이어리|만년필|문구|노트", ("새해 준비 중이면 📒",)),
+    (r"가전|청소기|가습기|전기요|에어프라이어|밥솥|냉장고|세탁기|건조기|선풍기|히터", ("살림 장만할 때 봐둘 것 🏠",)),
+)
+
+
+def opener(p: dict) -> str:
+    name = (p.get("name") or "").lower()
+    for pat, lines in OPENERS:
+        if re.search(pat, name, re.I):
+            return variant({"id": f"{p.get('id')}-o"}, lines)
+    if (p.get("price") or 0) >= 100_000:
+        return "살 거면 이 가격일 때 👀"
+    return OPENER
 HOOKS = ("이 정도면 {call} 득템이지~~ {price}",
          "오늘 {call} 가격 좀 봐~~ {price}",
          "{call} 지금 이 가격이야~~ {price}")
@@ -131,13 +152,13 @@ def write(p: dict, today=None) -> dict:
         parts = {**parts, "line": f"{parts['line']} ({d.month}/{d.day} 확인)"}
     hook = variant(p, hooks).format(call=call, price=parts["line"])
     closer = variant({"id": f"{p.get('id')}-c"}, CLOSERS)
-    post = "\n".join([store.of(p)["ad"], "", OPENER, hook, closer])
+    post = "\n".join([store.of(p)["ad"], "", opener(p), hook, closer])
     checked = {**p, **{k: parts[k] for k in ("qty", "unit_price") if k in parts}}
     problems = compliance.check(post, checked)
     if problems:  # 호칭 때문이면 안전한 이름으로 한 번 더
         call, writer = _fallback_call(p), "template(fallback)"
         hook = variant(p, hooks).format(call=call, price=parts["line"])
-        post = "\n".join([store.of(p)["ad"], "", OPENER, hook, closer])
+        post = "\n".join([store.of(p)["ad"], "", opener(p), hook, closer])
         problems = compliance.check(post, checked)
     return {"post": post, "call": call, "writer": writer, "hook": "3줄 특가",
             "parts": parts, "problems": problems}

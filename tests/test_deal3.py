@@ -29,7 +29,7 @@ def test_price_line():
 def test_post_shape_and_compliance():
     out = deal3.write(P("오뚜기 육개장 컵 104g, 6개", 4760))
     lines = out["post"].splitlines()
-    assert lines[0] == deal3.AD_LINE and lines[1] == "" and lines[2] == deal3.OPENER
+    assert lines[0] == deal3.AD_LINE and lines[1] == "" and lines[2] == deal3.opener(P("오뚜기 육개장 컵 104g, 6개", 4760))
     assert "793원" in lines[3] and "프로필 링크" in lines[4]
     assert "http" not in out["post"] and "30만" not in out["post"]
     assert out["problems"] == []
@@ -114,3 +114,10 @@ def test_fill_uses_first_seen_date_for_undated_sheet_rows():
     q = dict(p, checked=None)
     store.fill([q], state, "2027-01-05")
     assert q["checked"] == "2026-12-30"  # 처음 본 날 유지 → 7일 지나면 자동 제외
+
+
+def test_opener_fits_product_kind():
+    from autodeal import deal3
+    assert deal3.opener({"name": "삼성 공식 갤럭시 S26 256GB 자급제", "price": 1369980}).endswith("📱")
+    assert deal3.opener({"name": "애플 에어팟 프로 3", "price": 341820}) != deal3.OPENER
+    assert deal3.opener({"name": "탐사 샘물, 1L, 12개", "price": 4990}) == deal3.OPENER
