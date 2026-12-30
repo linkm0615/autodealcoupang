@@ -103,3 +103,14 @@ def test_store_disclosure_follows_link():
         assert word in deal3.write(p)["post"].splitlines()[0]
         assert word in link_reply_text(p)
         assert store.of(p)["program"] == word
+
+
+def test_fill_uses_first_seen_date_for_undated_sheet_rows():
+    from autodeal import store
+    state = {}
+    p = {"id": "https://naver.me/a", "url": "https://naver.me/a", "source": "sheet", "image": "https://x/y.jpg"}
+    store.fill([p], state, "2026-12-30")
+    assert p["checked"] == "2026-12-30" and state["first_seen"]["https://naver.me/a"] == "2026-12-30"
+    q = dict(p, checked=None)
+    store.fill([q], state, "2027-01-05")
+    assert q["checked"] == "2026-12-30"  # 처음 본 날 유지 → 7일 지나면 자동 제외

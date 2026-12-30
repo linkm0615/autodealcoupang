@@ -23,7 +23,11 @@ def run() -> int:
     # 스레드에 소개한 상품만, 소개한 시각 순으로 싣는다(가격이 오래된 상품은 SITE_DAYS일 뒤 내림)
     posted = {}
     if config.STATE_FILE.exists():
-        posted = json.loads(config.STATE_FILE.read_text(encoding="utf-8")).get("posted", {})
+        st = json.loads(config.STATE_FILE.read_text(encoding="utf-8"))
+        posted = st.get("posted", {})
+        from .. import store
+        from ..deal3 import today_kst
+        store.fill([p for p in products if p["id"] in posted], st, today_kst().isoformat())  # 저장은 안 함(읽기만)
     cutoff = datetime.now(timezone.utc) - timedelta(days=int(os.getenv("SITE_DAYS", "14")))
     shown = sorted((p for p in products if p["id"] in posted and datetime.fromisoformat(posted[p["id"]]) >= cutoff),
                    key=lambda p: posted[p["id"]])

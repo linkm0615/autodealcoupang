@@ -22,10 +22,11 @@ jobs:
           from autodeal.deal3 import price_age
           posted = json.load(open("data/state.json")).get("posted", {})
           local = {p["id"] for p in sheet.local_items()}
-          for p in sheet.fetch():
-              if p["id"] in local:
-                  continue
+          from autodeal.deal3 import today_kst
+          items = [p for p in sheet.fetch() if p["id"] not in local]
+          store.fill(items, {}, today_kst().isoformat())
+          for p in items:
               print("SHEET", store.of(p)["key"], p["price"], p.get("checked"), "age", price_age(p),
-                    "img" if p.get("image") else "noimg", "posted" if p["id"] in posted else "new",
+                    (p.get("image") or "noimg")[:90], "posted" if p["id"] in posted else "new",
                     "risky" if compliance.risky_name(p["name"]) else "", compliance.check(p["name"], p) or "", p["name"][:40])
           PY

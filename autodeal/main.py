@@ -205,7 +205,11 @@ def run() -> int:
             return 0
 
     candidates = coupang.fetch_candidates(rng)
-    if deal_style:  # 가격 확인 날짜가 없거나 너무 오래된 상품은 가격을 단정할 수 없어 올리지 않는다
+    if deal_style:
+        before = len(state.get("first_seen", {}))
+        store.fill([p for p in candidates if p["id"] not in state["posted"]], state, deal3.today_kst().isoformat())
+        if len(state["first_seen"]) != before:
+            save_state(state)  # 가격 확인 날짜가 없거나 너무 오래된 상품은 가격을 단정할 수 없어 올리지 않는다
         fresh = [p for p in candidates if (a := deal3.price_age(p)) is not None and 0 <= a <= config.DEAL3_PRICE_MAX_DAYS]
         if len(fresh) < len(candidates):
             print(f"[info] 가격 확인 날짜가 없거나 {config.DEAL3_PRICE_MAX_DAYS}일 넘은 상품 {len(candidates) - len(fresh)}개 제외")
