@@ -16,6 +16,19 @@ GOAL_SALES, GOAL_SALES_BY = 150_000, "2/28"
 GOAL_FEE, GOAL_FEE_BY = 30_000, "3/31"
 
 
+def partners_lines() -> list[str]:
+    """사장님이 알려 주신 파트너스 화면 수치(data/partners_report.csv)."""
+    import csv
+    f = config.STATE_FILE.parent / "partners_report.csv"
+    if not f.exists():
+        return ["- 클릭·구매·판매: 쿠팡 API 승인 전이라 자동 집계 불가, 파트너스 화면 수치를 알려 주시면 기록"]
+    rows = list(csv.DictReader(f.open(encoding="utf-8")))
+    sales = sum(int(r["합산금액"] or 0) for r in rows)
+    last = rows[-1]
+    return [f"- 파트너스 화면(마지막 기록 {last['기간']}): 클릭 {last['클릭']} · 구매 {last['구매']} · 수익 {int(last['수익'] or 0):,}원",
+            f"- 기록된 누적 판매 {sales:,}원 → 승인 목표 대비 {sales / GOAL_SALES:.0%}"]
+
+
 def build(day: str | None = None) -> str:
     today = datetime.fromisoformat(day).date() if day else datetime.now(KST).date()
     state = json.loads(config.STATE_FILE.read_text(encoding="utf-8"))
@@ -51,7 +64,7 @@ def build(day: str | None = None) -> str:
            f"- 어제 글 조회수: {sum(yknown):,}회 ({len(yknown)}/{len(yviews)}개 집계)" if yviews else "- 어제 글 없음",
            "", "## 목표 달성률",
            f"- 누적 판매 {GOAL_SALES:,}원({GOAL_SALES_BY}까지, 최종 승인) / 월 수수료 {GOAL_FEE:,}원({GOAL_FEE_BY}까지)",
-           "- 클릭·구매·누적 판매: 쿠팡 API 승인 전이라 자동 집계 불가 → 파트너스 화면 수치를 알려 주시면 기록",
+           *partners_lines(),
            "", "## 남은 상품",
            f"- 아직 안 올린 상품 {len(left)}개(약 {days_left:.1f}일 분), 그중 2만 원 이상 {len(big_left)}개",
            ]
