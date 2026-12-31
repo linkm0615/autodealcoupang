@@ -43,7 +43,8 @@
   "https://naver.me/xTyNKeYk": "2026-12-31T01:13:28.945240+00:00",
   "https://naver.me/xiLaTv6G": "2026-12-31T04:14:51.658295+00:00",
   "https://naver.me/5SKhzWbP": "2026-12-31T07:15:32.416381+00:00",
-  "https://naver.me/xoG6lr1o": "2026-12-31T10:16:58.048967+00:00"
+  "https://naver.me/xoG6lr1o": "2026-12-31T10:16:58.048967+00:00",
+  "https://link.coupang.com/a/jTF42c9mW4": "2026-12-31T22:04:20.127969+00:00"
  },
  "history": [
   {
@@ -1854,6 +1855,35 @@
    "call": "갤럭시 스마트폰",
    "post_id": "17957903829051494",
    "reply_id": "18002536878027913"
+  },
+  {
+   "at": "2026-12-31T22:04:20.127969+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jTF42c9mW4",
+    "name": "게스 여성용 기모 와이드 데님 YP4D0195",
+    "price": 73560,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jTF42c9mW4",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "qty": "",
+    "banner": "https://static.coupangcdn.com/image/affiliate/banner/34b5e8ca4df2a8d7f268280aec073966@2x.jpg",
+    "checked": "2026-12-30",
+    "source": "sheet"
+   },
+   "post": "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다.\n\n이건 쟁여둘 만해 👀\n이 정도면 기모 와이드 청바지 득템이지~~ 73,560원 !! (12/30 확인)\n이런 거 내가 매일 찾아서 프로필 링크에 모아둬",
+   "writer": "claude(call)",
+   "hook": "3줄 특가",
+   "guide": "2b26448e",
+   "style": "deal3",
+   "call": "기모 와이드 청바지",
+   "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/ed3d1d2ec60e0bb7c3448cd97cb4eb44b20bab2b/cards/20261231-2204-8f9e558e.jpg",
+   "post_id": "18113192642326492",
+   "reply_id": "18176016187462731"
   }
  ],
  "reels": [
