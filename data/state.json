@@ -42,7 +42,8 @@
   "https://naver.me/xtN6AbdY": "2026-12-30T22:12:47.098154+00:00",
   "https://naver.me/xTyNKeYk": "2026-12-31T01:13:28.945240+00:00",
   "https://naver.me/xiLaTv6G": "2026-12-31T04:14:51.658295+00:00",
-  "https://naver.me/5SKhzWbP": "2026-12-31T07:15:32.416381+00:00"
+  "https://naver.me/5SKhzWbP": "2026-12-31T07:15:32.416381+00:00",
+  "https://naver.me/xoG6lr1o": "2026-12-31T10:16:58.048967+00:00"
  },
  "history": [
   {
@@ -1704,7 +1705,15 @@
    "style": "deal3",
    "call": "갤럭시 Z폴드",
    "post_id": "17963312253339184",
-   "reply_id": "17880660033593756"
+   "reply_id": "17880660033593756",
+   "insights": {
+    "views": 20,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-31T10:16:58.048967+00:00"
   },
   {
    "at": "2026-12-30T22:12:47.098154+00:00",
@@ -1817,6 +1826,34 @@
    "call": "삼성 공식 갤럭시",
    "post_id": "18138166135769349",
    "reply_id": "17942282514417488"
+  },
+  {
+   "at": "2026-12-31T10:16:58.048967+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://naver.me/xoG6lr1o",
+    "name": "삼성 공식 갤럭시 A37 128GB 자급제 SM-A376N N배송",
+    "price": 598400,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://naver.me/xoG6lr1o",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "qty": "",
+    "banner": null,
+    "checked": "2026-12-30",
+    "source": "sheet"
+   },
+   "post": "[광고] 네이버 쇼핑커넥트 활동으로 일정액의 수수료를 받습니다.\n\n기변 고민 중이면 이거 봐 📱\n이 정도면 갤럭시 스마트폰 득템이지~~ 598,400원 !! (12/30 확인)\n이런 거 내가 매일 찾아서 프로필 링크에 모아둬",
+   "writer": "claude(call)",
+   "hook": "3줄 특가",
+   "guide": "2b26448e",
+   "style": "deal3",
+   "call": "갤럭시 스마트폰",
+   "post_id": "17957903829051494",
+   "reply_id": "18002536878027913"
   }
  ],
  "reels": [
