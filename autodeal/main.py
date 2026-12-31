@@ -80,7 +80,23 @@ def pick_product(candidates: list[dict], state: dict, now: datetime, rng, allow_
     if not ok:
         return reuse_candidate(candidates, state, now) if allow_reuse else None
     if ok[0]["source"] == "sheet":
-        # 12/30 사장님 결정(최종 승인 15만 원 목표): 2만 원 이상 생필품 먼저, 그다음 비싼 순. 같은 가격은 시트 순서
+        # 12/30 사장님 결정(최종 승인 15만 원 목표): 2만 원 이상 먼저, 그다음 비싼 순. 같은 가격은 시트 순서
+        # 12/31: 쿠팡 목표는 쿠팡 상품으로만 채워지므로 쿠팡 먼저. 네이버·컬리는 합쳐서 하루 OTHER_STORE_PER_DAY개까지,
+        # 쿠팡 상품이 다 떨어졌을 때만 제한 없이 채운다(12/31 하루 5개가 모두 네이버 폰이었던 문제).
+        coupang_ok = [p for p in ok if store.of(p)["key"] == "coupang"]
+        if coupang_ok:
+            kst = timezone(timedelta(hours=9))
+            today = now.astimezone(kst).date()
+            others_today = sum(1 for h in state.get("history", [])
+                               if datetime.fromisoformat(h["at"]).astimezone(kst).date() == today
+                               and store.of(h.get("product") or {})["key"] != "coupang")
+            posted_today = sum(1 for h in state.get("history", [])
+                               if datetime.fromisoformat(h["at"]).astimezone(kst).date() == today)
+            last_slot = posted_today >= config.DEAL3_POSTS_PER_DAY - 1
+            others = [p for p in ok if store.of(p)["key"] != "coupang"]
+            if others and last_slot and others_today < config.OTHER_STORE_PER_DAY:
+                return sorted(others, key=sales_priority)[0]  # 그날 마지막 한 자리만 네이버·컬리
+            return sorted(coupang_ok, key=sales_priority)[0]
         return sorted(ok, key=sales_priority)[0]
     # 할인 정보가 있는 상품 우선 (영상 교훈: 가격 메리트가 핵심)
     ok.sort(key=lambda p: (p.get("discount_rate") or 0, p["source"] == "goldbox"), reverse=True)

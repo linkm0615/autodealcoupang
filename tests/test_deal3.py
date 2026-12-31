@@ -121,3 +121,24 @@ def test_opener_fits_product_kind():
     assert deal3.opener({"name": "삼성 공식 갤럭시 S26 256GB 자급제", "price": 1369980}).endswith("📱")
     assert deal3.opener({"name": "애플 에어팟 프로 3", "price": 341820}) != deal3.OPENER
     assert deal3.opener({"name": "탐사 샘물, 1L, 12개", "price": 4990}) == deal3.OPENER
+
+
+def test_coupang_first_and_one_naver_per_day_in_last_slot():
+    import random
+    from datetime import datetime, timedelta, timezone
+    from autodeal import config
+    from autodeal.main import pick_product
+    def S(i, url, price):
+        return {"id": i, "url": url, "name": f"상품{i}", "price": price, "source": "sheet", "checked": None}
+    cands = [S("n1", "https://naver.me/a", 2_000_000), S("c1", "https://link.coupang.com/a/1", 30000),
+             S("c2", "https://link.coupang.com/a/2", 5000)]
+    now = datetime(2027, 1, 1, 3, 0, tzinfo=timezone.utc)  # KST 12시
+    hist = lambda n, url: [{"at": (now - timedelta(hours=k + 1)).isoformat(), "product": {"url": url}} for k in range(n)]
+    st = {"posted": {}, "history": []}
+    assert pick_product(cands, st, now, random.Random(1))["id"] == "c1"           # 첫 자리는 쿠팡(비싼 네이버보다 먼저)
+    st = {"posted": {}, "history": hist(config.DEAL3_POSTS_PER_DAY - 1, "https://link.coupang.com/a/x")}
+    assert pick_product(cands, st, now, random.Random(1))["id"] == "n1"           # 마지막 자리에 네이버 1개
+    st["history"][0]["product"]["url"] = "https://naver.me/z"                      # 오늘 이미 네이버 1개
+    assert pick_product(cands, st, now, random.Random(1))["id"] == "c1"
+    only_naver = [cands[0]]
+    assert pick_product(only_naver, {"posted": {}, "history": []}, now, random.Random(1))["id"] == "n1"  # 쿠팡 없으면 네이버로 채움
