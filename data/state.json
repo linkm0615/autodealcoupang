@@ -39,7 +39,8 @@
   "https://link.coupang.com/a/jR8kjXd2dw": "2026-12-30T04:06:00.063705+00:00",
   "https://link.coupang.com/a/jTFP7pOy4a": "2026-12-30T07:08:30.139856+00:00",
   "https://naver.me/xqbtqfjT": "2026-12-30T10:09:23.583109+00:00",
-  "https://naver.me/xtN6AbdY": "2026-12-30T22:12:47.098154+00:00"
+  "https://naver.me/xtN6AbdY": "2026-12-30T22:12:47.098154+00:00",
+  "https://naver.me/xTyNKeYk": "2026-12-31T01:13:28.945240+00:00"
  },
  "history": [
   {
@@ -1591,7 +1592,15 @@
    "call": "비쵸비",
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/c4c7b92bdccdf4e19543edcbd085dc5793e1ffc3/cards/20261230-0105-f76257f4.jpg",
    "post_id": "18106304219560189",
-   "reply_id": "18124627613001780"
+   "reply_id": "18124627613001780",
+   "insights": {
+    "views": 8,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-31T01:13:28.945240+00:00"
   },
   {
    "at": "2026-12-30T04:06:00.063705+00:00",
@@ -1706,6 +1715,34 @@
    "call": "폴더블 스마트폰",
    "post_id": "18123898664617646",
    "reply_id": "17983208091153765"
+  },
+  {
+   "at": "2026-12-31T01:13:28.945240+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://naver.me/xTyNKeYk",
+    "name": "삼성 공식 갤럭시 S26 플러스 512GB 자급제 SM-S947N",
+    "price": 1810180,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://naver.me/xTyNKeYk",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "qty": "",
+    "banner": null,
+    "checked": "2026-12-30",
+    "source": "sheet"
+   },
+   "post": "[광고] 네이버 쇼핑커넥트 활동으로 일정액의 수수료를 받습니다.\n\n폰 바꿀 타이밍 보는 중이면 📱\n이 정도면 갤럭시 스마트폰 득템이지~~ 1,810,180원 !! (12/30 확인)\n이런 거 내가 매일 찾아서 프로필 링크에 모아둬",
+   "writer": "claude(call)",
+   "hook": "3줄 특가",
+   "guide": "2b26448e",
+   "style": "deal3",
+   "call": "갤럭시 스마트폰",
+   "post_id": "18031507538930874",
+   "reply_id": "17921002191561414"
   }
  ],
  "reels": [
