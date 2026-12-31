@@ -41,7 +41,8 @@
   "https://naver.me/xqbtqfjT": "2026-12-30T10:09:23.583109+00:00",
   "https://naver.me/xtN6AbdY": "2026-12-30T22:12:47.098154+00:00",
   "https://naver.me/xTyNKeYk": "2026-12-31T01:13:28.945240+00:00",
-  "https://naver.me/xiLaTv6G": "2026-12-31T04:14:51.658295+00:00"
+  "https://naver.me/xiLaTv6G": "2026-12-31T04:14:51.658295+00:00",
+  "https://naver.me/5SKhzWbP": "2026-12-31T07:15:32.416381+00:00"
  },
  "history": [
   {
@@ -1667,7 +1668,15 @@
    "call": "여행용 캐리어",
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/ec6182f1d30944233496a236a6100b719d04e6cb/cards/20261230-0708-24254813.jpg",
    "post_id": "18014363390989495",
-   "reply_id": "17891672961502234"
+   "reply_id": "17891672961502234",
+   "insights": {
+    "views": 11,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2026-12-31T07:15:32.416381+00:00"
   },
   {
    "at": "2026-12-30T10:09:23.583109+00:00",
@@ -1780,6 +1789,34 @@
    "call": "삼성 공식 갤럭시",
    "post_id": "18131084983700950",
    "reply_id": "18041053790906985"
+  },
+  {
+   "at": "2026-12-31T07:15:32.416381+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://naver.me/5SKhzWbP",
+    "name": "삼성 공식 갤럭시 S26 256GB 자급제 SM-S942N",
+    "price": 1369980,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://naver.me/5SKhzWbP",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "qty": "",
+    "banner": null,
+    "checked": "2026-12-30",
+    "source": "sheet"
+   },
+   "post": "[광고] 네이버 쇼핑커넥트 활동으로 일정액의 수수료를 받습니다.\n\n기변 고민 중이면 이거 봐 📱\n이 정도면 삼성 공식 갤럭시 득템이지~~ 1,369,980원 !! (12/30 확인)\n좋은 가격 내가 대신 찾아서 프로필 링크에 모아둘게",
+   "writer": "template",
+   "hook": "3줄 특가",
+   "guide": "2b26448e",
+   "style": "deal3",
+   "call": "삼성 공식 갤럭시",
+   "post_id": "18138166135769349",
+   "reply_id": "17942282514417488"
   }
  ],
  "reels": [
