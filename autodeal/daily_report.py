@@ -58,7 +58,7 @@ def build(day: str | None = None) -> str:
     days_left = len(left) / max(1, config.DEAL3_POSTS_PER_DAY)
     out = [f"# {today:%m/%d} 스레드·특가 사이트 보고(쿠팡·네이버·컬리)", "",
            "## 실행한 전략",
-           f"- 하루 {config.DEAL3_POSTS_PER_DAY}개 게시, 2만 원 이상 상품 우선(스레드·특가 사이트 같은 순서)",
+           f"- 하루 {config.DEAL3_POSTS_PER_DAY}개 게시, 쿠팡 먼저(2만 원 이상 우선) · 네이버·컬리는 하루 1개(12/31부터)",
            f"- 오늘 올린 글 {len(rows)}개" + (f", 조회수 합계(집계된 것) {views_total:,}회" if views_total else ""),
            "", "| 시각 | 상품 | 가격 | 2만+ | 조회수 |", "|---|---|---|---|---|", *rows, "",
            f"- 어제 글 조회수: {sum(yknown):,}회 ({len(yknown)}/{len(yviews)}개 집계)" if yviews else "- 어제 글 없음",
