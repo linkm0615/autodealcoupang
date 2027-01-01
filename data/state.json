@@ -44,7 +44,8 @@
   "https://naver.me/xiLaTv6G": "2026-12-31T04:14:51.658295+00:00",
   "https://naver.me/5SKhzWbP": "2026-12-31T07:15:32.416381+00:00",
   "https://naver.me/xoG6lr1o": "2026-12-31T10:16:58.048967+00:00",
-  "https://link.coupang.com/a/jTF42c9mW4": "2026-12-31T22:04:20.127969+00:00"
+  "https://link.coupang.com/a/jTF42c9mW4": "2026-12-31T22:04:20.127969+00:00",
+  "https://link.coupang.com/a/jTFSlH9Ha0": "2027-01-01T01:05:18.327475+00:00"
  },
  "history": [
   {
@@ -1892,6 +1893,35 @@
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/ed3d1d2ec60e0bb7c3448cd97cb4eb44b20bab2b/cards/20261231-2204-8f9e558e.jpg",
    "post_id": "18113192642326492",
    "reply_id": "18176016187462731"
+  },
+  {
+   "at": "2027-01-01T01:05:18.327475+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jTFSlH9Ha0",
+    "name": "LANGDOO 26구역 발열조끼 남녀공용 4구역 독립제어 3단계 온도조절 USB/DC 겸용",
+    "price": 39800,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jTFSlH9Ha0",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "qty": "",
+    "banner": "https://img3c.coupangcdn.com/image/affiliate/banner/aea32fd403f3651705bd6bfa239446f7@2x.jpg",
+    "checked": "2026-12-30",
+    "source": "sheet"
+   },
+   "post": "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다.\n\n이건 쟁여둘 만해 👀\n이 정도면 발열조끼 득템이지~~ 39,800원 !! (12/30 확인)\n좋은 가격 내가 대신 찾아서 프로필 링크에 모아둘게",
+   "writer": "claude(call)",
+   "hook": "3줄 특가",
+   "guide": "2b26448e",
+   "style": "deal3",
+   "call": "발열조끼",
+   "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/b5b6cdd4baffe343cd7bc30afd2afb6e77667eee/cards/20270101-0105-9303b737.jpg",
+   "post_id": "18000951848842989",
+   "reply_id": "18096334583704834"
   }
  ],
  "reels": [
