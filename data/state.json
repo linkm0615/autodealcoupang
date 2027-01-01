@@ -45,7 +45,8 @@
   "https://naver.me/5SKhzWbP": "2026-12-31T07:15:32.416381+00:00",
   "https://naver.me/xoG6lr1o": "2026-12-31T10:16:58.048967+00:00",
   "https://link.coupang.com/a/jTF42c9mW4": "2026-12-31T22:04:20.127969+00:00",
-  "https://link.coupang.com/a/jTFSlH9Ha0": "2027-01-01T01:05:18.327475+00:00"
+  "https://link.coupang.com/a/jTFSlH9Ha0": "2027-01-01T01:05:18.327475+00:00",
+  "https://link.coupang.com/a/jR8nUfS1Ke": "2027-01-01T04:06:50.503701+00:00"
  },
  "history": [
   {
@@ -1930,6 +1931,35 @@
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/b5b6cdd4baffe343cd7bc30afd2afb6e77667eee/cards/20270101-0105-9303b737.jpg",
    "post_id": "18000951848842989",
    "reply_id": "18096334583704834"
+  },
+  {
+   "at": "2027-01-01T04:06:50.503701+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jR8nUfS1Ke",
+    "name": "대천김 재래김, 22g, 10개",
+    "price": 13900,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jR8nUfS1Ke",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "qty": "",
+    "banner": "https://img4c.coupangcdn.com/image/affiliate/banner/81d0d6bcfd6e700aa33645c75f37f7a9@2x.jpg",
+    "checked": "2026-12-29",
+    "source": "sheet"
+   },
+   "post": "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다.\n\n생활비 아끼자 🔥\n이 정도면 재래김 득템이지~~ 1개에 1,390원 !! (10개 13,900원) (12/29 확인)\n이런 거 매일 찾아서 프로필 링크에 올려둬",
+   "writer": "claude(call)",
+   "hook": "3줄 특가",
+   "guide": "2b26448e",
+   "style": "deal3",
+   "call": "재래김",
+   "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/2f69c82493dd5b1845e865189e6551b7a27ad30e/cards/20270101-0406-aa395ab8.jpg",
+   "post_id": "18119146517231893",
+   "reply_id": "18137341759769848"
   }
  ],
  "reels": [
