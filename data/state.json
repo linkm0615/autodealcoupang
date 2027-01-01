@@ -46,7 +46,8 @@
   "https://naver.me/xoG6lr1o": "2026-12-31T10:16:58.048967+00:00",
   "https://link.coupang.com/a/jTF42c9mW4": "2026-12-31T22:04:20.127969+00:00",
   "https://link.coupang.com/a/jTFSlH9Ha0": "2027-01-01T01:05:18.327475+00:00",
-  "https://link.coupang.com/a/jR8nUfS1Ke": "2027-01-01T04:06:50.503701+00:00"
+  "https://link.coupang.com/a/jR8nUfS1Ke": "2027-01-01T04:06:50.503701+00:00",
+  "https://link.coupang.com/a/jR8pqwY0cK": "2027-01-01T07:08:30.595990+00:00"
  },
  "history": [
   {
@@ -1968,6 +1969,35 @@
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/2f69c82493dd5b1845e865189e6551b7a27ad30e/cards/20270101-0406-aa395ab8.jpg",
    "post_id": "18119146517231893",
    "reply_id": "18137341759769848"
+  },
+  {
+   "at": "2027-01-01T07:08:30.595990+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jR8pqwY0cK",
+    "name": "벡셀 베이직 알카라인 AA건전지, 48개입, 1개",
+    "price": 12940,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jR8pqwY0cK",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "qty": "",
+    "banner": "https://img5a.coupangcdn.com/image/affiliate/banner/0ab6923cb088a367484c307c4083dda2@2x.jpg",
+    "checked": "2026-12-29",
+    "source": "sheet"
+   },
+   "post": "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다.\n\n생활비 아끼자 🔥\n이 정도면 AA건전지 득템이지~~ 1개에 270원 !! (48개 12,940원) (12/29 확인)\n이런 거 내가 매일 찾아서 프로필 링크에 모아둬",
+   "writer": "claude(call)",
+   "hook": "3줄 특가",
+   "guide": "2b26448e",
+   "style": "deal3",
+   "call": "AA건전지",
+   "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/9da7f4114e7622916f0c539a06b01d83fffdb5cc/cards/20270101-0708-ffe392a8.jpg",
+   "post_id": "18136102243696149",
+   "reply_id": "18125372887956503"
   }
  ],
  "reels": [
