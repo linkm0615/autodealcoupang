@@ -51,7 +51,8 @@
   "https://naver.me/5t7nAjeQ": "2027-01-01T10:09:28.337073+00:00",
   "https://link.coupang.com/a/jR8mjlZAJM": "2027-01-01T22:12:05.091307+00:00",
   "https://link.coupang.com/a/jTFYWurCyi": "2027-01-02T01:13:38.773516+00:00",
-  "https://link.coupang.com/a/jTF2HZf1fo": "2027-01-02T04:14:37.399641+00:00"
+  "https://link.coupang.com/a/jTF2HZf1fo": "2027-01-02T04:14:37.399641+00:00",
+  "https://link.coupang.com/a/jTF5Oi3Qdw": "2027-01-02T07:16:11.600871+00:00"
  },
  "history": [
   {
@@ -1685,7 +1686,7 @@
     "reposts": 0,
     "quotes": 0
    },
-   "insights_at": "2026-12-31T07:15:32.416381+00:00"
+   "insights_at": "2027-01-02T07:16:11.600871+00:00"
   },
   {
    "at": "2026-12-30T10:09:23.583109+00:00",
@@ -2041,7 +2042,15 @@
    "call": "AA건전지",
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/9da7f4114e7622916f0c539a06b01d83fffdb5cc/cards/20270101-0708-ffe392a8.jpg",
    "post_id": "18136102243696149",
-   "reply_id": "18125372887956503"
+   "reply_id": "18125372887956503",
+   "insights": {
+    "views": 7,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2027-01-02T07:16:11.600871+00:00"
   },
   {
    "at": "2027-01-01T10:09:28.337073+00:00",
@@ -2157,6 +2166,35 @@
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/dd4bf8009ac9622cdb91d8c0a806b0c0de0b1e1c/cards/20270102-0414-1262eec5.jpg",
    "post_id": "18131025337904650",
    "reply_id": "17973294702211403"
+  },
+  {
+   "at": "2027-01-02T07:16:11.600871+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jTF5Oi3Qdw",
+    "name": "[국내생산]해피데이 포켓형 대용량 핫팩 150g, 30개",
+    "price": 10510,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jTF5Oi3Qdw",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "qty": "",
+    "banner": "https://image13.coupangcdn.com/image/affiliate/banner/9cad47a9ecb4a039d9388fcb8f32f048@2x.jpg",
+    "checked": "2026-12-30",
+    "source": "sheet"
+   },
+   "post": "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다.\n\n생활비 아끼자 🔥\n이 정도면 포켓 핫팩 득템이지~~ 10,510원 !! (12/30 확인)\n이런 거 내가 매일 찾아서 프로필 링크에 모아둬",
+   "writer": "claude(call)",
+   "hook": "3줄 특가",
+   "guide": "2b26448e",
+   "style": "deal3",
+   "call": "포켓 핫팩",
+   "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/380e9b48bf7d7b94133f1bd4fc9de521a89794bb/cards/20270102-0716-1deeb5d3.jpg",
+   "post_id": "18112828787629879",
+   "reply_id": "17923086717507260"
   }
  ],
  "reels": [
