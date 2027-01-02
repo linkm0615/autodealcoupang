@@ -50,7 +50,8 @@
   "https://link.coupang.com/a/jR8pqwY0cK": "2027-01-01T07:08:30.595990+00:00",
   "https://naver.me/5t7nAjeQ": "2027-01-01T10:09:28.337073+00:00",
   "https://link.coupang.com/a/jR8mjlZAJM": "2027-01-01T22:12:05.091307+00:00",
-  "https://link.coupang.com/a/jTFYWurCyi": "2027-01-02T01:13:38.773516+00:00"
+  "https://link.coupang.com/a/jTFYWurCyi": "2027-01-02T01:13:38.773516+00:00",
+  "https://link.coupang.com/a/jTF2HZf1fo": "2027-01-02T04:14:37.399641+00:00"
  },
  "history": [
   {
@@ -1647,7 +1648,7 @@
     "reposts": 0,
     "quotes": 0
    },
-   "insights_at": "2026-12-31T04:14:51.658295+00:00"
+   "insights_at": "2027-01-02T04:14:37.399641+00:00"
   },
   {
    "at": "2026-12-30T07:08:30.139856+00:00",
@@ -2003,7 +2004,15 @@
    "call": "재래김",
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/2f69c82493dd5b1845e865189e6551b7a27ad30e/cards/20270101-0406-aa395ab8.jpg",
    "post_id": "18119146517231893",
-   "reply_id": "18137341759769848"
+   "reply_id": "18137341759769848",
+   "insights": {
+    "views": 7,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2027-01-02T04:14:37.399641+00:00"
   },
   {
    "at": "2027-01-01T07:08:30.595990+00:00",
@@ -2119,6 +2128,35 @@
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/bcff7c53110252da687511e8b6a9ae75ccd73596/cards/20270102-0113-8717f94f.jpg",
    "post_id": "18134954522512865",
    "reply_id": "17916800526305291"
+  },
+  {
+   "at": "2027-01-02T04:14:37.399641+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jTF2HZf1fo",
+    "name": "쿠캣 통딸기 쏙 그릭요거트 찹쌀떡 (냉동), 70g, 1개, 5개입",
+    "price": 12400,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jTF2HZf1fo",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "qty": "",
+    "banner": "https://image13.coupangcdn.com/image/affiliate/banner/6cf5438029969bb78e68c81575cd1792@2x.jpg",
+    "checked": "2026-12-30",
+    "source": "sheet"
+   },
+   "post": "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다.\n\n생활비 아끼자 🔥\n이 정도면 딸기 찹쌀떡 득템이지~~ 12,400원 !! (12/30 확인)\n이런 거 매일 찾아서 프로필 링크에 올려둬",
+   "writer": "claude(call)",
+   "hook": "3줄 특가",
+   "guide": "2b26448e",
+   "style": "deal3",
+   "call": "딸기 찹쌀떡",
+   "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/dd4bf8009ac9622cdb91d8c0a806b0c0de0b1e1c/cards/20270102-0414-1262eec5.jpg",
+   "post_id": "18131025337904650",
+   "reply_id": "17973294702211403"
   }
  ],
  "reels": [
