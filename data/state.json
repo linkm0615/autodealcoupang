@@ -49,7 +49,8 @@
   "https://link.coupang.com/a/jR8nUfS1Ke": "2027-01-01T04:06:50.503701+00:00",
   "https://link.coupang.com/a/jR8pqwY0cK": "2027-01-01T07:08:30.595990+00:00",
   "https://naver.me/5t7nAjeQ": "2027-01-01T10:09:28.337073+00:00",
-  "https://link.coupang.com/a/jR8mjlZAJM": "2027-01-01T22:12:05.091307+00:00"
+  "https://link.coupang.com/a/jR8mjlZAJM": "2027-01-01T22:12:05.091307+00:00",
+  "https://link.coupang.com/a/jTFYWurCyi": "2027-01-02T01:13:38.773516+00:00"
  },
  "history": [
   {
@@ -1609,7 +1610,7 @@
     "reposts": 0,
     "quotes": 0
    },
-   "insights_at": "2026-12-31T01:13:28.945240+00:00"
+   "insights_at": "2027-01-02T01:13:38.773516+00:00"
   },
   {
    "at": "2026-12-30T04:06:00.063705+00:00",
@@ -1965,7 +1966,15 @@
    "call": "발열조끼",
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/b5b6cdd4baffe343cd7bc30afd2afb6e77667eee/cards/20270101-0105-9303b737.jpg",
    "post_id": "18000951848842989",
-   "reply_id": "18096334583704834"
+   "reply_id": "18096334583704834",
+   "insights": {
+    "views": 7,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0
+   },
+   "insights_at": "2027-01-02T01:13:38.773516+00:00"
   },
   {
    "at": "2027-01-01T04:06:50.503701+00:00",
@@ -2081,6 +2090,35 @@
    "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/c82e7616a52a192c791311ad58b8f9dcce1ab920/cards/20270101-2212-489608b6.jpg",
    "post_id": "18040968095911151",
    "reply_id": "18048375437847388"
+  },
+  {
+   "at": "2027-01-02T01:13:38.773516+00:00",
+   "with_link": true,
+   "product": {
+    "id": "https://link.coupang.com/a/jTFYWurCyi",
+    "name": "스너글 섬유유연제 햇빛건조향 허거블 선샤인 본품, 4L, 1개",
+    "price": 12900,
+    "original_price": null,
+    "discount_rate": null,
+    "image": null,
+    "url": "https://link.coupang.com/a/jTFYWurCyi",
+    "rocket": false,
+    "free_shipping": false,
+    "category": "",
+    "qty": "",
+    "banner": "https://image8.coupangcdn.com/image/affiliate/banner/80bbcec3a1fa517a0b1e7d3db25fef51@2x.jpg",
+    "checked": "2026-12-30",
+    "source": "sheet"
+   },
+   "post": "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다.\n\n생활비 아끼자 🔥\n이 정도면 섬유유연제 득템이지~~ 12,900원 !! (12/30 확인)\n좋은 가격 내가 대신 찾아서 프로필 링크에 모아둘게",
+   "writer": "claude(call)",
+   "hook": "3줄 특가",
+   "guide": "2b26448e",
+   "style": "deal3",
+   "call": "섬유유연제",
+   "image_url": "https://raw.githubusercontent.com/linkm0615/autodealcoupang/bcff7c53110252da687511e8b6a9ae75ccd73596/cards/20270102-0113-8717f94f.jpg",
+   "post_id": "18134954522512865",
+   "reply_id": "17916800526305291"
   }
  ],
  "reels": [
